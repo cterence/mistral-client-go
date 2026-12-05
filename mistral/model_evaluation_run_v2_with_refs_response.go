@@ -27,6 +27,7 @@ type EvaluationRunV2WithRefsResponse struct {
 	UpdatedAt time.Time `json:"updated_at"`
 	DeletedAt NullableTime `json:"deleted_at"`
 	CreatorId string `json:"creator_id"`
+	CreatorType *PrincipalType `json:"creator_type,omitempty"`
 	EvaluationId string `json:"evaluation_id"`
 	Name string `json:"name"`
 	Description NullableString `json:"description"`
@@ -35,17 +36,24 @@ type EvaluationRunV2WithRefsResponse struct {
 	NumGenerations int32 `json:"num_generations"`
 	RunInfo map[string]*interface{} `json:"run_info,omitempty"`
 	Status *string `json:"status,omitempty"`
+	// Records whose results were uploaded so far, failed or not. Null for runs created before this counter existed.
+	RecordCount NullableInt32 `json:"record_count,omitempty"`
+	// Records whose task or at least one score failed, out of `record_count`. Failed tasks and scores are left out of `statistics`, `goal_results` and `passed`. Null for runs created before this counter existed.
+	FailedRecordCount NullableInt32 `json:"failed_record_count,omitempty"`
 	DatasetId NullableString `json:"dataset_id,omitempty"`
+	DatasetQuery NullableDatasetQuery `json:"dataset_query,omitempty"`
 	Evaluators []EvaluatorV2 `json:"evaluators"`
 	RunEvaluators []EvaluatorV2 `json:"run_evaluators,omitempty"`
 	System NullableSystemV2 `json:"system,omitempty"`
 	Statistics map[string]EvaluatorStatistics `json:"statistics,omitempty"`
 	GoalResults map[string]GoalResult `json:"goal_results,omitempty"`
 	Passed NullableBool `json:"passed,omitempty"`
-	RunScores map[string]EvaluationRunScoreV2 `json:"run_scores,omitempty"`
+	RunScores map[string]EvaluationRunRunScoreV2 `json:"run_scores,omitempty"`
 	Optimization NullableRunOptimizationRef `json:"optimization,omitempty"`
 	Evaluation NullableRunEvaluationSummary `json:"evaluation,omitempty"`
 	Project NullableRunProjectSummary `json:"project,omitempty"`
+	OrganizationId NullableString `json:"organization_id,omitempty"`
+	WorkspaceId NullableString `json:"workspace_id,omitempty"`
 }
 
 type _EvaluationRunV2WithRefsResponse EvaluationRunV2WithRefsResponse
@@ -61,6 +69,8 @@ func NewEvaluationRunV2WithRefsResponse(id string, createdAt time.Time, updatedA
 	this.UpdatedAt = updatedAt
 	this.DeletedAt = deletedAt
 	this.CreatorId = creatorId
+	var creatorType PrincipalType = PRINCIPALTYPE_USER
+	this.CreatorType = &creatorType
 	this.EvaluationId = evaluationId
 	this.Name = name
 	this.Description = description
@@ -78,6 +88,8 @@ func NewEvaluationRunV2WithRefsResponse(id string, createdAt time.Time, updatedA
 // but it doesn't guarantee that properties required by API are set
 func NewEvaluationRunV2WithRefsResponseWithDefaults() *EvaluationRunV2WithRefsResponse {
 	this := EvaluationRunV2WithRefsResponse{}
+	var creatorType PrincipalType = PRINCIPALTYPE_USER
+	this.CreatorType = &creatorType
 	var status string = "completed"
 	this.Status = &status
 	return &this
@@ -203,6 +215,38 @@ func (o *EvaluationRunV2WithRefsResponse) GetCreatorIdOk() (*string, bool) {
 // SetCreatorId sets field value
 func (o *EvaluationRunV2WithRefsResponse) SetCreatorId(v string) {
 	o.CreatorId = v
+}
+
+// GetCreatorType returns the CreatorType field value if set, zero value otherwise.
+func (o *EvaluationRunV2WithRefsResponse) GetCreatorType() PrincipalType {
+	if o == nil || IsNil(o.CreatorType) {
+		var ret PrincipalType
+		return ret
+	}
+	return *o.CreatorType
+}
+
+// GetCreatorTypeOk returns a tuple with the CreatorType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EvaluationRunV2WithRefsResponse) GetCreatorTypeOk() (*PrincipalType, bool) {
+	if o == nil || IsNil(o.CreatorType) {
+		return nil, false
+	}
+	return o.CreatorType, true
+}
+
+// HasCreatorType returns a boolean if a field has been set.
+func (o *EvaluationRunV2WithRefsResponse) HasCreatorType() bool {
+	if o != nil && !IsNil(o.CreatorType) {
+		return true
+	}
+
+	return false
+}
+
+// SetCreatorType gets a reference to the given PrincipalType and assigns it to the CreatorType field.
+func (o *EvaluationRunV2WithRefsResponse) SetCreatorType(v PrincipalType) {
+	o.CreatorType = &v
 }
 
 // GetEvaluationId returns the EvaluationId field value
@@ -416,6 +460,90 @@ func (o *EvaluationRunV2WithRefsResponse) SetStatus(v string) {
 	o.Status = &v
 }
 
+// GetRecordCount returns the RecordCount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EvaluationRunV2WithRefsResponse) GetRecordCount() int32 {
+	if o == nil || IsNil(o.RecordCount.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.RecordCount.Get()
+}
+
+// GetRecordCountOk returns a tuple with the RecordCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EvaluationRunV2WithRefsResponse) GetRecordCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RecordCount.Get(), o.RecordCount.IsSet()
+}
+
+// HasRecordCount returns a boolean if a field has been set.
+func (o *EvaluationRunV2WithRefsResponse) HasRecordCount() bool {
+	if o != nil && o.RecordCount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRecordCount gets a reference to the given NullableInt32 and assigns it to the RecordCount field.
+func (o *EvaluationRunV2WithRefsResponse) SetRecordCount(v int32) {
+	o.RecordCount.Set(&v)
+}
+// SetRecordCountNil sets the value for RecordCount to be an explicit nil
+func (o *EvaluationRunV2WithRefsResponse) SetRecordCountNil() {
+	o.RecordCount.Set(nil)
+}
+
+// UnsetRecordCount ensures that no value is present for RecordCount, not even an explicit nil
+func (o *EvaluationRunV2WithRefsResponse) UnsetRecordCount() {
+	o.RecordCount.Unset()
+}
+
+// GetFailedRecordCount returns the FailedRecordCount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EvaluationRunV2WithRefsResponse) GetFailedRecordCount() int32 {
+	if o == nil || IsNil(o.FailedRecordCount.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.FailedRecordCount.Get()
+}
+
+// GetFailedRecordCountOk returns a tuple with the FailedRecordCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EvaluationRunV2WithRefsResponse) GetFailedRecordCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FailedRecordCount.Get(), o.FailedRecordCount.IsSet()
+}
+
+// HasFailedRecordCount returns a boolean if a field has been set.
+func (o *EvaluationRunV2WithRefsResponse) HasFailedRecordCount() bool {
+	if o != nil && o.FailedRecordCount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFailedRecordCount gets a reference to the given NullableInt32 and assigns it to the FailedRecordCount field.
+func (o *EvaluationRunV2WithRefsResponse) SetFailedRecordCount(v int32) {
+	o.FailedRecordCount.Set(&v)
+}
+// SetFailedRecordCountNil sets the value for FailedRecordCount to be an explicit nil
+func (o *EvaluationRunV2WithRefsResponse) SetFailedRecordCountNil() {
+	o.FailedRecordCount.Set(nil)
+}
+
+// UnsetFailedRecordCount ensures that no value is present for FailedRecordCount, not even an explicit nil
+func (o *EvaluationRunV2WithRefsResponse) UnsetFailedRecordCount() {
+	o.FailedRecordCount.Unset()
+}
+
 // GetDatasetId returns the DatasetId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *EvaluationRunV2WithRefsResponse) GetDatasetId() string {
 	if o == nil || IsNil(o.DatasetId.Get()) {
@@ -456,6 +584,48 @@ func (o *EvaluationRunV2WithRefsResponse) SetDatasetIdNil() {
 // UnsetDatasetId ensures that no value is present for DatasetId, not even an explicit nil
 func (o *EvaluationRunV2WithRefsResponse) UnsetDatasetId() {
 	o.DatasetId.Unset()
+}
+
+// GetDatasetQuery returns the DatasetQuery field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EvaluationRunV2WithRefsResponse) GetDatasetQuery() DatasetQuery {
+	if o == nil || IsNil(o.DatasetQuery.Get()) {
+		var ret DatasetQuery
+		return ret
+	}
+	return *o.DatasetQuery.Get()
+}
+
+// GetDatasetQueryOk returns a tuple with the DatasetQuery field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EvaluationRunV2WithRefsResponse) GetDatasetQueryOk() (*DatasetQuery, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DatasetQuery.Get(), o.DatasetQuery.IsSet()
+}
+
+// HasDatasetQuery returns a boolean if a field has been set.
+func (o *EvaluationRunV2WithRefsResponse) HasDatasetQuery() bool {
+	if o != nil && o.DatasetQuery.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDatasetQuery gets a reference to the given NullableDatasetQuery and assigns it to the DatasetQuery field.
+func (o *EvaluationRunV2WithRefsResponse) SetDatasetQuery(v DatasetQuery) {
+	o.DatasetQuery.Set(&v)
+}
+// SetDatasetQueryNil sets the value for DatasetQuery to be an explicit nil
+func (o *EvaluationRunV2WithRefsResponse) SetDatasetQueryNil() {
+	o.DatasetQuery.Set(nil)
+}
+
+// UnsetDatasetQuery ensures that no value is present for DatasetQuery, not even an explicit nil
+func (o *EvaluationRunV2WithRefsResponse) UnsetDatasetQuery() {
+	o.DatasetQuery.Unset()
 }
 
 // GetEvaluators returns the Evaluators field value
@@ -663,9 +833,9 @@ func (o *EvaluationRunV2WithRefsResponse) UnsetPassed() {
 }
 
 // GetRunScores returns the RunScores field value if set, zero value otherwise.
-func (o *EvaluationRunV2WithRefsResponse) GetRunScores() map[string]EvaluationRunScoreV2 {
+func (o *EvaluationRunV2WithRefsResponse) GetRunScores() map[string]EvaluationRunRunScoreV2 {
 	if o == nil || IsNil(o.RunScores) {
-		var ret map[string]EvaluationRunScoreV2
+		var ret map[string]EvaluationRunRunScoreV2
 		return ret
 	}
 	return o.RunScores
@@ -673,9 +843,9 @@ func (o *EvaluationRunV2WithRefsResponse) GetRunScores() map[string]EvaluationRu
 
 // GetRunScoresOk returns a tuple with the RunScores field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *EvaluationRunV2WithRefsResponse) GetRunScoresOk() (map[string]EvaluationRunScoreV2, bool) {
+func (o *EvaluationRunV2WithRefsResponse) GetRunScoresOk() (map[string]EvaluationRunRunScoreV2, bool) {
 	if o == nil || IsNil(o.RunScores) {
-		return map[string]EvaluationRunScoreV2{}, false
+		return map[string]EvaluationRunRunScoreV2{}, false
 	}
 	return o.RunScores, true
 }
@@ -689,8 +859,8 @@ func (o *EvaluationRunV2WithRefsResponse) HasRunScores() bool {
 	return false
 }
 
-// SetRunScores gets a reference to the given map[string]EvaluationRunScoreV2 and assigns it to the RunScores field.
-func (o *EvaluationRunV2WithRefsResponse) SetRunScores(v map[string]EvaluationRunScoreV2) {
+// SetRunScores gets a reference to the given map[string]EvaluationRunRunScoreV2 and assigns it to the RunScores field.
+func (o *EvaluationRunV2WithRefsResponse) SetRunScores(v map[string]EvaluationRunRunScoreV2) {
 	o.RunScores = v
 }
 
@@ -820,6 +990,90 @@ func (o *EvaluationRunV2WithRefsResponse) UnsetProject() {
 	o.Project.Unset()
 }
 
+// GetOrganizationId returns the OrganizationId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EvaluationRunV2WithRefsResponse) GetOrganizationId() string {
+	if o == nil || IsNil(o.OrganizationId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.OrganizationId.Get()
+}
+
+// GetOrganizationIdOk returns a tuple with the OrganizationId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EvaluationRunV2WithRefsResponse) GetOrganizationIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.OrganizationId.Get(), o.OrganizationId.IsSet()
+}
+
+// HasOrganizationId returns a boolean if a field has been set.
+func (o *EvaluationRunV2WithRefsResponse) HasOrganizationId() bool {
+	if o != nil && o.OrganizationId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOrganizationId gets a reference to the given NullableString and assigns it to the OrganizationId field.
+func (o *EvaluationRunV2WithRefsResponse) SetOrganizationId(v string) {
+	o.OrganizationId.Set(&v)
+}
+// SetOrganizationIdNil sets the value for OrganizationId to be an explicit nil
+func (o *EvaluationRunV2WithRefsResponse) SetOrganizationIdNil() {
+	o.OrganizationId.Set(nil)
+}
+
+// UnsetOrganizationId ensures that no value is present for OrganizationId, not even an explicit nil
+func (o *EvaluationRunV2WithRefsResponse) UnsetOrganizationId() {
+	o.OrganizationId.Unset()
+}
+
+// GetWorkspaceId returns the WorkspaceId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EvaluationRunV2WithRefsResponse) GetWorkspaceId() string {
+	if o == nil || IsNil(o.WorkspaceId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.WorkspaceId.Get()
+}
+
+// GetWorkspaceIdOk returns a tuple with the WorkspaceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EvaluationRunV2WithRefsResponse) GetWorkspaceIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.WorkspaceId.Get(), o.WorkspaceId.IsSet()
+}
+
+// HasWorkspaceId returns a boolean if a field has been set.
+func (o *EvaluationRunV2WithRefsResponse) HasWorkspaceId() bool {
+	if o != nil && o.WorkspaceId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWorkspaceId gets a reference to the given NullableString and assigns it to the WorkspaceId field.
+func (o *EvaluationRunV2WithRefsResponse) SetWorkspaceId(v string) {
+	o.WorkspaceId.Set(&v)
+}
+// SetWorkspaceIdNil sets the value for WorkspaceId to be an explicit nil
+func (o *EvaluationRunV2WithRefsResponse) SetWorkspaceIdNil() {
+	o.WorkspaceId.Set(nil)
+}
+
+// UnsetWorkspaceId ensures that no value is present for WorkspaceId, not even an explicit nil
+func (o *EvaluationRunV2WithRefsResponse) UnsetWorkspaceId() {
+	o.WorkspaceId.Unset()
+}
+
 func (o EvaluationRunV2WithRefsResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -835,6 +1089,9 @@ func (o EvaluationRunV2WithRefsResponse) ToMap() (map[string]interface{}, error)
 	toSerialize["updated_at"] = o.UpdatedAt
 	toSerialize["deleted_at"] = o.DeletedAt.Get()
 	toSerialize["creator_id"] = o.CreatorId
+	if !IsNil(o.CreatorType) {
+		toSerialize["creator_type"] = o.CreatorType
+	}
 	toSerialize["evaluation_id"] = o.EvaluationId
 	toSerialize["name"] = o.Name
 	toSerialize["description"] = o.Description.Get()
@@ -847,8 +1104,17 @@ func (o EvaluationRunV2WithRefsResponse) ToMap() (map[string]interface{}, error)
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}
+	if o.RecordCount.IsSet() {
+		toSerialize["record_count"] = o.RecordCount.Get()
+	}
+	if o.FailedRecordCount.IsSet() {
+		toSerialize["failed_record_count"] = o.FailedRecordCount.Get()
+	}
 	if o.DatasetId.IsSet() {
 		toSerialize["dataset_id"] = o.DatasetId.Get()
+	}
+	if o.DatasetQuery.IsSet() {
+		toSerialize["dataset_query"] = o.DatasetQuery.Get()
 	}
 	toSerialize["evaluators"] = o.Evaluators
 	if !IsNil(o.RunEvaluators) {
@@ -877,6 +1143,12 @@ func (o EvaluationRunV2WithRefsResponse) ToMap() (map[string]interface{}, error)
 	}
 	if o.Project.IsSet() {
 		toSerialize["project"] = o.Project.Get()
+	}
+	if o.OrganizationId.IsSet() {
+		toSerialize["organization_id"] = o.OrganizationId.Get()
+	}
+	if o.WorkspaceId.IsSet() {
+		toSerialize["workspace_id"] = o.WorkspaceId.Get()
 	}
 	return toSerialize, nil
 }

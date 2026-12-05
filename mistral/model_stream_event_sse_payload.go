@@ -23,7 +23,8 @@ var _ MappedNullable = &StreamEventSsePayload{}
 // StreamEventSsePayload struct for StreamEventSsePayload
 type StreamEventSsePayload struct {
 	Stream string `json:"stream"`
-	Timestamp *time.Time `json:"timestamp,omitempty"`
+	TimestampUnixNano *int32 `json:"timestamp_unix_nano,omitempty"`
+	Timestamp NullableTime `json:"timestamp,omitempty"`
 	Data Data5 `json:"data"`
 	WorkflowContext StreamEventWorkflowContext `json:"workflow_context"`
 	Metadata map[string]interface{} `json:"metadata,omitempty"`
@@ -77,36 +78,78 @@ func (o *StreamEventSsePayload) SetStream(v string) {
 	o.Stream = v
 }
 
-// GetTimestamp returns the Timestamp field value if set, zero value otherwise.
-func (o *StreamEventSsePayload) GetTimestamp() time.Time {
-	if o == nil || IsNil(o.Timestamp) {
-		var ret time.Time
+// GetTimestampUnixNano returns the TimestampUnixNano field value if set, zero value otherwise.
+func (o *StreamEventSsePayload) GetTimestampUnixNano() int32 {
+	if o == nil || IsNil(o.TimestampUnixNano) {
+		var ret int32
 		return ret
 	}
-	return *o.Timestamp
+	return *o.TimestampUnixNano
 }
 
-// GetTimestampOk returns a tuple with the Timestamp field value if set, nil otherwise
+// GetTimestampUnixNanoOk returns a tuple with the TimestampUnixNano field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *StreamEventSsePayload) GetTimestampOk() (*time.Time, bool) {
-	if o == nil || IsNil(o.Timestamp) {
+func (o *StreamEventSsePayload) GetTimestampUnixNanoOk() (*int32, bool) {
+	if o == nil || IsNil(o.TimestampUnixNano) {
 		return nil, false
 	}
-	return o.Timestamp, true
+	return o.TimestampUnixNano, true
 }
 
-// HasTimestamp returns a boolean if a field has been set.
-func (o *StreamEventSsePayload) HasTimestamp() bool {
-	if o != nil && !IsNil(o.Timestamp) {
+// HasTimestampUnixNano returns a boolean if a field has been set.
+func (o *StreamEventSsePayload) HasTimestampUnixNano() bool {
+	if o != nil && !IsNil(o.TimestampUnixNano) {
 		return true
 	}
 
 	return false
 }
 
-// SetTimestamp gets a reference to the given time.Time and assigns it to the Timestamp field.
+// SetTimestampUnixNano gets a reference to the given int32 and assigns it to the TimestampUnixNano field.
+func (o *StreamEventSsePayload) SetTimestampUnixNano(v int32) {
+	o.TimestampUnixNano = &v
+}
+
+// GetTimestamp returns the Timestamp field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *StreamEventSsePayload) GetTimestamp() time.Time {
+	if o == nil || IsNil(o.Timestamp.Get()) {
+		var ret time.Time
+		return ret
+	}
+	return *o.Timestamp.Get()
+}
+
+// GetTimestampOk returns a tuple with the Timestamp field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *StreamEventSsePayload) GetTimestampOk() (*time.Time, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Timestamp.Get(), o.Timestamp.IsSet()
+}
+
+// HasTimestamp returns a boolean if a field has been set.
+func (o *StreamEventSsePayload) HasTimestamp() bool {
+	if o != nil && o.Timestamp.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTimestamp gets a reference to the given NullableTime and assigns it to the Timestamp field.
 func (o *StreamEventSsePayload) SetTimestamp(v time.Time) {
-	o.Timestamp = &v
+	o.Timestamp.Set(&v)
+}
+// SetTimestampNil sets the value for Timestamp to be an explicit nil
+func (o *StreamEventSsePayload) SetTimestampNil() {
+	o.Timestamp.Set(nil)
+}
+
+// UnsetTimestamp ensures that no value is present for Timestamp, not even an explicit nil
+func (o *StreamEventSsePayload) UnsetTimestamp() {
+	o.Timestamp.Unset()
 }
 
 // GetData returns the Data field value
@@ -224,8 +267,11 @@ func (o StreamEventSsePayload) MarshalJSON() ([]byte, error) {
 func (o StreamEventSsePayload) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["stream"] = o.Stream
-	if !IsNil(o.Timestamp) {
-		toSerialize["timestamp"] = o.Timestamp
+	if !IsNil(o.TimestampUnixNano) {
+		toSerialize["timestamp_unix_nano"] = o.TimestampUnixNano
+	}
+	if o.Timestamp.IsSet() {
+		toSerialize["timestamp"] = o.Timestamp.Get()
 	}
 	toSerialize["data"] = o.Data
 	toSerialize["workflow_context"] = o.WorkflowContext

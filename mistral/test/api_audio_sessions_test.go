@@ -22,6 +22,19 @@ func Test_mistral_AudioSessionsAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test AudioSessionsAPIService AudioV1SessionsClose", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var sessionId string
+
+		httpRes, err := apiClient.AudioSessionsAPI.AudioV1SessionsClose(context.Background(), sessionId).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test AudioSessionsAPIService CreateSessionV1AudioSessionsPost", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -54,6 +67,20 @@ func Test_mistral_AudioSessionsAPIService(t *testing.T) {
 		var sessionId string
 
 		resp, httpRes, err := apiClient.AudioSessionsAPI.GetSessionV1AudioSessionsSessionIdGet(context.Background(), sessionId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AudioSessionsAPIService UpdateSessionV1AudioSessionsSessionIdPatch", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var sessionId string
+
+		resp, httpRes, err := apiClient.AudioSessionsAPI.UpdateSessionV1AudioSessionsSessionIdPatch(context.Background(), sessionId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

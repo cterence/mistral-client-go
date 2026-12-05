@@ -1786,6 +1786,145 @@ func (a *BetaContextSearchIndexesAPIService) SetManagedIndexSummaryV1ContextSear
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiUpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRequest struct {
+	ctx context.Context
+	ApiService *BetaContextSearchIndexesAPIService
+	indexName string
+	documentId string
+	requestBody *map[string]*interface{}
+}
+
+func (r ApiUpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRequest) RequestBody(requestBody map[string]*interface{}) ApiUpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRequest {
+	r.requestBody = &requestBody
+	return r
+}
+
+func (r ApiUpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRequest) Execute() (*UpdateDocumentResponse, *http.Response, error) {
+	return r.ApiService.UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchExecute(r)
+}
+
+/*
+UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch Update a document's fields in a managed index
+
+Sets the given document fields on every chunk of the document, leaving its content, embeddings and other fields as they are. Only fields the index's `document_fields` declare can be set; any other field fails the request with 422, and nothing is written. Ingesting the document again replaces all its chunks, so it drops the values set here unless it carries them.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param indexName
+ @param documentId
+ @return ApiUpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRequest
+*/
+func (a *BetaContextSearchIndexesAPIService) UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch(ctx context.Context, indexName string, documentId string) ApiUpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRequest {
+	return ApiUpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRequest{
+		ApiService: a,
+		ctx: ctx,
+		indexName: indexName,
+		documentId: documentId,
+	}
+}
+
+// Execute executes the request
+//  @return UpdateDocumentResponse
+func (a *BetaContextSearchIndexesAPIService) UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchExecute(r ApiUpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatchRequest) (*UpdateDocumentResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *UpdateDocumentResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BetaContextSearchIndexesAPIService.UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/context/search-indexes/{index_name}/documents/{document_id}"
+	localVarPath = strings.Replace(localVarPath, "{"+"index_name"+"}", url.PathEscape(parameterValueToString(r.indexName, "indexName")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"document_id"+"}", url.PathEscape(parameterValueToString(r.documentId, "documentId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.requestBody == nil {
+		return localVarReturnValue, nil, reportError("requestBody is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.requestBody
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v Response404UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v HTTPValidationError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiUpdateIndexV1ContextSearchIndexesIndexNamePutRequest struct {
 	ctx context.Context
 	ApiService *BetaContextSearchIndexesAPIService

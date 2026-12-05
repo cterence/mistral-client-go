@@ -24,8 +24,8 @@ type OrganizationAdminUsersOUT struct {
 	// Organization members on this page.
 	Members []AdminOrganizationMemberOUT `json:"members"`
 	// Pending Organization invitations on this page.
-	Invites []OrganizationInviteOUT `json:"invites"`
-	// Total number of users and invitations that match the request.
+	Invites []AdminOrganizationInviteOUT `json:"invites"`
+	// Total number of Organization members that match the request. Pending invitations are not counted.
 	Total NullableInt32 `json:"total"`
 	// Page number returned.
 	Page NullableInt32 `json:"page"`
@@ -39,7 +39,7 @@ type _OrganizationAdminUsersOUT OrganizationAdminUsersOUT
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOrganizationAdminUsersOUT(members []AdminOrganizationMemberOUT, invites []OrganizationInviteOUT, total NullableInt32, page NullableInt32, pageSize NullableInt32) *OrganizationAdminUsersOUT {
+func NewOrganizationAdminUsersOUT(members []AdminOrganizationMemberOUT, invites []AdminOrganizationInviteOUT, total NullableInt32, page NullableInt32, pageSize NullableInt32) *OrganizationAdminUsersOUT {
 	this := OrganizationAdminUsersOUT{}
 	this.Members = members
 	this.Invites = invites
@@ -82,9 +82,9 @@ func (o *OrganizationAdminUsersOUT) SetMembers(v []AdminOrganizationMemberOUT) {
 }
 
 // GetInvites returns the Invites field value
-func (o *OrganizationAdminUsersOUT) GetInvites() []OrganizationInviteOUT {
+func (o *OrganizationAdminUsersOUT) GetInvites() []AdminOrganizationInviteOUT {
 	if o == nil {
-		var ret []OrganizationInviteOUT
+		var ret []AdminOrganizationInviteOUT
 		return ret
 	}
 
@@ -93,7 +93,7 @@ func (o *OrganizationAdminUsersOUT) GetInvites() []OrganizationInviteOUT {
 
 // GetInvitesOk returns a tuple with the Invites field value
 // and a boolean to check if the value has been set.
-func (o *OrganizationAdminUsersOUT) GetInvitesOk() ([]OrganizationInviteOUT, bool) {
+func (o *OrganizationAdminUsersOUT) GetInvitesOk() ([]AdminOrganizationInviteOUT, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -101,7 +101,7 @@ func (o *OrganizationAdminUsersOUT) GetInvitesOk() ([]OrganizationInviteOUT, boo
 }
 
 // SetInvites sets field value
-func (o *OrganizationAdminUsersOUT) SetInvites(v []OrganizationInviteOUT) {
+func (o *OrganizationAdminUsersOUT) SetInvites(v []AdminOrganizationInviteOUT) {
 	o.Invites = v
 }
 

@@ -27,6 +27,10 @@ type NumericStatistics struct {
 	Max NullableFloat32 `json:"max,omitempty"`
 	Std NullableFloat32 `json:"std,omitempty"`
 	Count *int32 `json:"count,omitempty"`
+	ExpectedCount NullableInt32 `json:"expected_count,omitempty"`
+	TaskErrorCount NullableInt32 `json:"task_error_count,omitempty"`
+	ScorerErrorCount NullableInt32 `json:"scorer_error_count,omitempty"`
+	StdError NullableFloat32 `json:"std_error,omitempty"`
 }
 
 // NewNumericStatistics instantiates a new NumericStatistics object
@@ -355,6 +359,174 @@ func (o *NumericStatistics) SetCount(v int32) {
 	o.Count = &v
 }
 
+// GetExpectedCount returns the ExpectedCount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *NumericStatistics) GetExpectedCount() int32 {
+	if o == nil || IsNil(o.ExpectedCount.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.ExpectedCount.Get()
+}
+
+// GetExpectedCountOk returns a tuple with the ExpectedCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *NumericStatistics) GetExpectedCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExpectedCount.Get(), o.ExpectedCount.IsSet()
+}
+
+// HasExpectedCount returns a boolean if a field has been set.
+func (o *NumericStatistics) HasExpectedCount() bool {
+	if o != nil && o.ExpectedCount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExpectedCount gets a reference to the given NullableInt32 and assigns it to the ExpectedCount field.
+func (o *NumericStatistics) SetExpectedCount(v int32) {
+	o.ExpectedCount.Set(&v)
+}
+// SetExpectedCountNil sets the value for ExpectedCount to be an explicit nil
+func (o *NumericStatistics) SetExpectedCountNil() {
+	o.ExpectedCount.Set(nil)
+}
+
+// UnsetExpectedCount ensures that no value is present for ExpectedCount, not even an explicit nil
+func (o *NumericStatistics) UnsetExpectedCount() {
+	o.ExpectedCount.Unset()
+}
+
+// GetTaskErrorCount returns the TaskErrorCount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *NumericStatistics) GetTaskErrorCount() int32 {
+	if o == nil || IsNil(o.TaskErrorCount.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.TaskErrorCount.Get()
+}
+
+// GetTaskErrorCountOk returns a tuple with the TaskErrorCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *NumericStatistics) GetTaskErrorCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TaskErrorCount.Get(), o.TaskErrorCount.IsSet()
+}
+
+// HasTaskErrorCount returns a boolean if a field has been set.
+func (o *NumericStatistics) HasTaskErrorCount() bool {
+	if o != nil && o.TaskErrorCount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTaskErrorCount gets a reference to the given NullableInt32 and assigns it to the TaskErrorCount field.
+func (o *NumericStatistics) SetTaskErrorCount(v int32) {
+	o.TaskErrorCount.Set(&v)
+}
+// SetTaskErrorCountNil sets the value for TaskErrorCount to be an explicit nil
+func (o *NumericStatistics) SetTaskErrorCountNil() {
+	o.TaskErrorCount.Set(nil)
+}
+
+// UnsetTaskErrorCount ensures that no value is present for TaskErrorCount, not even an explicit nil
+func (o *NumericStatistics) UnsetTaskErrorCount() {
+	o.TaskErrorCount.Unset()
+}
+
+// GetScorerErrorCount returns the ScorerErrorCount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *NumericStatistics) GetScorerErrorCount() int32 {
+	if o == nil || IsNil(o.ScorerErrorCount.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.ScorerErrorCount.Get()
+}
+
+// GetScorerErrorCountOk returns a tuple with the ScorerErrorCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *NumericStatistics) GetScorerErrorCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ScorerErrorCount.Get(), o.ScorerErrorCount.IsSet()
+}
+
+// HasScorerErrorCount returns a boolean if a field has been set.
+func (o *NumericStatistics) HasScorerErrorCount() bool {
+	if o != nil && o.ScorerErrorCount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetScorerErrorCount gets a reference to the given NullableInt32 and assigns it to the ScorerErrorCount field.
+func (o *NumericStatistics) SetScorerErrorCount(v int32) {
+	o.ScorerErrorCount.Set(&v)
+}
+// SetScorerErrorCountNil sets the value for ScorerErrorCount to be an explicit nil
+func (o *NumericStatistics) SetScorerErrorCountNil() {
+	o.ScorerErrorCount.Set(nil)
+}
+
+// UnsetScorerErrorCount ensures that no value is present for ScorerErrorCount, not even an explicit nil
+func (o *NumericStatistics) UnsetScorerErrorCount() {
+	o.ScorerErrorCount.Unset()
+}
+
+// GetStdError returns the StdError field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *NumericStatistics) GetStdError() float32 {
+	if o == nil || IsNil(o.StdError.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.StdError.Get()
+}
+
+// GetStdErrorOk returns a tuple with the StdError field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *NumericStatistics) GetStdErrorOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.StdError.Get(), o.StdError.IsSet()
+}
+
+// HasStdError returns a boolean if a field has been set.
+func (o *NumericStatistics) HasStdError() bool {
+	if o != nil && o.StdError.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStdError gets a reference to the given NullableFloat32 and assigns it to the StdError field.
+func (o *NumericStatistics) SetStdError(v float32) {
+	o.StdError.Set(&v)
+}
+// SetStdErrorNil sets the value for StdError to be an explicit nil
+func (o *NumericStatistics) SetStdErrorNil() {
+	o.StdError.Set(nil)
+}
+
+// UnsetStdError ensures that no value is present for StdError, not even an explicit nil
+func (o *NumericStatistics) UnsetStdError() {
+	o.StdError.Unset()
+}
+
 func (o NumericStatistics) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -388,6 +560,18 @@ func (o NumericStatistics) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Count) {
 		toSerialize["count"] = o.Count
+	}
+	if o.ExpectedCount.IsSet() {
+		toSerialize["expected_count"] = o.ExpectedCount.Get()
+	}
+	if o.TaskErrorCount.IsSet() {
+		toSerialize["task_error_count"] = o.TaskErrorCount.Get()
+	}
+	if o.ScorerErrorCount.IsSet() {
+		toSerialize["scorer_error_count"] = o.ScorerErrorCount.Get()
+	}
+	if o.StdError.IsSet() {
+		toSerialize["std_error"] = o.StdError.Get()
 	}
 	return toSerialize, nil
 }
