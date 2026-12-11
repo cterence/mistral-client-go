@@ -21,12 +21,22 @@ var _ MappedNullable = &DeploymentWorkerSpecResponse{}
 
 // DeploymentWorkerSpecResponse struct for DeploymentWorkerSpecResponse
 type DeploymentWorkerSpecResponse struct {
-	// GitHub repository the worker builds from. Empty for a worker built from an archive.
+	// Deprecated: read 'repository_url'. The GitHub repository the worker builds from, empty for any other source.
+	// Deprecated
 	GithubUrl string `json:"github_url"`
 	Type *string `json:"type,omitempty"`
+	// Repository the worker builds from, on GitHub or the git server, if any.
+	RepositoryUrl NullableString `json:"repository_url,omitempty"`
 	Revision NullableString `json:"revision,omitempty"`
 	// Archive the worker builds from, if any.
 	ArchiveId NullableString `json:"archive_id,omitempty"`
+	// Docker build context, as a path in the repo. Defaults to the repo root.
+	BuildDirectory NullableString `json:"build_directory,omitempty"`
+	// Path to the Dockerfile, relative to 'build_directory'. Defaults to 'Dockerfile'.
+	DockerfilePath NullableString `json:"dockerfile_path,omitempty"`
+	// Secrets to bind to the worker, as 'secret:workspace:&lt;NAME&gt;' references. Each is available during build and run: as a Dockerfile build arg (declare a matching 'ARG') and as an env var. On update, the field carries the complete set: send the full list to rebind, an empty list to unbind all, omit it to leave the bindings unchanged.
+	Secrets []DeploymentSecretBinding `json:"secrets,omitempty"`
+	// Deprecated
 	BackendSpec BackendSpec `json:"backend_spec"`
 	RestartedAt NullableString `json:"restarted_at,omitempty"`
 	Commit NullableGitCommitMetadata `json:"commit,omitempty"`
@@ -59,6 +69,7 @@ func NewDeploymentWorkerSpecResponseWithDefaults() *DeploymentWorkerSpecResponse
 }
 
 // GetGithubUrl returns the GithubUrl field value
+// Deprecated
 func (o *DeploymentWorkerSpecResponse) GetGithubUrl() string {
 	if o == nil {
 		var ret string
@@ -70,6 +81,7 @@ func (o *DeploymentWorkerSpecResponse) GetGithubUrl() string {
 
 // GetGithubUrlOk returns a tuple with the GithubUrl field value
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *DeploymentWorkerSpecResponse) GetGithubUrlOk() (*string, bool) {
 	if o == nil {
 		return nil, false
@@ -78,6 +90,7 @@ func (o *DeploymentWorkerSpecResponse) GetGithubUrlOk() (*string, bool) {
 }
 
 // SetGithubUrl sets field value
+// Deprecated
 func (o *DeploymentWorkerSpecResponse) SetGithubUrl(v string) {
 	o.GithubUrl = v
 }
@@ -112,6 +125,48 @@ func (o *DeploymentWorkerSpecResponse) HasType() bool {
 // SetType gets a reference to the given string and assigns it to the Type field.
 func (o *DeploymentWorkerSpecResponse) SetType(v string) {
 	o.Type = &v
+}
+
+// GetRepositoryUrl returns the RepositoryUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DeploymentWorkerSpecResponse) GetRepositoryUrl() string {
+	if o == nil || IsNil(o.RepositoryUrl.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.RepositoryUrl.Get()
+}
+
+// GetRepositoryUrlOk returns a tuple with the RepositoryUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DeploymentWorkerSpecResponse) GetRepositoryUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RepositoryUrl.Get(), o.RepositoryUrl.IsSet()
+}
+
+// HasRepositoryUrl returns a boolean if a field has been set.
+func (o *DeploymentWorkerSpecResponse) HasRepositoryUrl() bool {
+	if o != nil && o.RepositoryUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRepositoryUrl gets a reference to the given NullableString and assigns it to the RepositoryUrl field.
+func (o *DeploymentWorkerSpecResponse) SetRepositoryUrl(v string) {
+	o.RepositoryUrl.Set(&v)
+}
+// SetRepositoryUrlNil sets the value for RepositoryUrl to be an explicit nil
+func (o *DeploymentWorkerSpecResponse) SetRepositoryUrlNil() {
+	o.RepositoryUrl.Set(nil)
+}
+
+// UnsetRepositoryUrl ensures that no value is present for RepositoryUrl, not even an explicit nil
+func (o *DeploymentWorkerSpecResponse) UnsetRepositoryUrl() {
+	o.RepositoryUrl.Unset()
 }
 
 // GetRevision returns the Revision field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -198,7 +253,125 @@ func (o *DeploymentWorkerSpecResponse) UnsetArchiveId() {
 	o.ArchiveId.Unset()
 }
 
+// GetBuildDirectory returns the BuildDirectory field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DeploymentWorkerSpecResponse) GetBuildDirectory() string {
+	if o == nil || IsNil(o.BuildDirectory.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.BuildDirectory.Get()
+}
+
+// GetBuildDirectoryOk returns a tuple with the BuildDirectory field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DeploymentWorkerSpecResponse) GetBuildDirectoryOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BuildDirectory.Get(), o.BuildDirectory.IsSet()
+}
+
+// HasBuildDirectory returns a boolean if a field has been set.
+func (o *DeploymentWorkerSpecResponse) HasBuildDirectory() bool {
+	if o != nil && o.BuildDirectory.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBuildDirectory gets a reference to the given NullableString and assigns it to the BuildDirectory field.
+func (o *DeploymentWorkerSpecResponse) SetBuildDirectory(v string) {
+	o.BuildDirectory.Set(&v)
+}
+// SetBuildDirectoryNil sets the value for BuildDirectory to be an explicit nil
+func (o *DeploymentWorkerSpecResponse) SetBuildDirectoryNil() {
+	o.BuildDirectory.Set(nil)
+}
+
+// UnsetBuildDirectory ensures that no value is present for BuildDirectory, not even an explicit nil
+func (o *DeploymentWorkerSpecResponse) UnsetBuildDirectory() {
+	o.BuildDirectory.Unset()
+}
+
+// GetDockerfilePath returns the DockerfilePath field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DeploymentWorkerSpecResponse) GetDockerfilePath() string {
+	if o == nil || IsNil(o.DockerfilePath.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.DockerfilePath.Get()
+}
+
+// GetDockerfilePathOk returns a tuple with the DockerfilePath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DeploymentWorkerSpecResponse) GetDockerfilePathOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DockerfilePath.Get(), o.DockerfilePath.IsSet()
+}
+
+// HasDockerfilePath returns a boolean if a field has been set.
+func (o *DeploymentWorkerSpecResponse) HasDockerfilePath() bool {
+	if o != nil && o.DockerfilePath.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDockerfilePath gets a reference to the given NullableString and assigns it to the DockerfilePath field.
+func (o *DeploymentWorkerSpecResponse) SetDockerfilePath(v string) {
+	o.DockerfilePath.Set(&v)
+}
+// SetDockerfilePathNil sets the value for DockerfilePath to be an explicit nil
+func (o *DeploymentWorkerSpecResponse) SetDockerfilePathNil() {
+	o.DockerfilePath.Set(nil)
+}
+
+// UnsetDockerfilePath ensures that no value is present for DockerfilePath, not even an explicit nil
+func (o *DeploymentWorkerSpecResponse) UnsetDockerfilePath() {
+	o.DockerfilePath.Unset()
+}
+
+// GetSecrets returns the Secrets field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DeploymentWorkerSpecResponse) GetSecrets() []DeploymentSecretBinding {
+	if o == nil {
+		var ret []DeploymentSecretBinding
+		return ret
+	}
+	return o.Secrets
+}
+
+// GetSecretsOk returns a tuple with the Secrets field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DeploymentWorkerSpecResponse) GetSecretsOk() ([]DeploymentSecretBinding, bool) {
+	if o == nil || IsNil(o.Secrets) {
+		return nil, false
+	}
+	return o.Secrets, true
+}
+
+// HasSecrets returns a boolean if a field has been set.
+func (o *DeploymentWorkerSpecResponse) HasSecrets() bool {
+	if o != nil && !IsNil(o.Secrets) {
+		return true
+	}
+
+	return false
+}
+
+// SetSecrets gets a reference to the given []DeploymentSecretBinding and assigns it to the Secrets field.
+func (o *DeploymentWorkerSpecResponse) SetSecrets(v []DeploymentSecretBinding) {
+	o.Secrets = v
+}
+
 // GetBackendSpec returns the BackendSpec field value
+// Deprecated
 func (o *DeploymentWorkerSpecResponse) GetBackendSpec() BackendSpec {
 	if o == nil {
 		var ret BackendSpec
@@ -210,6 +383,7 @@ func (o *DeploymentWorkerSpecResponse) GetBackendSpec() BackendSpec {
 
 // GetBackendSpecOk returns a tuple with the BackendSpec field value
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *DeploymentWorkerSpecResponse) GetBackendSpecOk() (*BackendSpec, bool) {
 	if o == nil {
 		return nil, false
@@ -218,6 +392,7 @@ func (o *DeploymentWorkerSpecResponse) GetBackendSpecOk() (*BackendSpec, bool) {
 }
 
 // SetBackendSpec sets field value
+// Deprecated
 func (o *DeploymentWorkerSpecResponse) SetBackendSpec(v BackendSpec) {
 	o.BackendSpec = v
 }
@@ -353,11 +528,23 @@ func (o DeploymentWorkerSpecResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
 	}
+	if o.RepositoryUrl.IsSet() {
+		toSerialize["repository_url"] = o.RepositoryUrl.Get()
+	}
 	if o.Revision.IsSet() {
 		toSerialize["revision"] = o.Revision.Get()
 	}
 	if o.ArchiveId.IsSet() {
 		toSerialize["archive_id"] = o.ArchiveId.Get()
+	}
+	if o.BuildDirectory.IsSet() {
+		toSerialize["build_directory"] = o.BuildDirectory.Get()
+	}
+	if o.DockerfilePath.IsSet() {
+		toSerialize["dockerfile_path"] = o.DockerfilePath.Get()
+	}
+	if o.Secrets != nil {
+		toSerialize["secrets"] = o.Secrets
 	}
 	toSerialize["backend_spec"] = o.BackendSpec
 	if o.RestartedAt.IsSet() {

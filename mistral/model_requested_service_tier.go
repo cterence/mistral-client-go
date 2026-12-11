@@ -21,12 +21,16 @@ type RequestedServiceTier string
 // List of RequestedServiceTier
 const (
 	REQUESTEDSERVICETIER_AUTO RequestedServiceTier = "auto"
+	REQUESTEDSERVICETIER_PRIORITY RequestedServiceTier = "priority"
+	REQUESTEDSERVICETIER_FAST RequestedServiceTier = "fast"
 	REQUESTEDSERVICETIER_STANDARD_ONLY RequestedServiceTier = "standard_only"
 )
 
 // All allowed values of RequestedServiceTier enum
 var AllowedRequestedServiceTierEnumValues = []RequestedServiceTier{
 	"auto",
+	"priority",
+	"fast",
 	"standard_only",
 }
 

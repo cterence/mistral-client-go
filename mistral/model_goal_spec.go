@@ -25,6 +25,7 @@ type GoalSpec struct {
 	Max NullableFloat32 `json:"max,omitempty"`
 	Values []interface{} `json:"values,omitempty"`
 	Metric NullableString `json:"metric,omitempty"`
+	MinCoverage NullableFloat32 `json:"min_coverage,omitempty"`
 }
 
 // NewGoalSpec instantiates a new GoalSpec object
@@ -287,6 +288,48 @@ func (o *GoalSpec) UnsetMetric() {
 	o.Metric.Unset()
 }
 
+// GetMinCoverage returns the MinCoverage field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GoalSpec) GetMinCoverage() float32 {
+	if o == nil || IsNil(o.MinCoverage.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.MinCoverage.Get()
+}
+
+// GetMinCoverageOk returns a tuple with the MinCoverage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GoalSpec) GetMinCoverageOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MinCoverage.Get(), o.MinCoverage.IsSet()
+}
+
+// HasMinCoverage returns a boolean if a field has been set.
+func (o *GoalSpec) HasMinCoverage() bool {
+	if o != nil && o.MinCoverage.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMinCoverage gets a reference to the given NullableFloat32 and assigns it to the MinCoverage field.
+func (o *GoalSpec) SetMinCoverage(v float32) {
+	o.MinCoverage.Set(&v)
+}
+// SetMinCoverageNil sets the value for MinCoverage to be an explicit nil
+func (o *GoalSpec) SetMinCoverageNil() {
+	o.MinCoverage.Set(nil)
+}
+
+// UnsetMinCoverage ensures that no value is present for MinCoverage, not even an explicit nil
+func (o *GoalSpec) UnsetMinCoverage() {
+	o.MinCoverage.Unset()
+}
+
 func (o GoalSpec) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -314,6 +357,9 @@ func (o GoalSpec) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Metric.IsSet() {
 		toSerialize["metric"] = o.Metric.Get()
+	}
+	if o.MinCoverage.IsSet() {
+		toSerialize["min_coverage"] = o.MinCoverage.Get()
 	}
 	return toSerialize, nil
 }

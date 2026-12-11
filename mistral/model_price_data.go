@@ -22,7 +22,7 @@ var _ MappedNullable = &PriceData{}
 // PriceData struct for PriceData
 type PriceData struct {
 	// Billing event type for the price.
-	EventType NullableLagoEventType `json:"event_type"`
+	EventType NullableBillingEventType `json:"event_type"`
 	// Billing metric this price applies to.
 	BillingMetric string `json:"billing_metric"`
 	// Billing metric group this price applies to.
@@ -40,7 +40,7 @@ type _PriceData PriceData
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPriceData(eventType NullableLagoEventType, billingMetric string, billingGroup string, apiZone ApiZone, serviceTier ServiceTier, price Price) *PriceData {
+func NewPriceData(eventType NullableBillingEventType, billingMetric string, billingGroup string, apiZone ApiZone, serviceTier ServiceTier, price Price) *PriceData {
 	this := PriceData{}
 	this.EventType = eventType
 	this.BillingMetric = billingMetric
@@ -60,10 +60,10 @@ func NewPriceDataWithDefaults() *PriceData {
 }
 
 // GetEventType returns the EventType field value
-// If the value is explicit nil, the zero value for LagoEventType will be returned
-func (o *PriceData) GetEventType() LagoEventType {
+// If the value is explicit nil, the zero value for BillingEventType will be returned
+func (o *PriceData) GetEventType() BillingEventType {
 	if o == nil || o.EventType.Get() == nil {
-		var ret LagoEventType
+		var ret BillingEventType
 		return ret
 	}
 
@@ -73,7 +73,7 @@ func (o *PriceData) GetEventType() LagoEventType {
 // GetEventTypeOk returns a tuple with the EventType field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *PriceData) GetEventTypeOk() (*LagoEventType, bool) {
+func (o *PriceData) GetEventTypeOk() (*BillingEventType, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -81,7 +81,7 @@ func (o *PriceData) GetEventTypeOk() (*LagoEventType, bool) {
 }
 
 // SetEventType sets field value
-func (o *PriceData) SetEventType(v LagoEventType) {
+func (o *PriceData) SetEventType(v BillingEventType) {
 	o.EventType.Set(&v)
 }
 

@@ -218,6 +218,21 @@ func Test_mistral_BetaContextSearchIndexesAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test BetaContextSearchIndexesAPIService UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var indexName string
+		var documentId string
+
+		resp, httpRes, err := apiClient.BetaContextSearchIndexesAPI.UpdateDocumentV1ContextSearchIndexesIndexNameDocumentsDocumentIdPatch(context.Background(), indexName, documentId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test BetaContextSearchIndexesAPIService UpdateIndexV1ContextSearchIndexesIndexNamePut", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

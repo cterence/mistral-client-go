@@ -26,6 +26,8 @@ const (
 	AUDITLOGEVENTTYPE_USER_INFO_UPDATE AuditLogEventType = "user.info.update"
 	AUDITLOGEVENTTYPE_USER_PASSWORD_UPDATE AuditLogEventType = "user.password.update"
 	AUDITLOGEVENTTYPE_USER_PHONE_NUMBER_VERIFY AuditLogEventType = "user.phone_number.verify"
+	AUDITLOGEVENTTYPE_USER_DEACTIVATE AuditLogEventType = "user.deactivate"
+	AUDITLOGEVENTTYPE_USER_REACTIVATE AuditLogEventType = "user.reactivate"
 	AUDITLOGEVENTTYPE_USER_ORGANIZATION_LEAVE AuditLogEventType = "user.organization.leave"
 	AUDITLOGEVENTTYPE_USER_ORGANIZATION_ROLE_UPDATE AuditLogEventType = "user.organization.role.update"
 	AUDITLOGEVENTTYPE_USER_ORGANIZATION_DELETE AuditLogEventType = "user.organization.delete"
@@ -33,6 +35,7 @@ const (
 	AUDITLOGEVENTTYPE_ORGANIZATION_CREATE AuditLogEventType = "organization.create"
 	AUDITLOGEVENTTYPE_ORGANIZATION_DELETE AuditLogEventType = "organization.delete"
 	AUDITLOGEVENTTYPE_ORGANIZATION_UPDATE AuditLogEventType = "organization.update"
+	AUDITLOGEVENTTYPE_ORGANIZATION_MEMBERS_EXPORT AuditLogEventType = "organization.members.export"
 	AUDITLOGEVENTTYPE_ORGANIZATION_INVITE_SEND AuditLogEventType = "organization.invite.send"
 	AUDITLOGEVENTTYPE_ORGANIZATION_INVITE_RESEND AuditLogEventType = "organization.invite.resend"
 	AUDITLOGEVENTTYPE_ORGANIZATION_INVITE_ACCEPTED AuditLogEventType = "organization.invite.accepted"
@@ -55,6 +58,7 @@ const (
 	AUDITLOGEVENTTYPE_WORKSPACE_CREATE AuditLogEventType = "workspace.create"
 	AUDITLOGEVENTTYPE_WORKSPACE_UPDATE AuditLogEventType = "workspace.update"
 	AUDITLOGEVENTTYPE_WORKSPACE_DELETE AuditLogEventType = "workspace.delete"
+	AUDITLOGEVENTTYPE_WORKSPACE_MEMBERS_EXPORT AuditLogEventType = "workspace.members.export"
 	AUDITLOGEVENTTYPE_WORKSPACE_MEMBER_ADD AuditLogEventType = "workspace.member.add"
 	AUDITLOGEVENTTYPE_WORKSPACE_MEMBER_REMOVE AuditLogEventType = "workspace.member.remove"
 	AUDITLOGEVENTTYPE_WORKSPACE_MEMBER_ROLE_UPDATE AuditLogEventType = "workspace.member.role.update"
@@ -66,6 +70,8 @@ const (
 	AUDITLOGEVENTTYPE_USER_GROUP_WORKSPACE_PROVISION AuditLogEventType = "user_group.workspace.provision"
 	AUDITLOGEVENTTYPE_USER_GROUP_WORKSPACE_DEPROVISION AuditLogEventType = "user_group.workspace.deprovision"
 	AUDITLOGEVENTTYPE_USER_GROUP_WORKSPACE_UPDATE AuditLogEventType = "user_group.workspace.update"
+	AUDITLOGEVENTTYPE_ENTERPRISE_ACCOUNT_USER_ADDED AuditLogEventType = "enterprise_account.user.added"
+	AUDITLOGEVENTTYPE_ENTERPRISE_ACCOUNT_USER_REMOVED AuditLogEventType = "enterprise_account.user.removed"
 	AUDITLOGEVENTTYPE_BILLING_INFORMATION_UPDATED AuditLogEventType = "billing.information.updated"
 	AUDITLOGEVENTTYPE_BILLING_PAYMENT_METHOD_ADDED AuditLogEventType = "billing.payment_method.added"
 	AUDITLOGEVENTTYPE_BILLING_PAYMENT_METHOD_REMOVED AuditLogEventType = "billing.payment_method.removed"
@@ -84,6 +90,9 @@ const (
 	AUDITLOGEVENTTYPE_BILLING_MONTHLY_LIMIT_UPDATED AuditLogEventType = "billing.monthly_limit.updated"
 	AUDITLOGEVENTTYPE_BILLING_WORKSPACE_MONTHLY_LIMIT_UPDATED AuditLogEventType = "billing.workspace_monthly_limit.updated"
 	AUDITLOGEVENTTYPE_BILLING_SHARED_BUDGET_OVERRIDE_UPDATED AuditLogEventType = "billing.shared_budget_override.updated"
+	AUDITLOGEVENTTYPE_BILLING_SPENDING_LIMIT_CREATED AuditLogEventType = "billing.spending_limit.created"
+	AUDITLOGEVENTTYPE_BILLING_SPENDING_LIMIT_UPDATED AuditLogEventType = "billing.spending_limit.updated"
+	AUDITLOGEVENTTYPE_BILLING_SPENDING_LIMIT_DELETED AuditLogEventType = "billing.spending_limit.deleted"
 	AUDITLOGEVENTTYPE_BILLING_AUTO_RECHARGE_UPDATED AuditLogEventType = "billing.auto_recharge.updated"
 	AUDITLOGEVENTTYPE_BILLING_SEAT_GRANT AuditLogEventType = "billing.seat.grant"
 	AUDITLOGEVENTTYPE_BILLING_SEAT_REVOKE AuditLogEventType = "billing.seat.revoke"
@@ -110,6 +119,7 @@ const (
 	AUDITLOGEVENTTYPE_API_KEY_CREATE AuditLogEventType = "api_key.create"
 	AUDITLOGEVENTTYPE_API_KEY_ROTATE AuditLogEventType = "api_key.rotate"
 	AUDITLOGEVENTTYPE_API_KEY_DELETE AuditLogEventType = "api_key.delete"
+	AUDITLOGEVENTTYPE_API_KEY_EXPIRATION_UPDATE AuditLogEventType = "api_key.expiration.update"
 	AUDITLOGEVENTTYPE_API_KEY_POLICY_UPDATE AuditLogEventType = "api_key_policy.update"
 	AUDITLOGEVENTTYPE_SECRET_STORE_ENTRY_CREATE AuditLogEventType = "secret_store.entry.create"
 	AUDITLOGEVENTTYPE_SECRET_STORE_ENTRY_UPDATE AuditLogEventType = "secret_store.entry.update"
@@ -122,9 +132,12 @@ const (
 	AUDITLOGEVENTTYPE_SERVICE_ACCOUNT_ROLES_SET AuditLogEventType = "service_account.roles.set"
 	AUDITLOGEVENTTYPE_WORKLOAD_IDENTITY_CREDENTIAL_REGISTRATION_CREATE AuditLogEventType = "workload_identity.credential_registration.create"
 	AUDITLOGEVENTTYPE_WORKLOAD_IDENTITY_CREDENTIAL_CREATE AuditLogEventType = "workload_identity.credential.create"
+	AUDITLOGEVENTTYPE_WORKLOAD_IDENTITY_CREDENTIAL_REVOKE AuditLogEventType = "workload_identity.credential.revoke"
 	AUDITLOGEVENTTYPE_TRUSTED_ISSUER_CREATE AuditLogEventType = "trusted_issuer.create"
 	AUDITLOGEVENTTYPE_TRUSTED_ISSUER_UPDATE AuditLogEventType = "trusted_issuer.update"
 	AUDITLOGEVENTTYPE_TRUSTED_ISSUER_DELETE AuditLogEventType = "trusted_issuer.delete"
+	AUDITLOGEVENTTYPE_WEBHOOK_ENDPOINT_CREATE AuditLogEventType = "webhook_endpoint.create"
+	AUDITLOGEVENTTYPE_WEBHOOK_ENDPOINT_DELETE AuditLogEventType = "webhook_endpoint.delete"
 	AUDITLOGEVENTTYPE_AGENT_CREATE AuditLogEventType = "agent.create"
 	AUDITLOGEVENTTYPE_AGENT_DELETE AuditLogEventType = "agent.delete"
 	AUDITLOGEVENTTYPE_AGENT_UPDATE AuditLogEventType = "agent.update"
@@ -148,6 +161,7 @@ const (
 	AUDITLOGEVENTTYPE_KNOWLEDGE_BASE_CREATE AuditLogEventType = "knowledge_base.create"
 	AUDITLOGEVENTTYPE_KNOWLEDGE_BASE_DELETE AuditLogEventType = "knowledge_base.delete"
 	AUDITLOGEVENTTYPE_KNOWLEDGE_BASE_UPDATE AuditLogEventType = "knowledge_base.update"
+	AUDITLOGEVENTTYPE_KNOWLEDGE_BASE_LOAD AuditLogEventType = "knowledge_base.load"
 	AUDITLOGEVENTTYPE_KNOWLEDGE_BASE_VERSION_CREATE AuditLogEventType = "knowledge_base.version.create"
 	AUDITLOGEVENTTYPE_CUSTOM_VOICE_CREATE AuditLogEventType = "custom_voice.create"
 	AUDITLOGEVENTTYPE_CUSTOM_VOICE_UPDATE AuditLogEventType = "custom_voice.update"
@@ -261,6 +275,7 @@ const (
 	AUDITLOGEVENTTYPE_SECRETS_MANAGER_SECRET_REVEALED AuditLogEventType = "secrets_manager.secret.revealed"
 	AUDITLOGEVENTTYPE_SECRETS_MANAGER_SECRET_METADATA_UPDATED AuditLogEventType = "secrets_manager.secret.metadata_updated"
 	AUDITLOGEVENTTYPE_SECRETS_MANAGER_SECRET_DELETED AuditLogEventType = "secrets_manager.secret.deleted"
+	AUDITLOGEVENTTYPE_SECRETS_MANAGER_SECRET_DESTROYED AuditLogEventType = "secrets_manager.secret.destroyed"
 	AUDITLOGEVENTTYPE_SECRETS_MANAGER_SECRET_VERSION_DELETED AuditLogEventType = "secrets_manager.secret.version.deleted"
 	AUDITLOGEVENTTYPE_SECRETS_MANAGER_SECRET_VERSION_RESTORED AuditLogEventType = "secrets_manager.secret.version.restored"
 	AUDITLOGEVENTTYPE_RATE_LIMIT_RULE_CREATE AuditLogEventType = "rate_limit.rule.create"
@@ -294,6 +309,10 @@ const (
 	AUDITLOGEVENTTYPE_WORKFLOW_MANAGED_DEPLOYMENT_CREDENTIAL_PROVISIONED AuditLogEventType = "workflow.managed_deployment.credential.provisioned"
 	AUDITLOGEVENTTYPE_WORKFLOW_MANAGED_DEPLOYMENT_CREDENTIAL_REVOKED AuditLogEventType = "workflow.managed_deployment.credential.revoked"
 	AUDITLOGEVENTTYPE_WORKFLOW_MANAGED_DEPLOYMENT_STATUS_CHANGED AuditLogEventType = "workflow.managed_deployment.status.changed"
+	AUDITLOGEVENTTYPE_OBSERVABILITY_DESTINATION_CREATED AuditLogEventType = "observability.destination.created"
+	AUDITLOGEVENTTYPE_OBSERVABILITY_DESTINATION_UPDATED AuditLogEventType = "observability.destination.updated"
+	AUDITLOGEVENTTYPE_OBSERVABILITY_DESTINATION_DELETED AuditLogEventType = "observability.destination.deleted"
+	AUDITLOGEVENTTYPE_APP_DOMAIN_RENAME AuditLogEventType = "app.domain.rename"
 )
 
 // All allowed values of AuditLogEventType enum
@@ -304,6 +323,8 @@ var AllowedAuditLogEventTypeEnumValues = []AuditLogEventType{
 	"user.info.update",
 	"user.password.update",
 	"user.phone_number.verify",
+	"user.deactivate",
+	"user.reactivate",
 	"user.organization.leave",
 	"user.organization.role.update",
 	"user.organization.delete",
@@ -311,6 +332,7 @@ var AllowedAuditLogEventTypeEnumValues = []AuditLogEventType{
 	"organization.create",
 	"organization.delete",
 	"organization.update",
+	"organization.members.export",
 	"organization.invite.send",
 	"organization.invite.resend",
 	"organization.invite.accepted",
@@ -333,6 +355,7 @@ var AllowedAuditLogEventTypeEnumValues = []AuditLogEventType{
 	"workspace.create",
 	"workspace.update",
 	"workspace.delete",
+	"workspace.members.export",
 	"workspace.member.add",
 	"workspace.member.remove",
 	"workspace.member.role.update",
@@ -344,6 +367,8 @@ var AllowedAuditLogEventTypeEnumValues = []AuditLogEventType{
 	"user_group.workspace.provision",
 	"user_group.workspace.deprovision",
 	"user_group.workspace.update",
+	"enterprise_account.user.added",
+	"enterprise_account.user.removed",
 	"billing.information.updated",
 	"billing.payment_method.added",
 	"billing.payment_method.removed",
@@ -362,6 +387,9 @@ var AllowedAuditLogEventTypeEnumValues = []AuditLogEventType{
 	"billing.monthly_limit.updated",
 	"billing.workspace_monthly_limit.updated",
 	"billing.shared_budget_override.updated",
+	"billing.spending_limit.created",
+	"billing.spending_limit.updated",
+	"billing.spending_limit.deleted",
 	"billing.auto_recharge.updated",
 	"billing.seat.grant",
 	"billing.seat.revoke",
@@ -388,6 +416,7 @@ var AllowedAuditLogEventTypeEnumValues = []AuditLogEventType{
 	"api_key.create",
 	"api_key.rotate",
 	"api_key.delete",
+	"api_key.expiration.update",
 	"api_key_policy.update",
 	"secret_store.entry.create",
 	"secret_store.entry.update",
@@ -400,9 +429,12 @@ var AllowedAuditLogEventTypeEnumValues = []AuditLogEventType{
 	"service_account.roles.set",
 	"workload_identity.credential_registration.create",
 	"workload_identity.credential.create",
+	"workload_identity.credential.revoke",
 	"trusted_issuer.create",
 	"trusted_issuer.update",
 	"trusted_issuer.delete",
+	"webhook_endpoint.create",
+	"webhook_endpoint.delete",
 	"agent.create",
 	"agent.delete",
 	"agent.update",
@@ -426,6 +458,7 @@ var AllowedAuditLogEventTypeEnumValues = []AuditLogEventType{
 	"knowledge_base.create",
 	"knowledge_base.delete",
 	"knowledge_base.update",
+	"knowledge_base.load",
 	"knowledge_base.version.create",
 	"custom_voice.create",
 	"custom_voice.update",
@@ -539,6 +572,7 @@ var AllowedAuditLogEventTypeEnumValues = []AuditLogEventType{
 	"secrets_manager.secret.revealed",
 	"secrets_manager.secret.metadata_updated",
 	"secrets_manager.secret.deleted",
+	"secrets_manager.secret.destroyed",
 	"secrets_manager.secret.version.deleted",
 	"secrets_manager.secret.version.restored",
 	"rate_limit.rule.create",
@@ -572,6 +606,10 @@ var AllowedAuditLogEventTypeEnumValues = []AuditLogEventType{
 	"workflow.managed_deployment.credential.provisioned",
 	"workflow.managed_deployment.credential.revoked",
 	"workflow.managed_deployment.status.changed",
+	"observability.destination.created",
+	"observability.destination.updated",
+	"observability.destination.deleted",
+	"app.domain.rename",
 }
 
 func (v *AuditLogEventType) UnmarshalJSON(src []byte) error {

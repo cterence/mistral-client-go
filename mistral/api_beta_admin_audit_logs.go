@@ -31,6 +31,8 @@ type ApiUsersApiAdminAuditLogsGetAuditLogsRequest struct {
 	eventType *[]AuditLogEventType
 	targetType *[]TargetType
 	actorUserUuid *string
+	actorServiceAccountId *string
+	actorApiKeyId *string
 	sort *string
 	after *time.Time
 	before *time.Time
@@ -58,6 +60,18 @@ func (r ApiUsersApiAdminAuditLogsGetAuditLogsRequest) TargetType(targetType []Ta
 // Filter logs by the UUID of the user who performed the action.
 func (r ApiUsersApiAdminAuditLogsGetAuditLogsRequest) ActorUserUuid(actorUserUuid string) ApiUsersApiAdminAuditLogsGetAuditLogsRequest {
 	r.actorUserUuid = &actorUserUuid
+	return r
+}
+
+// Filter logs by the service account recorded in actor_metadata.service_account_id. Logs from services that do not record it are not matched.
+func (r ApiUsersApiAdminAuditLogsGetAuditLogsRequest) ActorServiceAccountId(actorServiceAccountId string) ApiUsersApiAdminAuditLogsGetAuditLogsRequest {
+	r.actorServiceAccountId = &actorServiceAccountId
+	return r
+}
+
+// Filter logs by the ID of the API key that performed the action, whether a user or a service account used it.
+func (r ApiUsersApiAdminAuditLogsGetAuditLogsRequest) ActorApiKeyId(actorApiKeyId string) ApiUsersApiAdminAuditLogsGetAuditLogsRequest {
+	r.actorApiKeyId = &actorApiKeyId
 	return r
 }
 
@@ -160,6 +174,12 @@ func (a *BetaAdminAuditLogsAPIService) UsersApiAdminAuditLogsGetAuditLogsExecute
 	}
 	if r.actorUserUuid != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "actor_user_uuid", r.actorUserUuid, "form", "")
+	}
+	if r.actorServiceAccountId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "actor_service_account_id", r.actorServiceAccountId, "form", "")
+	}
+	if r.actorApiKeyId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "actor_api_key_id", r.actorApiKeyId, "form", "")
 	}
 	if r.sort != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sort", r.sort, "form", "")

@@ -23,7 +23,7 @@ var _ MappedNullable = &TranscriptionResponse{}
 type TranscriptionResponse struct {
 	Model string `json:"model"`
 	Text string `json:"text"`
-	Language NullableString `json:"language" validate:"regexp=^\\w{2}$"`
+	Language NullableString `json:"language" validate:"regexp=^[A-Za-z]{2\\,3}(?:[-_][A-Za-z0-9]+)*$"`
 	Segments []TranscriptionSegmentChunk `json:"segments,omitempty"`
 	Usage UsageInfo `json:"usage"`
 }

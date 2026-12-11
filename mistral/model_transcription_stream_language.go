@@ -22,7 +22,7 @@ var _ MappedNullable = &TranscriptionStreamLanguage{}
 // TranscriptionStreamLanguage struct for TranscriptionStreamLanguage
 type TranscriptionStreamLanguage struct {
 	Type *string `json:"type,omitempty"`
-	AudioLanguage string `json:"audio_language" validate:"regexp=^\\w{2}$"`
+	AudioLanguage string `json:"audio_language" validate:"regexp=^[A-Za-z]{2\\,3}(?:[-_][A-Za-z0-9]+)*$"`
 }
 
 type _TranscriptionStreamLanguage TranscriptionStreamLanguage

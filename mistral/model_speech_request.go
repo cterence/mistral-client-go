@@ -38,6 +38,8 @@ type SpeechRequest struct {
 	ConversationHistory []SpeechRequestConversationHistoryInner `json:"conversation_history,omitempty"`
 	// Output audio format. Defaults to mp3.
 	ResponseFormat *SpeechOutputFormat `json:"response_format,omitempty"`
+	// Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
+	Watermarking NullableBool `json:"watermarking,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -466,6 +468,48 @@ func (o *SpeechRequest) SetResponseFormat(v SpeechOutputFormat) {
 	o.ResponseFormat = &v
 }
 
+// GetWatermarking returns the Watermarking field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SpeechRequest) GetWatermarking() bool {
+	if o == nil || IsNil(o.Watermarking.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.Watermarking.Get()
+}
+
+// GetWatermarkingOk returns a tuple with the Watermarking field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SpeechRequest) GetWatermarkingOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Watermarking.Get(), o.Watermarking.IsSet()
+}
+
+// HasWatermarking returns a boolean if a field has been set.
+func (o *SpeechRequest) HasWatermarking() bool {
+	if o != nil && o.Watermarking.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWatermarking gets a reference to the given NullableBool and assigns it to the Watermarking field.
+func (o *SpeechRequest) SetWatermarking(v bool) {
+	o.Watermarking.Set(&v)
+}
+// SetWatermarkingNil sets the value for Watermarking to be an explicit nil
+func (o *SpeechRequest) SetWatermarkingNil() {
+	o.Watermarking.Set(nil)
+}
+
+// UnsetWatermarking ensures that no value is present for Watermarking, not even an explicit nil
+func (o *SpeechRequest) UnsetWatermarking() {
+	o.Watermarking.Unset()
+}
+
 func (o SpeechRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -506,6 +550,9 @@ func (o SpeechRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ResponseFormat) {
 		toSerialize["response_format"] = o.ResponseFormat
+	}
+	if o.Watermarking.IsSet() {
+		toSerialize["watermarking"] = o.Watermarking.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -561,6 +608,7 @@ func (o *SpeechRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "phoneme_hints")
 		delete(additionalProperties, "conversation_history")
 		delete(additionalProperties, "response_format")
+		delete(additionalProperties, "watermarking")
 		o.AdditionalProperties = additionalProperties
 	}
 
