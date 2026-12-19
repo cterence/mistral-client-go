@@ -34,10 +34,16 @@ type SpeechRequest struct {
 	Expressiveness NullableFloat32 `json:"expressiveness,omitempty"`
 	// Optional pronunciation hints mapping a (case-sensitive) word to its ordered list of IPA phones.
 	PhonemeHints map[string][]IPAPhoneme `json:"phoneme_hints,omitempty"`
-	// Prior turns, oldest first, alternating and ending on a user turn: `input` is the assistant reply to it. Conditions delivery, not speaker: set `voice_id` to choose the speaker. Requires `voice_id` to be a preset voice whose `kind` is `pvc`. Cannot be combined with `ref_audio`.
+	// Deprecated: contextual TTS is no longer supported.
 	ConversationHistory []SpeechRequestConversationHistoryInner `json:"conversation_history,omitempty"`
 	// Output audio format. Defaults to mp3.
 	ResponseFormat *SpeechOutputFormat `json:"response_format,omitempty"`
+	// Set to true to mark this output: an audio watermark, plus C2PA content credentials on non-streamed WAV, MP3 and FLAC.
+	Watermarking NullableBool `json:"watermarking,omitempty"`
+	// Speak a custom professional voice localized to this language or accent, e.g. 'fr', 'en_gb'. Falls back to the voice's own profile when it has not been localized to it.
+	VoiceLocale NullableString `json:"voice_locale,omitempty" validate:"regexp=^[a-zA-Z]{2\\,3}([_-][a-zA-Z0-9]{2\\,8})?$"`
+	// Base language code to force the spoken language (for example 'en', 'hi', 'fr', 'zh', 'yue'). Must be supported by the target model.
+	Language NullableString `json:"language,omitempty" validate:"regexp=^[A-Za-z]{2\\,3}(?:[-_][A-Za-z0-9]+)*$"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -466,6 +472,132 @@ func (o *SpeechRequest) SetResponseFormat(v SpeechOutputFormat) {
 	o.ResponseFormat = &v
 }
 
+// GetWatermarking returns the Watermarking field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SpeechRequest) GetWatermarking() bool {
+	if o == nil || IsNil(o.Watermarking.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.Watermarking.Get()
+}
+
+// GetWatermarkingOk returns a tuple with the Watermarking field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SpeechRequest) GetWatermarkingOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Watermarking.Get(), o.Watermarking.IsSet()
+}
+
+// HasWatermarking returns a boolean if a field has been set.
+func (o *SpeechRequest) HasWatermarking() bool {
+	if o != nil && o.Watermarking.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWatermarking gets a reference to the given NullableBool and assigns it to the Watermarking field.
+func (o *SpeechRequest) SetWatermarking(v bool) {
+	o.Watermarking.Set(&v)
+}
+// SetWatermarkingNil sets the value for Watermarking to be an explicit nil
+func (o *SpeechRequest) SetWatermarkingNil() {
+	o.Watermarking.Set(nil)
+}
+
+// UnsetWatermarking ensures that no value is present for Watermarking, not even an explicit nil
+func (o *SpeechRequest) UnsetWatermarking() {
+	o.Watermarking.Unset()
+}
+
+// GetVoiceLocale returns the VoiceLocale field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SpeechRequest) GetVoiceLocale() string {
+	if o == nil || IsNil(o.VoiceLocale.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.VoiceLocale.Get()
+}
+
+// GetVoiceLocaleOk returns a tuple with the VoiceLocale field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SpeechRequest) GetVoiceLocaleOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.VoiceLocale.Get(), o.VoiceLocale.IsSet()
+}
+
+// HasVoiceLocale returns a boolean if a field has been set.
+func (o *SpeechRequest) HasVoiceLocale() bool {
+	if o != nil && o.VoiceLocale.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetVoiceLocale gets a reference to the given NullableString and assigns it to the VoiceLocale field.
+func (o *SpeechRequest) SetVoiceLocale(v string) {
+	o.VoiceLocale.Set(&v)
+}
+// SetVoiceLocaleNil sets the value for VoiceLocale to be an explicit nil
+func (o *SpeechRequest) SetVoiceLocaleNil() {
+	o.VoiceLocale.Set(nil)
+}
+
+// UnsetVoiceLocale ensures that no value is present for VoiceLocale, not even an explicit nil
+func (o *SpeechRequest) UnsetVoiceLocale() {
+	o.VoiceLocale.Unset()
+}
+
+// GetLanguage returns the Language field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SpeechRequest) GetLanguage() string {
+	if o == nil || IsNil(o.Language.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Language.Get()
+}
+
+// GetLanguageOk returns a tuple with the Language field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SpeechRequest) GetLanguageOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Language.Get(), o.Language.IsSet()
+}
+
+// HasLanguage returns a boolean if a field has been set.
+func (o *SpeechRequest) HasLanguage() bool {
+	if o != nil && o.Language.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLanguage gets a reference to the given NullableString and assigns it to the Language field.
+func (o *SpeechRequest) SetLanguage(v string) {
+	o.Language.Set(&v)
+}
+// SetLanguageNil sets the value for Language to be an explicit nil
+func (o *SpeechRequest) SetLanguageNil() {
+	o.Language.Set(nil)
+}
+
+// UnsetLanguage ensures that no value is present for Language, not even an explicit nil
+func (o *SpeechRequest) UnsetLanguage() {
+	o.Language.Unset()
+}
+
 func (o SpeechRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -506,6 +638,15 @@ func (o SpeechRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ResponseFormat) {
 		toSerialize["response_format"] = o.ResponseFormat
+	}
+	if o.Watermarking.IsSet() {
+		toSerialize["watermarking"] = o.Watermarking.Get()
+	}
+	if o.VoiceLocale.IsSet() {
+		toSerialize["voice_locale"] = o.VoiceLocale.Get()
+	}
+	if o.Language.IsSet() {
+		toSerialize["language"] = o.Language.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -561,6 +702,9 @@ func (o *SpeechRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "phoneme_hints")
 		delete(additionalProperties, "conversation_history")
 		delete(additionalProperties, "response_format")
+		delete(additionalProperties, "watermarking")
+		delete(additionalProperties, "voice_locale")
+		delete(additionalProperties, "language")
 		o.AdditionalProperties = additionalProperties
 	}
 

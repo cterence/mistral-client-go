@@ -624,6 +624,7 @@ type ApiPromptsListRequest struct {
 	sortDirection *ListSortDirection
 	sortBy *string
 	sortDirection2 *string
+	search *string
 }
 
 func (r ApiPromptsListRequest) PageSize(pageSize int32) ApiPromptsListRequest {
@@ -667,6 +668,12 @@ func (r ApiPromptsListRequest) SortBy(sortBy string) ApiPromptsListRequest {
 // REST-friendly alias for sort.direction. Supported values: asc, desc.
 func (r ApiPromptsListRequest) SortDirection2(sortDirection2 string) ApiPromptsListRequest {
 	r.sortDirection2 = &sortDirection2
+	return r
+}
+
+// Case-insensitive substring match against the prompt name, title, description and content. Blank values do not filter.
+func (r ApiPromptsListRequest) Search(search string) ApiPromptsListRequest {
+	r.search = &search
 	return r
 }
 
@@ -741,6 +748,9 @@ func (a *BetaPromptsAPIService) PromptsListExecute(r ApiPromptsListRequest) (*Li
 	}
 	if r.sortDirection2 != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sort_direction", r.sortDirection2, "form", "")
+	}
+	if r.search != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

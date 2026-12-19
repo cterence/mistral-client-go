@@ -27,6 +27,10 @@ const (
 	WEBHOOKPROVIDER_LINEAR WebhookProvider = "linear"
 	WEBHOOKPROVIDER_MICROSOFT WebhookProvider = "microsoft"
 	WEBHOOKPROVIDER_ASHBY WebhookProvider = "ashby"
+	WEBHOOKPROVIDER_WHATSAPP WebhookProvider = "whatsapp"
+	WEBHOOKPROVIDER_ROOTLY WebhookProvider = "rootly"
+	WEBHOOKPROVIDER_GOOGLE_PUBSUB WebhookProvider = "google_pubsub"
+	WEBHOOKPROVIDER_GITLAB WebhookProvider = "gitlab"
 	WEBHOOKPROVIDER_CUSTOM WebhookProvider = "custom"
 )
 
@@ -39,6 +43,10 @@ var AllowedWebhookProviderEnumValues = []WebhookProvider{
 	"linear",
 	"microsoft",
 	"ashby",
+	"whatsapp",
+	"rootly",
+	"google_pubsub",
+	"gitlab",
 	"custom",
 }
 

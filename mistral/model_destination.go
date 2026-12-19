@@ -18,8 +18,16 @@ import (
 
 // Destination - struct for Destination
 type Destination struct {
+	AmazonConnectDestination *AmazonConnectDestination
 	PhoneDestination *PhoneDestination
 	SipDestination *SipDestination
+}
+
+// AmazonConnectDestinationAsDestination is a convenience function that returns AmazonConnectDestination wrapped in Destination
+func AmazonConnectDestinationAsDestination(v *AmazonConnectDestination) Destination {
+	return Destination{
+		AmazonConnectDestination: v,
+	}
 }
 
 // PhoneDestinationAsDestination is a convenience function that returns PhoneDestination wrapped in Destination
@@ -41,6 +49,23 @@ func SipDestinationAsDestination(v *SipDestination) Destination {
 func (dst *Destination) UnmarshalJSON(data []byte) error {
 	var err error
 	match := 0
+	// try to unmarshal data into AmazonConnectDestination
+	err = newStrictDecoder(data).Decode(&dst.AmazonConnectDestination)
+	if err == nil {
+		jsonAmazonConnectDestination, _ := json.Marshal(dst.AmazonConnectDestination)
+		if string(jsonAmazonConnectDestination) == "{}" { // empty struct
+			dst.AmazonConnectDestination = nil
+		} else {
+			if err = validator.Validate(dst.AmazonConnectDestination); err != nil {
+				dst.AmazonConnectDestination = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.AmazonConnectDestination = nil
+	}
+
 	// try to unmarshal data into PhoneDestination
 	err = newStrictDecoder(data).Decode(&dst.PhoneDestination)
 	if err == nil {
@@ -77,6 +102,7 @@ func (dst *Destination) UnmarshalJSON(data []byte) error {
 
 	if match > 1 { // more than 1 match
 		// reset to nil
+		dst.AmazonConnectDestination = nil
 		dst.PhoneDestination = nil
 		dst.SipDestination = nil
 
@@ -94,6 +120,10 @@ func (dst *Destination) UnmarshalJSON(data []byte) error {
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src Destination) MarshalJSON() ([]byte, error) {
+	if src.AmazonConnectDestination != nil {
+		return json.Marshal(&src.AmazonConnectDestination)
+	}
+
 	if src.PhoneDestination != nil {
 		return json.Marshal(&src.PhoneDestination)
 	}
@@ -110,6 +140,10 @@ func (obj *Destination) GetActualInstance() (interface{}) {
 	if obj == nil {
 		return nil
 	}
+	if obj.AmazonConnectDestination != nil {
+		return obj.AmazonConnectDestination
+	}
+
 	if obj.PhoneDestination != nil {
 		return obj.PhoneDestination
 	}
@@ -124,6 +158,10 @@ func (obj *Destination) GetActualInstance() (interface{}) {
 
 // Get the actual instance value
 func (obj Destination) GetActualInstanceValue() (interface{}) {
+	if obj.AmazonConnectDestination != nil {
+		return *obj.AmazonConnectDestination
+	}
+
 	if obj.PhoneDestination != nil {
 		return *obj.PhoneDestination
 	}

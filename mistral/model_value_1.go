@@ -18,6 +18,7 @@ import (
 
 // Value1 struct for Value1
 type Value1 struct {
+	ArrayOfString *[]string
 	Float32 *float32
 	String *string
 }
@@ -25,6 +26,19 @@ type Value1 struct {
 // Unmarshal JSON data into any of the pointers in the struct
 func (dst *Value1) UnmarshalJSON(data []byte) error {
 	var err error
+	// try to unmarshal JSON data into ArrayOfString
+	err = json.Unmarshal(data, &dst.ArrayOfString);
+	if err == nil {
+		jsonArrayOfString, _ := json.Marshal(dst.ArrayOfString)
+		if string(jsonArrayOfString) == "{}" { // empty struct
+			dst.ArrayOfString = nil
+		} else {
+			return nil // data stored in dst.ArrayOfString, return on the first match
+		}
+	} else {
+		dst.ArrayOfString = nil
+	}
+
 	// try to unmarshal JSON data into Float32
 	err = json.Unmarshal(data, &dst.Float32);
 	if err == nil {
@@ -56,6 +70,10 @@ func (dst *Value1) UnmarshalJSON(data []byte) error {
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src Value1) MarshalJSON() ([]byte, error) {
+	if src.ArrayOfString != nil {
+		return json.Marshal(&src.ArrayOfString)
+	}
+
 	if src.Float32 != nil {
 		return json.Marshal(&src.Float32)
 	}

@@ -15,7 +15,7 @@ import (
 	"fmt"
 )
 
-// UserRole the model 'UserRole'
+// UserRole Deprecated role code. Use the role names that `GET /v1/admin/roles` returns.
 type UserRole string
 
 // List of UserRole

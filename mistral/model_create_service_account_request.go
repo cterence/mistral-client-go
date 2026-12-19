@@ -21,10 +21,11 @@ var _ MappedNullable = &CreateServiceAccountRequest{}
 
 // CreateServiceAccountRequest struct for CreateServiceAccountRequest
 type CreateServiceAccountRequest struct {
+	// Workspace-unique, immutable slug: a lowercase letter followed by lowercase letters, digits, or hyphens, 2-63 characters total. The `agent-` prefix is reserved for agent service accounts, so new non-agent service accounts cannot use it.
 	Name string `json:"name"`
 	WorkspaceId string `json:"workspace_id"`
 	Description NullableString `json:"description,omitempty"`
-	// Workspace role UUIDs to assign. Omitted or empty lists default to member, which grants no role permissions. Workspace-wide sharing may still grant access.
+	// Workspace role UUIDs to assign; omit them to get member, which grants no role permissions.
 	RoleIds []string `json:"role_ids,omitempty"`
 }
 

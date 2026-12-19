@@ -26,6 +26,7 @@ const (
 	SYSTEMPARAMOPERATOR_GTE SystemParamOperator = "gte"
 	SYSTEMPARAMOPERATOR_LT SystemParamOperator = "lt"
 	SYSTEMPARAMOPERATOR_LTE SystemParamOperator = "lte"
+	SYSTEMPARAMOPERATOR_IN SystemParamOperator = "in"
 )
 
 // All allowed values of SystemParamOperator enum
@@ -36,6 +37,7 @@ var AllowedSystemParamOperatorEnumValues = []SystemParamOperator{
 	"gte",
 	"lt",
 	"lte",
+	"in",
 }
 
 func (v *SystemParamOperator) UnmarshalJSON(src []byte) error {

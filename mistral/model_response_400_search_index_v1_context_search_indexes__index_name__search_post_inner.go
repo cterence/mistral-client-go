@@ -24,6 +24,8 @@ type Response400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner struct
 	MissingEmbeddingResponse *MissingEmbeddingResponse
 	MissingFieldResponse *MissingFieldResponse
 	TopKTooLargeResponse *TopKTooLargeResponse
+	ValueOutOfRangeResponse *ValueOutOfRangeResponse
+	ZeroEmbeddingResponse *ZeroEmbeddingResponse
 }
 
 // EmbeddingMismatchResponseAsResponse400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner is a convenience function that returns EmbeddingMismatchResponse wrapped in Response400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner
@@ -65,6 +67,20 @@ func MissingFieldResponseAsResponse400SearchIndexV1ContextSearchIndexesIndexName
 func TopKTooLargeResponseAsResponse400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner(v *TopKTooLargeResponse) Response400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner {
 	return Response400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner{
 		TopKTooLargeResponse: v,
+	}
+}
+
+// ValueOutOfRangeResponseAsResponse400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner is a convenience function that returns ValueOutOfRangeResponse wrapped in Response400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner
+func ValueOutOfRangeResponseAsResponse400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner(v *ValueOutOfRangeResponse) Response400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner {
+	return Response400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner{
+		ValueOutOfRangeResponse: v,
+	}
+}
+
+// ZeroEmbeddingResponseAsResponse400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner is a convenience function that returns ZeroEmbeddingResponse wrapped in Response400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner
+func ZeroEmbeddingResponseAsResponse400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner(v *ZeroEmbeddingResponse) Response400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner {
+	return Response400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner{
+		ZeroEmbeddingResponse: v,
 	}
 }
 
@@ -175,6 +191,40 @@ func (dst *Response400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner)
 		dst.TopKTooLargeResponse = nil
 	}
 
+	// try to unmarshal data into ValueOutOfRangeResponse
+	err = newStrictDecoder(data).Decode(&dst.ValueOutOfRangeResponse)
+	if err == nil {
+		jsonValueOutOfRangeResponse, _ := json.Marshal(dst.ValueOutOfRangeResponse)
+		if string(jsonValueOutOfRangeResponse) == "{}" { // empty struct
+			dst.ValueOutOfRangeResponse = nil
+		} else {
+			if err = validator.Validate(dst.ValueOutOfRangeResponse); err != nil {
+				dst.ValueOutOfRangeResponse = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.ValueOutOfRangeResponse = nil
+	}
+
+	// try to unmarshal data into ZeroEmbeddingResponse
+	err = newStrictDecoder(data).Decode(&dst.ZeroEmbeddingResponse)
+	if err == nil {
+		jsonZeroEmbeddingResponse, _ := json.Marshal(dst.ZeroEmbeddingResponse)
+		if string(jsonZeroEmbeddingResponse) == "{}" { // empty struct
+			dst.ZeroEmbeddingResponse = nil
+		} else {
+			if err = validator.Validate(dst.ZeroEmbeddingResponse); err != nil {
+				dst.ZeroEmbeddingResponse = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.ZeroEmbeddingResponse = nil
+	}
+
 	if match > 1 { // more than 1 match
 		// reset to nil
 		dst.EmbeddingMismatchResponse = nil
@@ -183,6 +233,8 @@ func (dst *Response400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner)
 		dst.MissingEmbeddingResponse = nil
 		dst.MissingFieldResponse = nil
 		dst.TopKTooLargeResponse = nil
+		dst.ValueOutOfRangeResponse = nil
+		dst.ZeroEmbeddingResponse = nil
 
 		return fmt.Errorf("data matches more than one schema in oneOf(Response400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner)")
 	} else if match == 1 {
@@ -222,6 +274,14 @@ func (src Response400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner) 
 		return json.Marshal(&src.TopKTooLargeResponse)
 	}
 
+	if src.ValueOutOfRangeResponse != nil {
+		return json.Marshal(&src.ValueOutOfRangeResponse)
+	}
+
+	if src.ZeroEmbeddingResponse != nil {
+		return json.Marshal(&src.ZeroEmbeddingResponse)
+	}
+
 	return nil, nil // no data in oneOf schemas
 }
 
@@ -254,6 +314,14 @@ func (obj *Response400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner)
 		return obj.TopKTooLargeResponse
 	}
 
+	if obj.ValueOutOfRangeResponse != nil {
+		return obj.ValueOutOfRangeResponse
+	}
+
+	if obj.ZeroEmbeddingResponse != nil {
+		return obj.ZeroEmbeddingResponse
+	}
+
 	// all schemas are nil
 	return nil
 }
@@ -282,6 +350,14 @@ func (obj Response400SearchIndexV1ContextSearchIndexesIndexNameSearchPostInner) 
 
 	if obj.TopKTooLargeResponse != nil {
 		return *obj.TopKTooLargeResponse
+	}
+
+	if obj.ValueOutOfRangeResponse != nil {
+		return *obj.ValueOutOfRangeResponse
+	}
+
+	if obj.ZeroEmbeddingResponse != nil {
+		return *obj.ZeroEmbeddingResponse
 	}
 
 	// all schemas are nil

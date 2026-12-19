@@ -23,6 +23,123 @@ import (
 // BetaTriggersAPIService BetaTriggersAPI service
 type BetaTriggersAPIService service
 
+type ApiActivateTriggerV1TriggersTriggerIdActivatePostRequest struct {
+	ctx context.Context
+	ApiService *BetaTriggersAPIService
+	triggerId string
+}
+
+func (r ApiActivateTriggerV1TriggersTriggerIdActivatePostRequest) Execute() (*Trigger, *http.Response, error) {
+	return r.ApiService.ActivateTriggerV1TriggersTriggerIdActivatePostExecute(r)
+}
+
+/*
+ActivateTriggerV1TriggersTriggerIdActivatePost Activate Trigger
+
+Activate a trigger, whether a user deactivated it or it was deactivated after repeated failures. Creator only.
+
+Its runs act as its creator, so only the creator restarts them.
+A deactivated scheduled trigger is scheduled again from now: runs missed while it was deactivated don't run. An
+active trigger is returned unchanged.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param triggerId
+ @return ApiActivateTriggerV1TriggersTriggerIdActivatePostRequest
+*/
+func (a *BetaTriggersAPIService) ActivateTriggerV1TriggersTriggerIdActivatePost(ctx context.Context, triggerId string) ApiActivateTriggerV1TriggersTriggerIdActivatePostRequest {
+	return ApiActivateTriggerV1TriggersTriggerIdActivatePostRequest{
+		ApiService: a,
+		ctx: ctx,
+		triggerId: triggerId,
+	}
+}
+
+// Execute executes the request
+//  @return Trigger
+func (a *BetaTriggersAPIService) ActivateTriggerV1TriggersTriggerIdActivatePostExecute(r ApiActivateTriggerV1TriggersTriggerIdActivatePostRequest) (*Trigger, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *Trigger
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BetaTriggersAPIService.ActivateTriggerV1TriggersTriggerIdActivatePost")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/triggers/{trigger_id}/activate"
+	localVarPath = strings.Replace(localVarPath, "{"+"trigger_id"+"}", url.PathEscape(parameterValueToString(r.triggerId, "triggerId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v HTTPValidationError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiCreateTriggerV1TriggersPostRequest struct {
 	ctx context.Context
 	ApiService *BetaTriggersAPIService
@@ -96,6 +213,122 @@ func (a *BetaTriggersAPIService) CreateTriggerV1TriggersPostExecute(r ApiCreateT
 	}
 	// body params
 	localVarPostBody = r.createTrigger
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v HTTPValidationError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiDeactivateTriggerV1TriggersTriggerIdDeactivatePostRequest struct {
+	ctx context.Context
+	ApiService *BetaTriggersAPIService
+	triggerId string
+}
+
+func (r ApiDeactivateTriggerV1TriggersTriggerIdDeactivatePostRequest) Execute() (*Trigger, *http.Response, error) {
+	return r.ApiService.DeactivateTriggerV1TriggersTriggerIdDeactivatePostExecute(r)
+}
+
+/*
+DeactivateTriggerV1TriggersTriggerIdDeactivatePost Deactivate Trigger
+
+Deactivate a trigger: its events don't run its action, and its schedule doesn't run, until it is activated again.
+
+Any workspace member who sees the trigger may deactivate it. A trigger already deactivated is returned unchanged,
+including one deactivated after repeated failures.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param triggerId
+ @return ApiDeactivateTriggerV1TriggersTriggerIdDeactivatePostRequest
+*/
+func (a *BetaTriggersAPIService) DeactivateTriggerV1TriggersTriggerIdDeactivatePost(ctx context.Context, triggerId string) ApiDeactivateTriggerV1TriggersTriggerIdDeactivatePostRequest {
+	return ApiDeactivateTriggerV1TriggersTriggerIdDeactivatePostRequest{
+		ApiService: a,
+		ctx: ctx,
+		triggerId: triggerId,
+	}
+}
+
+// Execute executes the request
+//  @return Trigger
+func (a *BetaTriggersAPIService) DeactivateTriggerV1TriggersTriggerIdDeactivatePostExecute(r ApiDeactivateTriggerV1TriggersTriggerIdDeactivatePostRequest) (*Trigger, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *Trigger
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BetaTriggersAPIService.DeactivateTriggerV1TriggersTriggerIdDeactivatePost")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/triggers/{trigger_id}/deactivate"
+	localVarPath = strings.Replace(localVarPath, "{"+"trigger_id"+"}", url.PathEscape(parameterValueToString(r.triggerId, "triggerId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

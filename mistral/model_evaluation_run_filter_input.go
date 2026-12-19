@@ -12,6 +12,7 @@ package mistral
 
 import (
 	"encoding/json"
+	"time"
 )
 
 // checks if the EvaluationRunFilterInput type satisfies the MappedNullable interface at compile time
@@ -29,6 +30,10 @@ type EvaluationRunFilterInput struct {
 	GoalFilters NullableGoalStatusFilterGroup `json:"goal_filters,omitempty"`
 	System NullableSystemFilter `json:"system,omitempty"`
 	Metadata NullableMetadataFilterGroup `json:"metadata,omitempty"`
+	// Keep runs whose lifecycle status is one of these values.
+	Statuses []string `json:"statuses,omitempty"`
+	// Keep runs updated at or after this time (inclusive). A run's `updated_at` moves on a status change, a record upload, an edit or a rescore, not on heartbeats, so combined with `statuses=['completed', 'failed']` it finds the runs that ended since then. A time without a timezone is read as UTC.
+	UpdatedSince NullableTime `json:"updated_since,omitempty"`
 }
 
 // NewEvaluationRunFilterInput instantiates a new EvaluationRunFilterInput object
@@ -432,6 +437,81 @@ func (o *EvaluationRunFilterInput) UnsetMetadata() {
 	o.Metadata.Unset()
 }
 
+// GetStatuses returns the Statuses field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EvaluationRunFilterInput) GetStatuses() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.Statuses
+}
+
+// GetStatusesOk returns a tuple with the Statuses field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EvaluationRunFilterInput) GetStatusesOk() ([]string, bool) {
+	if o == nil || IsNil(o.Statuses) {
+		return nil, false
+	}
+	return o.Statuses, true
+}
+
+// HasStatuses returns a boolean if a field has been set.
+func (o *EvaluationRunFilterInput) HasStatuses() bool {
+	if o != nil && !IsNil(o.Statuses) {
+		return true
+	}
+
+	return false
+}
+
+// SetStatuses gets a reference to the given []string and assigns it to the Statuses field.
+func (o *EvaluationRunFilterInput) SetStatuses(v []string) {
+	o.Statuses = v
+}
+
+// GetUpdatedSince returns the UpdatedSince field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EvaluationRunFilterInput) GetUpdatedSince() time.Time {
+	if o == nil || IsNil(o.UpdatedSince.Get()) {
+		var ret time.Time
+		return ret
+	}
+	return *o.UpdatedSince.Get()
+}
+
+// GetUpdatedSinceOk returns a tuple with the UpdatedSince field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EvaluationRunFilterInput) GetUpdatedSinceOk() (*time.Time, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.UpdatedSince.Get(), o.UpdatedSince.IsSet()
+}
+
+// HasUpdatedSince returns a boolean if a field has been set.
+func (o *EvaluationRunFilterInput) HasUpdatedSince() bool {
+	if o != nil && o.UpdatedSince.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetUpdatedSince gets a reference to the given NullableTime and assigns it to the UpdatedSince field.
+func (o *EvaluationRunFilterInput) SetUpdatedSince(v time.Time) {
+	o.UpdatedSince.Set(&v)
+}
+// SetUpdatedSinceNil sets the value for UpdatedSince to be an explicit nil
+func (o *EvaluationRunFilterInput) SetUpdatedSinceNil() {
+	o.UpdatedSince.Set(nil)
+}
+
+// UnsetUpdatedSince ensures that no value is present for UpdatedSince, not even an explicit nil
+func (o *EvaluationRunFilterInput) UnsetUpdatedSince() {
+	o.UpdatedSince.Unset()
+}
+
 func (o EvaluationRunFilterInput) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -471,6 +551,12 @@ func (o EvaluationRunFilterInput) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Metadata.IsSet() {
 		toSerialize["metadata"] = o.Metadata.Get()
+	}
+	if o.Statuses != nil {
+		toSerialize["statuses"] = o.Statuses
+	}
+	if o.UpdatedSince.IsSet() {
+		toSerialize["updated_since"] = o.UpdatedSince.Get()
 	}
 	return toSerialize, nil
 }

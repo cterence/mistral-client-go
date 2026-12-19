@@ -24,6 +24,7 @@ const (
 	TRIGGERSTATUSVALUE_SUBMISSION_FAILED TriggerStatusValue = "SUBMISSION_FAILED"
 	TRIGGERSTATUSVALUE_TRIGGERED TriggerStatusValue = "TRIGGERED"
 	TRIGGERSTATUSVALUE_TRIGGER_FAILED TriggerStatusValue = "TRIGGER_FAILED"
+	TRIGGERSTATUSVALUE_SKIPPED TriggerStatusValue = "SKIPPED"
 )
 
 // All allowed values of TriggerStatusValue enum
@@ -32,6 +33,7 @@ var AllowedTriggerStatusValueEnumValues = []TriggerStatusValue{
 	"SUBMISSION_FAILED",
 	"TRIGGERED",
 	"TRIGGER_FAILED",
+	"SKIPPED",
 }
 
 func (v *TriggerStatusValue) UnmarshalJSON(src []byte) error {

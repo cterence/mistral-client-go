@@ -34,6 +34,18 @@ func Test_mistral_BetaBillingAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test BetaBillingAPIService BillingApiPublicGetMySpendingLimits", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.BetaBillingAPI.BillingApiPublicGetMySpendingLimits(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test BetaBillingAPIService BillingApiPublicGetSubscription", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

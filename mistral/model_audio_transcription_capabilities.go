@@ -29,6 +29,8 @@ type AudioTranscriptionCapabilities struct {
 	TimestampGranularities []string `json:"timestamp_granularities,omitempty"`
 	// ISO 639-1 codes accepted by `language`. Empty if it cannot be set.
 	Languages []string `json:"languages,omitempty"`
+	// Accepts several candidate languages in the request's `languages` parameter.
+	MultiLanguage *bool `json:"multi_language,omitempty"`
 	// Realtime only: inclusive ranges of accepted target streaming delays.
 	StreamingDelaysMs []StreamingDelayRange `json:"streaming_delays_ms,omitempty"`
 }
@@ -45,6 +47,8 @@ func NewAudioTranscriptionCapabilities() *AudioTranscriptionCapabilities {
 	this.ContextBias = &contextBias
 	var turnDetection bool = false
 	this.TurnDetection = &turnDetection
+	var multiLanguage bool = false
+	this.MultiLanguage = &multiLanguage
 	return &this
 }
 
@@ -59,6 +63,8 @@ func NewAudioTranscriptionCapabilitiesWithDefaults() *AudioTranscriptionCapabili
 	this.ContextBias = &contextBias
 	var turnDetection bool = false
 	this.TurnDetection = &turnDetection
+	var multiLanguage bool = false
+	this.MultiLanguage = &multiLanguage
 	return &this
 }
 
@@ -254,6 +260,38 @@ func (o *AudioTranscriptionCapabilities) SetLanguages(v []string) {
 	o.Languages = v
 }
 
+// GetMultiLanguage returns the MultiLanguage field value if set, zero value otherwise.
+func (o *AudioTranscriptionCapabilities) GetMultiLanguage() bool {
+	if o == nil || IsNil(o.MultiLanguage) {
+		var ret bool
+		return ret
+	}
+	return *o.MultiLanguage
+}
+
+// GetMultiLanguageOk returns a tuple with the MultiLanguage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AudioTranscriptionCapabilities) GetMultiLanguageOk() (*bool, bool) {
+	if o == nil || IsNil(o.MultiLanguage) {
+		return nil, false
+	}
+	return o.MultiLanguage, true
+}
+
+// HasMultiLanguage returns a boolean if a field has been set.
+func (o *AudioTranscriptionCapabilities) HasMultiLanguage() bool {
+	if o != nil && !IsNil(o.MultiLanguage) {
+		return true
+	}
+
+	return false
+}
+
+// SetMultiLanguage gets a reference to the given bool and assigns it to the MultiLanguage field.
+func (o *AudioTranscriptionCapabilities) SetMultiLanguage(v bool) {
+	o.MultiLanguage = &v
+}
+
 // GetStreamingDelaysMs returns the StreamingDelaysMs field value if set, zero value otherwise.
 func (o *AudioTranscriptionCapabilities) GetStreamingDelaysMs() []StreamingDelayRange {
 	if o == nil || IsNil(o.StreamingDelaysMs) {
@@ -313,6 +351,9 @@ func (o AudioTranscriptionCapabilities) ToMap() (map[string]interface{}, error) 
 	}
 	if !IsNil(o.Languages) {
 		toSerialize["languages"] = o.Languages
+	}
+	if !IsNil(o.MultiLanguage) {
+		toSerialize["multi_language"] = o.MultiLanguage
 	}
 	if !IsNil(o.StreamingDelaysMs) {
 		toSerialize["streaming_delays_ms"] = o.StreamingDelaysMs

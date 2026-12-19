@@ -50,6 +50,8 @@ type WorkflowExecutionTraceSummaryResponse struct {
 	Result NullableAnyOf `json:"result"`
 	// The execution's search keys (metadata), if requested via include_search_keys.
 	SearchKeys map[string]*string `json:"search_keys,omitempty"`
+	// Why the execution stopped, when the API can tell. Today only WF_1116: Billing's spend check terminated its latest run before any worker ran it.
+	Error NullableExecutionError `json:"error,omitempty"`
 	// The root span of the trace
 	SpanTree NullableWorkflowExecutionTraceSummarySpan `json:"span_tree,omitempty"`
 }
@@ -539,6 +541,48 @@ func (o *WorkflowExecutionTraceSummaryResponse) SetSearchKeys(v map[string]*stri
 	o.SearchKeys = v
 }
 
+// GetError returns the Error field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkflowExecutionTraceSummaryResponse) GetError() ExecutionError {
+	if o == nil || IsNil(o.Error.Get()) {
+		var ret ExecutionError
+		return ret
+	}
+	return *o.Error.Get()
+}
+
+// GetErrorOk returns a tuple with the Error field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkflowExecutionTraceSummaryResponse) GetErrorOk() (*ExecutionError, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Error.Get(), o.Error.IsSet()
+}
+
+// HasError returns a boolean if a field has been set.
+func (o *WorkflowExecutionTraceSummaryResponse) HasError() bool {
+	if o != nil && o.Error.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetError gets a reference to the given NullableExecutionError and assigns it to the Error field.
+func (o *WorkflowExecutionTraceSummaryResponse) SetError(v ExecutionError) {
+	o.Error.Set(&v)
+}
+// SetErrorNil sets the value for Error to be an explicit nil
+func (o *WorkflowExecutionTraceSummaryResponse) SetErrorNil() {
+	o.Error.Set(nil)
+}
+
+// UnsetError ensures that no value is present for Error, not even an explicit nil
+func (o *WorkflowExecutionTraceSummaryResponse) UnsetError() {
+	o.Error.Unset()
+}
+
 // GetSpanTree returns the SpanTree field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *WorkflowExecutionTraceSummaryResponse) GetSpanTree() WorkflowExecutionTraceSummarySpan {
 	if o == nil || IsNil(o.SpanTree.Get()) {
@@ -618,6 +662,9 @@ func (o WorkflowExecutionTraceSummaryResponse) ToMap() (map[string]interface{}, 
 	toSerialize["result"] = o.Result.Get()
 	if o.SearchKeys != nil {
 		toSerialize["search_keys"] = o.SearchKeys
+	}
+	if o.Error.IsSet() {
+		toSerialize["error"] = o.Error.Get()
 	}
 	if o.SpanTree.IsSet() {
 		toSerialize["span_tree"] = o.SpanTree.Get()

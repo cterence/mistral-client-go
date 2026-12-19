@@ -280,6 +280,7 @@ type ApiListRunsV1WorkflowsRunsGetRequest struct {
 	endTimeBefore *time.Time
 	userId *string
 	workflowTags *[]*string
+	excludeWorkflowTags *[]string
 	includeInternal *bool
 	pageSize *int32
 	nextPageToken *string
@@ -334,7 +335,7 @@ func (r ApiListRunsV1WorkflowsRunsGetRequest) StartTimeAfter(startTimeAfter time
 	return r
 }
 
-// Include runs with start_time &lt;&#x3D; value
+// Include runs with start_time &amp;lt;&#x3D; value
 func (r ApiListRunsV1WorkflowsRunsGetRequest) StartTimeBefore(startTimeBefore time.Time) ApiListRunsV1WorkflowsRunsGetRequest {
 	r.startTimeBefore = &startTimeBefore
 	return r
@@ -346,7 +347,7 @@ func (r ApiListRunsV1WorkflowsRunsGetRequest) EndTimeAfter(endTimeAfter time.Tim
 	return r
 }
 
-// Include runs with end_time &lt;&#x3D; value. Running executions (no end_time) are excluded; use the status filter to include them.
+// Include runs with end_time &amp;lt;&#x3D; value. Running executions (no end_time) are excluded; use the status filter to include them.
 func (r ApiListRunsV1WorkflowsRunsGetRequest) EndTimeBefore(endTimeBefore time.Time) ApiListRunsV1WorkflowsRunsGetRequest {
 	r.endTimeBefore = &endTimeBefore
 	return r
@@ -361,6 +362,12 @@ func (r ApiListRunsV1WorkflowsRunsGetRequest) UserId(userId string) ApiListRunsV
 // Filter to runs of workflows tagged with all listed tags (AND).
 func (r ApiListRunsV1WorkflowsRunsGetRequest) WorkflowTags(workflowTags []*string) ApiListRunsV1WorkflowsRunsGetRequest {
 	r.workflowTags = &workflowTags
+	return r
+}
+
+// Exclude runs of workflows tagged with any of the listed tags.
+func (r ApiListRunsV1WorkflowsRunsGetRequest) ExcludeWorkflowTags(excludeWorkflowTags []string) ApiListRunsV1WorkflowsRunsGetRequest {
+	r.excludeWorkflowTags = &excludeWorkflowTags
 	return r
 }
 
@@ -479,10 +486,21 @@ func (a *WorkflowsRunsAPIService) ListRunsV1WorkflowsRunsGetExecute(r ApiListRun
 			parameterAddToHeaderOrQuery(localVarQueryParams, "workflow_tags", t, "form", "multi")
 		}
 	}
+	if r.excludeWorkflowTags != nil {
+		t := *r.excludeWorkflowTags
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "exclude_workflow_tags", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "exclude_workflow_tags", t, "form", "multi")
+		}
+	}
 	if r.includeInternal != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "include_internal", r.includeInternal, "form", "")
 	} else {
-		var defaultValue bool = true
+		var defaultValue bool = false
 		parameterAddToHeaderOrQuery(localVarQueryParams, "include_internal", defaultValue, "form", "")
 		r.includeInternal = &defaultValue
 	}
@@ -523,6 +541,152 @@ func (a *WorkflowsRunsAPIService) ListRunsV1WorkflowsRunsGetExecute(r ApiListRun
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v HTTPValidationError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiStreamRunHistoryRequest struct {
+	ctx context.Context
+	ApiService *WorkflowsRunsAPIService
+	runId string
+	decodePayloads *bool
+	lastEventId *string
+	lastEventID *string
+}
+
+func (r ApiStreamRunHistoryRequest) DecodePayloads(decodePayloads bool) ApiStreamRunHistoryRequest {
+	r.decodePayloads = &decodePayloads
+	return r
+}
+
+// Resume after this Temporal event ID (exclusive) for the same run.
+func (r ApiStreamRunHistoryRequest) LastEventId(lastEventId string) ApiStreamRunHistoryRequest {
+	r.lastEventId = &lastEventId
+	return r
+}
+
+// Resume after this Temporal event ID (exclusive) for the same run. Takes precedence over the query parameter.
+func (r ApiStreamRunHistoryRequest) LastEventID(lastEventID string) ApiStreamRunHistoryRequest {
+	r.lastEventID = &lastEventID
+	return r
+}
+
+func (r ApiStreamRunHistoryRequest) Execute() (*StreamRunHistory200Response, *http.Response, error) {
+	return r.ApiService.StreamRunHistoryExecute(r)
+}
+
+/*
+StreamRunHistory Stream Run History
+
+Stream Run History
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param runId
+ @return ApiStreamRunHistoryRequest
+*/
+func (a *WorkflowsRunsAPIService) StreamRunHistory(ctx context.Context, runId string) ApiStreamRunHistoryRequest {
+	return ApiStreamRunHistoryRequest{
+		ApiService: a,
+		ctx: ctx,
+		runId: runId,
+	}
+}
+
+// Execute executes the request
+//  @return StreamRunHistory200Response
+func (a *WorkflowsRunsAPIService) StreamRunHistoryExecute(r ApiStreamRunHistoryRequest) (*StreamRunHistory200Response, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *StreamRunHistory200Response
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WorkflowsRunsAPIService.StreamRunHistory")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/workflows/runs/{run_id}/history/stream"
+	localVarPath = strings.Replace(localVarPath, "{"+"run_id"+"}", url.PathEscape(parameterValueToString(r.runId, "runId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.decodePayloads != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "decode_payloads", r.decodePayloads, "form", "")
+	} else {
+		var defaultValue bool = false
+		parameterAddToHeaderOrQuery(localVarQueryParams, "decode_payloads", defaultValue, "form", "")
+		r.decodePayloads = &defaultValue
+	}
+	if r.lastEventId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "last_event_id", r.lastEventId, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"text/event-stream", "application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.lastEventID != nil {
+		parameterAddToHeaderOrQuery(localVarHeaderParams, "Last-Event-ID", r.lastEventID, "simple", "")
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {

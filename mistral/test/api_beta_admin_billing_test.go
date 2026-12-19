@@ -22,6 +22,212 @@ func Test_mistral_BetaAdminBillingAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test BetaAdminBillingAPIService AdminCreateSpendingLimit", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.BetaAdminBillingAPI.AdminCreateSpendingLimit(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BetaAdminBillingAPIService AdminCreateSpendingLimitExemption", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.BetaAdminBillingAPI.AdminCreateSpendingLimitExemption(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BetaAdminBillingAPIService AdminDeleteSpendingLimit", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var limitId string
+
+		httpRes, err := apiClient.BetaAdminBillingAPI.AdminDeleteSpendingLimit(context.Background(), limitId).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BetaAdminBillingAPIService AdminDeleteSpendingLimitExemption", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var exemptionId string
+
+		httpRes, err := apiClient.BetaAdminBillingAPI.AdminDeleteSpendingLimitExemption(context.Background(), exemptionId).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BetaAdminBillingAPIService AdminGetAppliedSpendingLimits", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.BetaAdminBillingAPI.AdminGetAppliedSpendingLimits(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BetaAdminBillingAPIService AdminGetSpendingCap", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.BetaAdminBillingAPI.AdminGetSpendingCap(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BetaAdminBillingAPIService AdminGetSpendingLimit", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var limitId string
+
+		resp, httpRes, err := apiClient.BetaAdminBillingAPI.AdminGetSpendingLimit(context.Background(), limitId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BetaAdminBillingAPIService AdminGetSpendingLimitApiKeys", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var limitId string
+
+		resp, httpRes, err := apiClient.BetaAdminBillingAPI.AdminGetSpendingLimitApiKeys(context.Background(), limitId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BetaAdminBillingAPIService AdminGetSpendingLimitExemption", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var exemptionId string
+
+		resp, httpRes, err := apiClient.BetaAdminBillingAPI.AdminGetSpendingLimitExemption(context.Background(), exemptionId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BetaAdminBillingAPIService AdminGetSpendingLimitSpend", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var limitId string
+
+		resp, httpRes, err := apiClient.BetaAdminBillingAPI.AdminGetSpendingLimitSpend(context.Background(), limitId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BetaAdminBillingAPIService AdminGetSpendingLimitUsers", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var limitId string
+
+		resp, httpRes, err := apiClient.BetaAdminBillingAPI.AdminGetSpendingLimitUsers(context.Background(), limitId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BetaAdminBillingAPIService AdminListSeatBudgets", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.BetaAdminBillingAPI.AdminListSeatBudgets(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BetaAdminBillingAPIService AdminListSpendingLimitExemptions", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.BetaAdminBillingAPI.AdminListSpendingLimitExemptions(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BetaAdminBillingAPIService AdminListSpendingLimits", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.BetaAdminBillingAPI.AdminListSpendingLimits(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BetaAdminBillingAPIService AdminUpdateSpendingCap", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.BetaAdminBillingAPI.AdminUpdateSpendingCap(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BetaAdminBillingAPIService AdminUpdateSpendingLimit", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var limitId string
+
+		resp, httpRes, err := apiClient.BetaAdminBillingAPI.AdminUpdateSpendingLimit(context.Background(), limitId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test BetaAdminBillingAPIService UsersApiAdminRateLimitsGetRateLimits", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

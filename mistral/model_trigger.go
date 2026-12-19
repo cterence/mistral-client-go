@@ -12,6 +12,7 @@ package mistral
 
 import (
 	"encoding/json"
+	"time"
 	"bytes"
 	"fmt"
 )
@@ -32,6 +33,14 @@ type Trigger struct {
 	Action TriggerAction `json:"action"`
 	Filters NullableString `json:"filters"`
 	Title string `json:"title"`
+	// What this trigger is for. Null when not set
+	Description NullableString `json:"description,omitempty"`
+	// Optional key-value metadata for this trigger, at most 16 KiB as JSON.
+	Metadata map[string]*interface{} `json:"metadata,omitempty"`
+	// A deactivated trigger's events and scheduled runs don't run its action
+	State *TriggerState `json:"state,omitempty"`
+	// When the trigger was deactivated. Null while it is active
+	DeactivatedAt NullableTime `json:"deactivated_at,omitempty"`
 }
 
 type _Trigger Trigger
@@ -53,6 +62,8 @@ func NewTrigger(id string, creatorId string, workspaceId string, organizationId 
 	this.Action = action
 	this.Filters = filters
 	this.Title = title
+	var state TriggerState = TRIGGERSTATE_ACTIVE
+	this.State = &state
 	return &this
 }
 
@@ -61,6 +72,8 @@ func NewTrigger(id string, creatorId string, workspaceId string, organizationId 
 // but it doesn't guarantee that properties required by API are set
 func NewTriggerWithDefaults() *Trigger {
 	this := Trigger{}
+	var state TriggerState = TRIGGERSTATE_ACTIVE
+	this.State = &state
 	return &this
 }
 
@@ -330,6 +343,154 @@ func (o *Trigger) SetTitle(v string) {
 	o.Title = v
 }
 
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Trigger) GetDescription() string {
+	if o == nil || IsNil(o.Description.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Trigger) GetDescriptionOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *Trigger) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *Trigger) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *Trigger) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *Trigger) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetMetadata returns the Metadata field value if set, zero value otherwise.
+func (o *Trigger) GetMetadata() map[string]*interface{} {
+	if o == nil || IsNil(o.Metadata) {
+		var ret map[string]*interface{}
+		return ret
+	}
+	return o.Metadata
+}
+
+// GetMetadataOk returns a tuple with the Metadata field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Trigger) GetMetadataOk() (map[string]*interface{}, bool) {
+	if o == nil || IsNil(o.Metadata) {
+		return map[string]*interface{}{}, false
+	}
+	return o.Metadata, true
+}
+
+// HasMetadata returns a boolean if a field has been set.
+func (o *Trigger) HasMetadata() bool {
+	if o != nil && !IsNil(o.Metadata) {
+		return true
+	}
+
+	return false
+}
+
+// SetMetadata gets a reference to the given map[string]*interface{} and assigns it to the Metadata field.
+func (o *Trigger) SetMetadata(v map[string]*interface{}) {
+	o.Metadata = v
+}
+
+// GetState returns the State field value if set, zero value otherwise.
+func (o *Trigger) GetState() TriggerState {
+	if o == nil || IsNil(o.State) {
+		var ret TriggerState
+		return ret
+	}
+	return *o.State
+}
+
+// GetStateOk returns a tuple with the State field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Trigger) GetStateOk() (*TriggerState, bool) {
+	if o == nil || IsNil(o.State) {
+		return nil, false
+	}
+	return o.State, true
+}
+
+// HasState returns a boolean if a field has been set.
+func (o *Trigger) HasState() bool {
+	if o != nil && !IsNil(o.State) {
+		return true
+	}
+
+	return false
+}
+
+// SetState gets a reference to the given TriggerState and assigns it to the State field.
+func (o *Trigger) SetState(v TriggerState) {
+	o.State = &v
+}
+
+// GetDeactivatedAt returns the DeactivatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Trigger) GetDeactivatedAt() time.Time {
+	if o == nil || IsNil(o.DeactivatedAt.Get()) {
+		var ret time.Time
+		return ret
+	}
+	return *o.DeactivatedAt.Get()
+}
+
+// GetDeactivatedAtOk returns a tuple with the DeactivatedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Trigger) GetDeactivatedAtOk() (*time.Time, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DeactivatedAt.Get(), o.DeactivatedAt.IsSet()
+}
+
+// HasDeactivatedAt returns a boolean if a field has been set.
+func (o *Trigger) HasDeactivatedAt() bool {
+	if o != nil && o.DeactivatedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDeactivatedAt gets a reference to the given NullableTime and assigns it to the DeactivatedAt field.
+func (o *Trigger) SetDeactivatedAt(v time.Time) {
+	o.DeactivatedAt.Set(&v)
+}
+// SetDeactivatedAtNil sets the value for DeactivatedAt to be an explicit nil
+func (o *Trigger) SetDeactivatedAtNil() {
+	o.DeactivatedAt.Set(nil)
+}
+
+// UnsetDeactivatedAt ensures that no value is present for DeactivatedAt, not even an explicit nil
+func (o *Trigger) UnsetDeactivatedAt() {
+	o.DeactivatedAt.Unset()
+}
+
 func (o Trigger) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -351,6 +512,18 @@ func (o Trigger) ToMap() (map[string]interface{}, error) {
 	toSerialize["action"] = o.Action
 	toSerialize["filters"] = o.Filters.Get()
 	toSerialize["title"] = o.Title
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if !IsNil(o.Metadata) {
+		toSerialize["metadata"] = o.Metadata
+	}
+	if !IsNil(o.State) {
+		toSerialize["state"] = o.State
+	}
+	if o.DeactivatedAt.IsSet() {
+		toSerialize["deactivated_at"] = o.DeactivatedAt.Get()
+	}
 	return toSerialize, nil
 }
 
