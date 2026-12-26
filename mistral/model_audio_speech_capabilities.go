@@ -22,6 +22,10 @@ type AudioSpeechCapabilities struct {
 	// Supported modes: `offline` and/or `realtime`.
 	Modes []string `json:"modes,omitempty"`
 	Instruction *bool `json:"instruction,omitempty"`
+	// Accepts `expressiveness` in the speech request.
+	Expressiveness *bool `json:"expressiveness,omitempty"`
+	// Accepts `phoneme_hints` in the speech request.
+	PhonemeHints *bool `json:"phoneme_hints,omitempty"`
 	// Accepted `response_format` values.
 	ResponseFormats []string `json:"response_formats,omitempty"`
 }
@@ -34,6 +38,10 @@ func NewAudioSpeechCapabilities() *AudioSpeechCapabilities {
 	this := AudioSpeechCapabilities{}
 	var instruction bool = false
 	this.Instruction = &instruction
+	var expressiveness bool = false
+	this.Expressiveness = &expressiveness
+	var phonemeHints bool = false
+	this.PhonemeHints = &phonemeHints
 	return &this
 }
 
@@ -44,6 +52,10 @@ func NewAudioSpeechCapabilitiesWithDefaults() *AudioSpeechCapabilities {
 	this := AudioSpeechCapabilities{}
 	var instruction bool = false
 	this.Instruction = &instruction
+	var expressiveness bool = false
+	this.Expressiveness = &expressiveness
+	var phonemeHints bool = false
+	this.PhonemeHints = &phonemeHints
 	return &this
 }
 
@@ -111,6 +123,70 @@ func (o *AudioSpeechCapabilities) SetInstruction(v bool) {
 	o.Instruction = &v
 }
 
+// GetExpressiveness returns the Expressiveness field value if set, zero value otherwise.
+func (o *AudioSpeechCapabilities) GetExpressiveness() bool {
+	if o == nil || IsNil(o.Expressiveness) {
+		var ret bool
+		return ret
+	}
+	return *o.Expressiveness
+}
+
+// GetExpressivenessOk returns a tuple with the Expressiveness field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AudioSpeechCapabilities) GetExpressivenessOk() (*bool, bool) {
+	if o == nil || IsNil(o.Expressiveness) {
+		return nil, false
+	}
+	return o.Expressiveness, true
+}
+
+// HasExpressiveness returns a boolean if a field has been set.
+func (o *AudioSpeechCapabilities) HasExpressiveness() bool {
+	if o != nil && !IsNil(o.Expressiveness) {
+		return true
+	}
+
+	return false
+}
+
+// SetExpressiveness gets a reference to the given bool and assigns it to the Expressiveness field.
+func (o *AudioSpeechCapabilities) SetExpressiveness(v bool) {
+	o.Expressiveness = &v
+}
+
+// GetPhonemeHints returns the PhonemeHints field value if set, zero value otherwise.
+func (o *AudioSpeechCapabilities) GetPhonemeHints() bool {
+	if o == nil || IsNil(o.PhonemeHints) {
+		var ret bool
+		return ret
+	}
+	return *o.PhonemeHints
+}
+
+// GetPhonemeHintsOk returns a tuple with the PhonemeHints field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AudioSpeechCapabilities) GetPhonemeHintsOk() (*bool, bool) {
+	if o == nil || IsNil(o.PhonemeHints) {
+		return nil, false
+	}
+	return o.PhonemeHints, true
+}
+
+// HasPhonemeHints returns a boolean if a field has been set.
+func (o *AudioSpeechCapabilities) HasPhonemeHints() bool {
+	if o != nil && !IsNil(o.PhonemeHints) {
+		return true
+	}
+
+	return false
+}
+
+// SetPhonemeHints gets a reference to the given bool and assigns it to the PhonemeHints field.
+func (o *AudioSpeechCapabilities) SetPhonemeHints(v bool) {
+	o.PhonemeHints = &v
+}
+
 // GetResponseFormats returns the ResponseFormats field value if set, zero value otherwise.
 func (o *AudioSpeechCapabilities) GetResponseFormats() []string {
 	if o == nil || IsNil(o.ResponseFormats) {
@@ -158,6 +234,12 @@ func (o AudioSpeechCapabilities) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Instruction) {
 		toSerialize["instruction"] = o.Instruction
+	}
+	if !IsNil(o.Expressiveness) {
+		toSerialize["expressiveness"] = o.Expressiveness
+	}
+	if !IsNil(o.PhonemeHints) {
+		toSerialize["phoneme_hints"] = o.PhonemeHints
 	}
 	if !IsNil(o.ResponseFormats) {
 		toSerialize["response_formats"] = o.ResponseFormats

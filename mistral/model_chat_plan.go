@@ -23,6 +23,7 @@ const (
 	CHATPLAN_INDIVIDUAL ChatPlan = "INDIVIDUAL"
 	CHATPLAN_EDU ChatPlan = "EDU"
 	CHATPLAN_TEAM ChatPlan = "TEAM"
+	CHATPLAN_MAX ChatPlan = "MAX"
 )
 
 // All allowed values of ChatPlan enum
@@ -30,6 +31,7 @@ var AllowedChatPlanEnumValues = []ChatPlan{
 	"INDIVIDUAL",
 	"EDU",
 	"TEAM",
+	"MAX",
 }
 
 func (v *ChatPlan) UnmarshalJSON(src []byte) error {

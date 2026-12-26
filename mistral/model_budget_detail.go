@@ -32,6 +32,8 @@ type BudgetDetail struct {
 	ResetAt time.Time `json:"reset_at"`
 	// Whether pay-as-you-go overage is enabled for this budget type. Only meaningful for the Vibe budget.
 	PaygEnabled *bool `json:"payg_enabled,omitempty"`
+	// The budget's windows: its billing period (`month`), then, on the Vibe budget for a user whose plan applies them, their own windows inside it (`week`, `5h`).
+	Windows []BudgetWindow `json:"windows,omitempty"`
 }
 
 type _BudgetDetail BudgetDetail
@@ -206,6 +208,38 @@ func (o *BudgetDetail) SetPaygEnabled(v bool) {
 	o.PaygEnabled = &v
 }
 
+// GetWindows returns the Windows field value if set, zero value otherwise.
+func (o *BudgetDetail) GetWindows() []BudgetWindow {
+	if o == nil || IsNil(o.Windows) {
+		var ret []BudgetWindow
+		return ret
+	}
+	return o.Windows
+}
+
+// GetWindowsOk returns a tuple with the Windows field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BudgetDetail) GetWindowsOk() ([]BudgetWindow, bool) {
+	if o == nil || IsNil(o.Windows) {
+		return nil, false
+	}
+	return o.Windows, true
+}
+
+// HasWindows returns a boolean if a field has been set.
+func (o *BudgetDetail) HasWindows() bool {
+	if o != nil && !IsNil(o.Windows) {
+		return true
+	}
+
+	return false
+}
+
+// SetWindows gets a reference to the given []BudgetWindow and assigns it to the Windows field.
+func (o *BudgetDetail) SetWindows(v []BudgetWindow) {
+	o.Windows = v
+}
+
 func (o BudgetDetail) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -224,6 +258,9 @@ func (o BudgetDetail) ToMap() (map[string]interface{}, error) {
 	toSerialize["reset_at"] = o.ResetAt
 	if !IsNil(o.PaygEnabled) {
 		toSerialize["payg_enabled"] = o.PaygEnabled
+	}
+	if !IsNil(o.Windows) {
+		toSerialize["windows"] = o.Windows
 	}
 	return toSerialize, nil
 }

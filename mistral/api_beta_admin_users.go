@@ -107,6 +107,147 @@ func (a *BetaAdminUsersAPIService) UsersApiAdminRolesGetRolesExecute(r ApiUsersA
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v RateLimitExceededOUT
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUsersApiAdminUsersCreateUserRequest struct {
+	ctx context.Context
+	ApiService *BetaAdminUsersAPIService
+	adminUserCreateIN *AdminUserCreateIN
+}
+
+func (r ApiUsersApiAdminUsersCreateUserRequest) AdminUserCreateIN(adminUserCreateIN AdminUserCreateIN) ApiUsersApiAdminUsersCreateUserRequest {
+	r.adminUserCreateIN = &adminUserCreateIN
+	return r
+}
+
+func (r ApiUsersApiAdminUsersCreateUserRequest) Execute() (*AdminUserOUT, *http.Response, error) {
+	return r.ApiService.UsersApiAdminUsersCreateUserExecute(r)
+}
+
+/*
+UsersApiAdminUsersCreateUser Create User
+
+Create one Organization member and return it.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiUsersApiAdminUsersCreateUserRequest
+*/
+func (a *BetaAdminUsersAPIService) UsersApiAdminUsersCreateUser(ctx context.Context) ApiUsersApiAdminUsersCreateUserRequest {
+	return ApiUsersApiAdminUsersCreateUserRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return AdminUserOUT
+func (a *BetaAdminUsersAPIService) UsersApiAdminUsersCreateUserExecute(r ApiUsersApiAdminUsersCreateUserRequest) (*AdminUserOUT, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *AdminUserOUT
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BetaAdminUsersAPIService.UsersApiAdminUsersCreateUser")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/admin/users/single"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.adminUserCreateIN == nil {
+		return localVarReturnValue, nil, reportError("adminUserCreateIN is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.adminUserCreateIN
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v AdminUserAlreadyMemberOUT
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v RateLimitExceededOUT
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 
@@ -217,6 +358,16 @@ func (a *BetaAdminUsersAPIService) UsersApiAdminUsersCreateUsersExecute(r ApiUse
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v RateLimitExceededOUT
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 
@@ -245,8 +396,9 @@ func (r ApiUsersApiAdminUsersDeactivateUserRequest) Execute() (*DeactivateUserOU
 /*
 UsersApiAdminUsersDeactivateUser Deactivate User
 
-Deactivate a user whose email address is on one of the Organization's verified domains: remove them from
-every organization they belong to, which revokes their API keys, and end their sessions.
+Deactivate a user whose email address is on one of the Organization's verified domains: end their sessions,
+delete their API keys and release their seats. Their memberships, groups and roles are kept, so that
+`POST /users/{user_id}/reactivate` can give their access back.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param userId User ID.
@@ -321,6 +473,16 @@ func (a *BetaAdminUsersAPIService) UsersApiAdminUsersDeactivateUserExecute(r Api
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v RateLimitExceededOUT
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 
@@ -342,14 +504,14 @@ type ApiUsersApiAdminUsersDeleteInviteRequest struct {
 	inviteUuid string
 }
 
-func (r ApiUsersApiAdminUsersDeleteInviteRequest) Execute() (*DeleteOUT, *http.Response, error) {
+func (r ApiUsersApiAdminUsersDeleteInviteRequest) Execute() (*DeleteInviteOUT, *http.Response, error) {
 	return r.ApiService.UsersApiAdminUsersDeleteInviteExecute(r)
 }
 
 /*
 UsersApiAdminUsersDeleteInvite Delete Invite
 
-Delete Invite
+Delete a pending Organization invitation.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param inviteUuid Organization invitation ID.
@@ -364,13 +526,13 @@ func (a *BetaAdminUsersAPIService) UsersApiAdminUsersDeleteInvite(ctx context.Co
 }
 
 // Execute executes the request
-//  @return DeleteOUT
-func (a *BetaAdminUsersAPIService) UsersApiAdminUsersDeleteInviteExecute(r ApiUsersApiAdminUsersDeleteInviteRequest) (*DeleteOUT, *http.Response, error) {
+//  @return DeleteInviteOUT
+func (a *BetaAdminUsersAPIService) UsersApiAdminUsersDeleteInviteExecute(r ApiUsersApiAdminUsersDeleteInviteRequest) (*DeleteInviteOUT, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *DeleteOUT
+		localVarReturnValue  *DeleteInviteOUT
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BetaAdminUsersAPIService.UsersApiAdminUsersDeleteInvite")
@@ -424,6 +586,16 @@ func (a *BetaAdminUsersAPIService) UsersApiAdminUsersDeleteInviteExecute(r ApiUs
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v RateLimitExceededOUT
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 
@@ -452,7 +624,9 @@ func (r ApiUsersApiAdminUsersDeleteUserRequest) Execute() (*DeleteOUT, *http.Res
 /*
 UsersApiAdminUsersDeleteUser Delete User
 
-Remove a member from the Organization.
+Remove a member from the Organization, whatever their account status.
+
+Members whose email is on one of the Organization's verified domains cannot be removed: deactivate them instead.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param userId User ID.
@@ -527,6 +701,16 @@ func (a *BetaAdminUsersAPIService) UsersApiAdminUsersDeleteUserExecute(r ApiUser
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v RateLimitExceededOUT
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 
@@ -552,7 +736,7 @@ func (r ApiUsersApiAdminUsersGetInviteRequest) Execute() ([]OrganizationUserInvi
 }
 
 /*
-UsersApiAdminUsersGetInvite Get Invite
+UsersApiAdminUsersGetInvite List Invites
 
 List pending Organization invitations.
 
@@ -626,6 +810,16 @@ func (a *BetaAdminUsersAPIService) UsersApiAdminUsersGetInviteExecute(r ApiUsers
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v RateLimitExceededOUT
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 
@@ -654,7 +848,7 @@ func (r ApiUsersApiAdminUsersGetUserRequest) Execute() (*AdminUserOUT, *http.Res
 /*
 UsersApiAdminUsersGetUser Get User
 
-Get details for an Organization member.
+Get details for an Organization member, including deactivated and blocked members.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param userId User ID.
@@ -729,6 +923,157 @@ func (a *BetaAdminUsersAPIService) UsersApiAdminUsersGetUserExecute(r ApiUsersAp
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v RateLimitExceededOUT
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUsersApiAdminUsersGetUserWorkspacesRequest struct {
+	ctx context.Context
+	ApiService *BetaAdminUsersAPIService
+	userId string
+	page *int32
+	pageSize *int32
+}
+
+// Page number to return.
+func (r ApiUsersApiAdminUsersGetUserWorkspacesRequest) Page(page int32) ApiUsersApiAdminUsersGetUserWorkspacesRequest {
+	r.page = &page
+	return r
+}
+
+// Maximum number of results per page.
+func (r ApiUsersApiAdminUsersGetUserWorkspacesRequest) PageSize(pageSize int32) ApiUsersApiAdminUsersGetUserWorkspacesRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r ApiUsersApiAdminUsersGetUserWorkspacesRequest) Execute() (*AdminUserWorkspacesOUT, *http.Response, error) {
+	return r.ApiService.UsersApiAdminUsersGetUserWorkspacesExecute(r)
+}
+
+/*
+UsersApiAdminUsersGetUserWorkspaces Get User Workspaces
+
+List the Workspaces an Organization member belongs to, with their roles.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param userId User ID.
+ @return ApiUsersApiAdminUsersGetUserWorkspacesRequest
+*/
+func (a *BetaAdminUsersAPIService) UsersApiAdminUsersGetUserWorkspaces(ctx context.Context, userId string) ApiUsersApiAdminUsersGetUserWorkspacesRequest {
+	return ApiUsersApiAdminUsersGetUserWorkspacesRequest{
+		ApiService: a,
+		ctx: ctx,
+		userId: userId,
+	}
+}
+
+// Execute executes the request
+//  @return AdminUserWorkspacesOUT
+func (a *BetaAdminUsersAPIService) UsersApiAdminUsersGetUserWorkspacesExecute(r ApiUsersApiAdminUsersGetUserWorkspacesRequest) (*AdminUserWorkspacesOUT, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *AdminUserWorkspacesOUT
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BetaAdminUsersAPIService.UsersApiAdminUsersGetUserWorkspaces")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/admin/users/{user_id}/workspaces"
+	localVarPath = strings.Replace(localVarPath, "{"+"user_id"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 25
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v RateLimitExceededOUT
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 
@@ -749,10 +1094,13 @@ type ApiUsersApiAdminUsersGetUsersRequest struct {
 	ApiService *BetaAdminUsersAPIService
 	page *int32
 	pageSize *int32
+	cursor *string
 	email *string
+	includeInactive *bool
 }
 
-// Page number to return.
+// Deprecated: use &#x60;cursor&#x60; instead. Page number to return. Page windows shift when members change between requests, so a full list read with &#x60;page&#x60; can miss or repeat rows.
+// Deprecated
 func (r ApiUsersApiAdminUsersGetUsersRequest) Page(page int32) ApiUsersApiAdminUsersGetUsersRequest {
 	r.page = &page
 	return r
@@ -764,9 +1112,21 @@ func (r ApiUsersApiAdminUsersGetUsersRequest) PageSize(pageSize int32) ApiUsersA
 	return r
 }
 
+// Continuation token from the &#x60;next_cursor&#x60; of a previous response. When set, the deprecated &#x60;page&#x60; is ignored and the response has no &#x60;total&#x60;. Prefer it over &#x60;page&#x60; to read a full, consistent list.
+func (r ApiUsersApiAdminUsersGetUsersRequest) Cursor(cursor string) ApiUsersApiAdminUsersGetUsersRequest {
+	r.cursor = &cursor
+	return r
+}
+
 // Email address to filter users and invitations.
 func (r ApiUsersApiAdminUsersGetUsersRequest) Email(email string) ApiUsersApiAdminUsersGetUsersRequest {
 	r.email = &email
+	return r
+}
+
+// Also return deactivated and blocked members.
+func (r ApiUsersApiAdminUsersGetUsersRequest) IncludeInactive(includeInactive bool) ApiUsersApiAdminUsersGetUsersRequest {
+	r.includeInactive = &includeInactive
 	return r
 }
 
@@ -778,6 +1138,35 @@ func (r ApiUsersApiAdminUsersGetUsersRequest) Execute() (*OrganizationAdminUsers
 UsersApiAdminUsersGetUsers Get Users
 
 List Organization members and pending invitations.
+
+**Collecting the full list.** Call the endpoint once, then pass the `next_cursor` of each response
+as `cursor` on the next request until `next_cursor` is `null`. Keep the same `page_size` and
+`include_inactive` on every request.
+
+**Guarantees with a cursor.**
+- Members are ordered by their membership ID, invitations by their invitation ID. Both IDs are
+  unique and never change, so the order is the same on every request.
+- Each membership and each pending invitation is returned at most once, even if members are
+  added, removed or deactivated while you page.
+- A member or invitation removed, deactivated, accepted or cancelled before the walk reaches it
+  is not returned.
+- A member removed and added back during the walk gets a new membership, so it can appear again
+  under the same `uuid`. Key your export on `uuid` and ignore repeats.
+- A member or invitation created during the collection is returned if you reach the end of the
+  list after it was created.
+- `total` is not computed (`null`), so it cannot change between pages.
+- Each page holds up to `page_size` members and up to `page_size` invitations. Once one list is
+  exhausted, later pages return it empty while the other continues.
+- A page can contain fewer than `page_size` members without being the last one: only a `null`
+  `next_cursor` marks the end.
+
+**Offset pagination is deprecated.** `page` still works, together with `page_size`, and still
+returns `total`, but it will be removed in a future version. Page windows shift when the
+organization changes between requests, so use the cursor to read a complete list. The
+`next_cursor` of an offset response continues from that page without gaps, so you can switch to
+the cursor at any point.
+
+An invalid `cursor` returns a 400.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiUsersApiAdminUsersGetUsersRequest
@@ -824,8 +1213,18 @@ func (a *BetaAdminUsersAPIService) UsersApiAdminUsersGetUsersExecute(r ApiUsersA
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page_size", defaultValue, "form", "")
 		r.pageSize = &defaultValue
 	}
+	if r.cursor != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "cursor", r.cursor, "form", "")
+	}
 	if r.email != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "email", r.email, "form", "")
+	}
+	if r.includeInactive != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "include_inactive", r.includeInactive, "form", "")
+	} else {
+		var defaultValue bool = false
+		parameterAddToHeaderOrQuery(localVarQueryParams, "include_inactive", defaultValue, "form", "")
+		r.includeInactive = &defaultValue
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -865,6 +1264,16 @@ func (a *BetaAdminUsersAPIService) UsersApiAdminUsersGetUsersExecute(r ApiUsersA
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v RateLimitExceededOUT
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -975,6 +1384,130 @@ func (a *BetaAdminUsersAPIService) UsersApiAdminUsersInviteUsersExecute(r ApiUse
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v RateLimitExceededOUT
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUsersApiAdminUsersReactivateUserRequest struct {
+	ctx context.Context
+	ApiService *BetaAdminUsersAPIService
+	userId string
+}
+
+func (r ApiUsersApiAdminUsersReactivateUserRequest) Execute() (*ReactivateUserOUT, *http.Response, error) {
+	return r.ApiService.UsersApiAdminUsersReactivateUserExecute(r)
+}
+
+/*
+UsersApiAdminUsersReactivateUser Reactivate User
+
+Reactivate a deactivated user whose email address is on one of the Organization's verified domains: give
+them their access back, with their seats when free ones remain.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param userId User ID.
+ @return ApiUsersApiAdminUsersReactivateUserRequest
+*/
+func (a *BetaAdminUsersAPIService) UsersApiAdminUsersReactivateUser(ctx context.Context, userId string) ApiUsersApiAdminUsersReactivateUserRequest {
+	return ApiUsersApiAdminUsersReactivateUserRequest{
+		ApiService: a,
+		ctx: ctx,
+		userId: userId,
+	}
+}
+
+// Execute executes the request
+//  @return ReactivateUserOUT
+func (a *BetaAdminUsersAPIService) UsersApiAdminUsersReactivateUserExecute(r ApiUsersApiAdminUsersReactivateUserRequest) (*ReactivateUserOUT, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ReactivateUserOUT
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BetaAdminUsersAPIService.UsersApiAdminUsersReactivateUser")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/admin/users/{user_id}/reactivate"
+	localVarPath = strings.Replace(localVarPath, "{"+"user_id"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v RateLimitExceededOUT
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1089,6 +1622,16 @@ func (a *BetaAdminUsersAPIService) UsersApiAdminUsersUpdateUserExecute(r ApiUser
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v RateLimitExceededOUT
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

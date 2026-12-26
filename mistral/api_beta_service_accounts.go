@@ -262,7 +262,8 @@ GetServiceAccountV1ServiceAccountsServiceAccountIdGet Get Service Account
 
 Retrieve a service account.
 
-Requires the Workspace admin (`workspace_admin`) role.
+Requires the `see_all_workspace_service_accounts` or `read_workspace_service_account` permission.
+Only the former returns the account's `role_ids`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param serviceAccountId
@@ -607,6 +608,7 @@ type ApiListServiceAccountsV1ServiceAccountsGetRequest struct {
 	includeDeleted *bool
 	q *string
 	order *SortOrder
+	kind *ServiceAccountKind
 }
 
 func (r ApiListServiceAccountsV1ServiceAccountsGetRequest) Offset(offset int32) ApiListServiceAccountsV1ServiceAccountsGetRequest {
@@ -639,6 +641,11 @@ func (r ApiListServiceAccountsV1ServiceAccountsGetRequest) Order(order SortOrder
 	return r
 }
 
+func (r ApiListServiceAccountsV1ServiceAccountsGetRequest) Kind(kind ServiceAccountKind) ApiListServiceAccountsV1ServiceAccountsGetRequest {
+	r.kind = &kind
+	return r
+}
+
 func (r ApiListServiceAccountsV1ServiceAccountsGetRequest) Execute() (*ListServiceAccountsResponse, *http.Response, error) {
 	return r.ApiService.ListServiceAccountsV1ServiceAccountsGetExecute(r)
 }
@@ -653,7 +660,8 @@ it. Omitting the workspace lists the whole organization and requires the Organiz
 admin (`organization_admin`) role instead.
 
 ``q`` narrows the list to accounts whose name or description contains it. ``order``
-sorts by creation time (ascending by default).
+sorts by creation time (ascending by default). ``kind`` narrows the list to one
+kind of service account; omitted, every kind is returned.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiListServiceAccountsV1ServiceAccountsGetRequest
@@ -691,6 +699,9 @@ func (a *BetaServiceAccountsAPIService) ListServiceAccountsV1ServiceAccountsGetE
 	if *r.offset < 0 {
 		return localVarReturnValue, nil, reportError("offset must be greater than 0")
 	}
+	if *r.offset > 2147483647 {
+		return localVarReturnValue, nil, reportError("offset must be less than 2147483647")
+	}
 	if r.limit == nil {
 		return localVarReturnValue, nil, reportError("limit is required and must be specified")
 	}
@@ -721,8 +732,126 @@ func (a *BetaServiceAccountsAPIService) ListServiceAccountsV1ServiceAccountsGetE
 		parameterAddToHeaderOrQuery(localVarQueryParams, "order", defaultValue, "form", "")
 		r.order = &defaultValue
 	}
+	if r.kind != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "kind", r.kind, "form", "")
+	}
 	parameterAddToHeaderOrQuery(localVarQueryParams, "offset", r.offset, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v HTTPValidationError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostRequest struct {
+	ctx context.Context
+	ApiService *BetaServiceAccountsAPIService
+	serviceAccountId string
+}
+
+func (r ApiResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostRequest) Execute() (*ServiceAccount, *http.Response, error) {
+	return r.ApiService.ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostExecute(r)
+}
+
+/*
+ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePost Resume Service Account
+
+Resume a suspended service account so it can authenticate again.
+
+Requires the Workspace admin (`workspace_admin`) role.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param serviceAccountId
+ @return ApiResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostRequest
+*/
+func (a *BetaServiceAccountsAPIService) ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePost(ctx context.Context, serviceAccountId string) ApiResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostRequest {
+	return ApiResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostRequest{
+		ApiService: a,
+		ctx: ctx,
+		serviceAccountId: serviceAccountId,
+	}
+}
+
+// Execute executes the request
+//  @return ServiceAccount
+func (a *BetaServiceAccountsAPIService) ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostExecute(r ApiResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePostRequest) (*ServiceAccount, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ServiceAccount
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BetaServiceAccountsAPIService.ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePost")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/service-accounts/{service_account_id}/resume"
+	localVarPath = strings.Replace(localVarPath, "{"+"service_account_id"+"}", url.PathEscape(parameterValueToString(r.serviceAccountId, "serviceAccountId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -913,6 +1042,121 @@ func (a *BetaServiceAccountsAPIService) SetServiceAccountRolesV1ServiceAccountsS
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiSuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostRequest struct {
+	ctx context.Context
+	ApiService *BetaServiceAccountsAPIService
+	serviceAccountId string
+}
+
+func (r ApiSuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostRequest) Execute() (*ServiceAccount, *http.Response, error) {
+	return r.ApiService.SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostExecute(r)
+}
+
+/*
+SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPost Suspend Service Account
+
+Suspend a service account so it can no longer authenticate, until it is resumed.
+
+Requires the Workspace admin (`workspace_admin`) role.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param serviceAccountId
+ @return ApiSuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostRequest
+*/
+func (a *BetaServiceAccountsAPIService) SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPost(ctx context.Context, serviceAccountId string) ApiSuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostRequest {
+	return ApiSuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostRequest{
+		ApiService: a,
+		ctx: ctx,
+		serviceAccountId: serviceAccountId,
+	}
+}
+
+// Execute executes the request
+//  @return ServiceAccount
+func (a *BetaServiceAccountsAPIService) SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostExecute(r ApiSuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPostRequest) (*ServiceAccount, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ServiceAccount
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BetaServiceAccountsAPIService.SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPost")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/v1/service-accounts/{service_account_id}/suspend"
+	localVarPath = strings.Replace(localVarPath, "{"+"service_account_id"+"}", url.PathEscape(parameterValueToString(r.serviceAccountId, "serviceAccountId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 422 {
+			var v HTTPValidationError
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiUpdateServiceAccountV1ServiceAccountsServiceAccountIdPatchRequest struct {
 	ctx context.Context
 	ApiService *BetaServiceAccountsAPIService
@@ -934,6 +1178,7 @@ UpdateServiceAccountV1ServiceAccountsServiceAccountIdPatch Update Service Accoun
 
 Update a service account.
 
+`role_ids`, when set, becomes the account's full set of workspace roles.
 Requires the Workspace admin (`workspace_admin`) role.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().

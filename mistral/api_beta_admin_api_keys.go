@@ -34,7 +34,7 @@ func (r ApiUsersApiAdminApiKeysCreateApiKeyRequest) AdminCreateAPIKeyIN(adminCre
 	return r
 }
 
-func (r ApiUsersApiAdminApiKeysCreateApiKeyRequest) Execute() (*APIKeyOUT, *http.Response, error) {
+func (r ApiUsersApiAdminApiKeysCreateApiKeyRequest) Execute() (*AdminCreatedAPIKeyOut, *http.Response, error) {
 	return r.ApiService.UsersApiAdminApiKeysCreateApiKeyExecute(r)
 }
 
@@ -54,13 +54,13 @@ func (a *BetaAdminApiKeysAPIService) UsersApiAdminApiKeysCreateApiKey(ctx contex
 }
 
 // Execute executes the request
-//  @return APIKeyOUT
-func (a *BetaAdminApiKeysAPIService) UsersApiAdminApiKeysCreateApiKeyExecute(r ApiUsersApiAdminApiKeysCreateApiKeyRequest) (*APIKeyOUT, *http.Response, error) {
+//  @return AdminCreatedAPIKeyOut
+func (a *BetaAdminApiKeysAPIService) UsersApiAdminApiKeysCreateApiKeyExecute(r ApiUsersApiAdminApiKeysCreateApiKeyRequest) (*AdminCreatedAPIKeyOut, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *APIKeyOUT
+		localVarReturnValue  *AdminCreatedAPIKeyOut
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BetaAdminApiKeysAPIService.UsersApiAdminApiKeysCreateApiKey")
@@ -117,6 +117,16 @@ func (a *BetaAdminApiKeysAPIService) UsersApiAdminApiKeysCreateApiKeyExecute(r A
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v RateLimitExceededOUT
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -221,6 +231,16 @@ func (a *BetaAdminApiKeysAPIService) UsersApiAdminApiKeysDeleteApiKeyExecute(r A
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v RateLimitExceededOUT
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
 
@@ -262,7 +282,7 @@ func (r ApiUsersApiAdminApiKeysGetApiKeysRequest) Name(name string) ApiUsersApiA
 	return r
 }
 
-func (r ApiUsersApiAdminApiKeysGetApiKeysRequest) Execute() (*APIKeysExtendedOUT, *http.Response, error) {
+func (r ApiUsersApiAdminApiKeysGetApiKeysRequest) Execute() (*AdminAPIKeysOut, *http.Response, error) {
 	return r.ApiService.UsersApiAdminApiKeysGetApiKeysExecute(r)
 }
 
@@ -282,13 +302,13 @@ func (a *BetaAdminApiKeysAPIService) UsersApiAdminApiKeysGetApiKeys(ctx context.
 }
 
 // Execute executes the request
-//  @return APIKeysExtendedOUT
-func (a *BetaAdminApiKeysAPIService) UsersApiAdminApiKeysGetApiKeysExecute(r ApiUsersApiAdminApiKeysGetApiKeysRequest) (*APIKeysExtendedOUT, *http.Response, error) {
+//  @return AdminAPIKeysOut
+func (a *BetaAdminApiKeysAPIService) UsersApiAdminApiKeysGetApiKeysExecute(r ApiUsersApiAdminApiKeysGetApiKeysRequest) (*AdminAPIKeysOut, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *APIKeysExtendedOUT
+		localVarReturnValue  *AdminAPIKeysOut
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BetaAdminApiKeysAPIService.UsersApiAdminApiKeysGetApiKeys")
@@ -357,6 +377,16 @@ func (a *BetaAdminApiKeysAPIService) UsersApiAdminApiKeysGetApiKeysExecute(r Api
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v RateLimitExceededOUT
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

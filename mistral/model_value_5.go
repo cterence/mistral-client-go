@@ -19,6 +19,7 @@ import (
 
 // Value5 struct for Value5
 type Value5 struct {
+	Bool *bool
 	Float32 *float32
 	Int32 *int32
 	String *string
@@ -28,6 +29,19 @@ type Value5 struct {
 // Unmarshal JSON data into any of the pointers in the struct
 func (dst *Value5) UnmarshalJSON(data []byte) error {
 	var err error
+	// try to unmarshal JSON data into Bool
+	err = json.Unmarshal(data, &dst.Bool);
+	if err == nil {
+		jsonBool, _ := json.Marshal(dst.Bool)
+		if string(jsonBool) == "{}" { // empty struct
+			dst.Bool = nil
+		} else {
+			return nil // data stored in dst.Bool, return on the first match
+		}
+	} else {
+		dst.Bool = nil
+	}
+
 	// try to unmarshal JSON data into Float32
 	err = json.Unmarshal(data, &dst.Float32);
 	if err == nil {
@@ -85,6 +99,10 @@ func (dst *Value5) UnmarshalJSON(data []byte) error {
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src Value5) MarshalJSON() ([]byte, error) {
+	if src.Bool != nil {
+		return json.Marshal(&src.Bool)
+	}
+
 	if src.Float32 != nil {
 		return json.Marshal(&src.Float32)
 	}

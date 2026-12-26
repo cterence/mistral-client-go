@@ -28,6 +28,7 @@ type ModelCapabilities struct {
 	Ocr *bool `json:"ocr,omitempty"`
 	Classification *bool `json:"classification,omitempty"`
 	Moderation *bool `json:"moderation,omitempty"`
+	Embedding *bool `json:"embedding,omitempty"`
 	Audio *bool `json:"audio,omitempty"`
 	AudioTranscription *bool `json:"audio_transcription,omitempty"`
 	AudioTranscriptionRealtime *bool `json:"audio_transcription_realtime,omitempty"`
@@ -59,6 +60,8 @@ func NewModelCapabilities() *ModelCapabilities {
 	this.Classification = &classification
 	var moderation bool = false
 	this.Moderation = &moderation
+	var embedding bool = false
+	this.Embedding = &embedding
 	var audio bool = false
 	this.Audio = &audio
 	var audioTranscription bool = false
@@ -95,6 +98,8 @@ func NewModelCapabilitiesWithDefaults() *ModelCapabilities {
 	this.Classification = &classification
 	var moderation bool = false
 	this.Moderation = &moderation
+	var embedding bool = false
+	this.Embedding = &embedding
 	var audio bool = false
 	this.Audio = &audio
 	var audioTranscription bool = false
@@ -396,6 +401,38 @@ func (o *ModelCapabilities) SetModeration(v bool) {
 	o.Moderation = &v
 }
 
+// GetEmbedding returns the Embedding field value if set, zero value otherwise.
+func (o *ModelCapabilities) GetEmbedding() bool {
+	if o == nil || IsNil(o.Embedding) {
+		var ret bool
+		return ret
+	}
+	return *o.Embedding
+}
+
+// GetEmbeddingOk returns a tuple with the Embedding field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ModelCapabilities) GetEmbeddingOk() (*bool, bool) {
+	if o == nil || IsNil(o.Embedding) {
+		return nil, false
+	}
+	return o.Embedding, true
+}
+
+// HasEmbedding returns a boolean if a field has been set.
+func (o *ModelCapabilities) HasEmbedding() bool {
+	if o != nil && !IsNil(o.Embedding) {
+		return true
+	}
+
+	return false
+}
+
+// SetEmbedding gets a reference to the given bool and assigns it to the Embedding field.
+func (o *ModelCapabilities) SetEmbedding(v bool) {
+	o.Embedding = &v
+}
+
 // GetAudio returns the Audio field value if set, zero value otherwise.
 func (o *ModelCapabilities) GetAudio() bool {
 	if o == nil || IsNil(o.Audio) {
@@ -592,6 +629,9 @@ func (o ModelCapabilities) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Moderation) {
 		toSerialize["moderation"] = o.Moderation
+	}
+	if !IsNil(o.Embedding) {
+		toSerialize["embedding"] = o.Embedding
 	}
 	if !IsNil(o.Audio) {
 		toSerialize["audio"] = o.Audio

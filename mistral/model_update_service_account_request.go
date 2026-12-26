@@ -20,6 +20,8 @@ var _ MappedNullable = &UpdateServiceAccountRequest{}
 // UpdateServiceAccountRequest struct for UpdateServiceAccountRequest
 type UpdateServiceAccountRequest struct {
 	Description NullableString `json:"description,omitempty"`
+	// Workspace role UUIDs that become the service account's full set of roles; omit to keep them.
+	RoleIds []string `json:"role_ids,omitempty"`
 }
 
 // NewUpdateServiceAccountRequest instantiates a new UpdateServiceAccountRequest object
@@ -81,6 +83,39 @@ func (o *UpdateServiceAccountRequest) UnsetDescription() {
 	o.Description.Unset()
 }
 
+// GetRoleIds returns the RoleIds field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateServiceAccountRequest) GetRoleIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.RoleIds
+}
+
+// GetRoleIdsOk returns a tuple with the RoleIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateServiceAccountRequest) GetRoleIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.RoleIds) {
+		return nil, false
+	}
+	return o.RoleIds, true
+}
+
+// HasRoleIds returns a boolean if a field has been set.
+func (o *UpdateServiceAccountRequest) HasRoleIds() bool {
+	if o != nil && !IsNil(o.RoleIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetRoleIds gets a reference to the given []string and assigns it to the RoleIds field.
+func (o *UpdateServiceAccountRequest) SetRoleIds(v []string) {
+	o.RoleIds = v
+}
+
 func (o UpdateServiceAccountRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -93,6 +128,9 @@ func (o UpdateServiceAccountRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if o.Description.IsSet() {
 		toSerialize["description"] = o.Description.Get()
+	}
+	if o.RoleIds != nil {
+		toSerialize["role_ids"] = o.RoleIds
 	}
 	return toSerialize, nil
 }

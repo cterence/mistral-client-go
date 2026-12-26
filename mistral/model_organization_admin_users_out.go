@@ -24,13 +24,15 @@ type OrganizationAdminUsersOUT struct {
 	// Organization members on this page.
 	Members []AdminOrganizationMemberOUT `json:"members"`
 	// Pending Organization invitations on this page.
-	Invites []OrganizationInviteOUT `json:"invites"`
-	// Total number of users and invitations that match the request.
+	Invites []AdminOrganizationInviteOUT `json:"invites"`
+	// Total number of Organization members that match the request. Pending invitations are not counted. `null` when paginating with a cursor.
 	Total NullableInt32 `json:"total"`
-	// Page number returned.
+	// Page number returned. `null` when paginating with a cursor.
 	Page NullableInt32 `json:"page"`
 	// Maximum number of results per page.
 	PageSize NullableInt32 `json:"page_size"`
+	// Opaque token to pass as `cursor` to get the next page. `null` when there are no more members and invitations. Members and invitations are each ordered by a stable, unique key, so following the cursor returns each membership and each invitation at most once even if the organization changes between requests. Rows removed before the walk reaches them are not returned, and a member removed and added back during the walk can appear again under the same `uuid`: key on `uuid` and ignore repeats.
+	NextCursor NullableString `json:"next_cursor,omitempty"`
 }
 
 type _OrganizationAdminUsersOUT OrganizationAdminUsersOUT
@@ -39,7 +41,7 @@ type _OrganizationAdminUsersOUT OrganizationAdminUsersOUT
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOrganizationAdminUsersOUT(members []AdminOrganizationMemberOUT, invites []OrganizationInviteOUT, total NullableInt32, page NullableInt32, pageSize NullableInt32) *OrganizationAdminUsersOUT {
+func NewOrganizationAdminUsersOUT(members []AdminOrganizationMemberOUT, invites []AdminOrganizationInviteOUT, total NullableInt32, page NullableInt32, pageSize NullableInt32) *OrganizationAdminUsersOUT {
 	this := OrganizationAdminUsersOUT{}
 	this.Members = members
 	this.Invites = invites
@@ -82,9 +84,9 @@ func (o *OrganizationAdminUsersOUT) SetMembers(v []AdminOrganizationMemberOUT) {
 }
 
 // GetInvites returns the Invites field value
-func (o *OrganizationAdminUsersOUT) GetInvites() []OrganizationInviteOUT {
+func (o *OrganizationAdminUsersOUT) GetInvites() []AdminOrganizationInviteOUT {
 	if o == nil {
-		var ret []OrganizationInviteOUT
+		var ret []AdminOrganizationInviteOUT
 		return ret
 	}
 
@@ -93,7 +95,7 @@ func (o *OrganizationAdminUsersOUT) GetInvites() []OrganizationInviteOUT {
 
 // GetInvitesOk returns a tuple with the Invites field value
 // and a boolean to check if the value has been set.
-func (o *OrganizationAdminUsersOUT) GetInvitesOk() ([]OrganizationInviteOUT, bool) {
+func (o *OrganizationAdminUsersOUT) GetInvitesOk() ([]AdminOrganizationInviteOUT, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -101,7 +103,7 @@ func (o *OrganizationAdminUsersOUT) GetInvitesOk() ([]OrganizationInviteOUT, boo
 }
 
 // SetInvites sets field value
-func (o *OrganizationAdminUsersOUT) SetInvites(v []OrganizationInviteOUT) {
+func (o *OrganizationAdminUsersOUT) SetInvites(v []AdminOrganizationInviteOUT) {
 	o.Invites = v
 }
 
@@ -183,6 +185,48 @@ func (o *OrganizationAdminUsersOUT) SetPageSize(v int32) {
 	o.PageSize.Set(&v)
 }
 
+// GetNextCursor returns the NextCursor field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OrganizationAdminUsersOUT) GetNextCursor() string {
+	if o == nil || IsNil(o.NextCursor.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.NextCursor.Get()
+}
+
+// GetNextCursorOk returns a tuple with the NextCursor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OrganizationAdminUsersOUT) GetNextCursorOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.NextCursor.Get(), o.NextCursor.IsSet()
+}
+
+// HasNextCursor returns a boolean if a field has been set.
+func (o *OrganizationAdminUsersOUT) HasNextCursor() bool {
+	if o != nil && o.NextCursor.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNextCursor gets a reference to the given NullableString and assigns it to the NextCursor field.
+func (o *OrganizationAdminUsersOUT) SetNextCursor(v string) {
+	o.NextCursor.Set(&v)
+}
+// SetNextCursorNil sets the value for NextCursor to be an explicit nil
+func (o *OrganizationAdminUsersOUT) SetNextCursorNil() {
+	o.NextCursor.Set(nil)
+}
+
+// UnsetNextCursor ensures that no value is present for NextCursor, not even an explicit nil
+func (o *OrganizationAdminUsersOUT) UnsetNextCursor() {
+	o.NextCursor.Unset()
+}
+
 func (o OrganizationAdminUsersOUT) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -198,6 +242,9 @@ func (o OrganizationAdminUsersOUT) ToMap() (map[string]interface{}, error) {
 	toSerialize["total"] = o.Total.Get()
 	toSerialize["page"] = o.Page.Get()
 	toSerialize["page_size"] = o.PageSize.Get()
+	if o.NextCursor.IsSet() {
+		toSerialize["next_cursor"] = o.NextCursor.Get()
+	}
 	return toSerialize, nil
 }
 

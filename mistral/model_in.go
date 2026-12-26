@@ -23,7 +23,7 @@ var _ MappedNullable = &In{}
 type In struct {
 	Type *string `json:"type,omitempty"`
 	Field string `json:"field"`
-	Values []ValuesInner `json:"values"`
+	Values []ValuesInner1 `json:"values"`
 }
 
 type _In In
@@ -32,7 +32,7 @@ type _In In
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewIn(field string, values []ValuesInner) *In {
+func NewIn(field string, values []ValuesInner1) *In {
 	this := In{}
 	var type_ string = "in"
 	this.Type = &type_
@@ -108,9 +108,9 @@ func (o *In) SetField(v string) {
 }
 
 // GetValues returns the Values field value
-func (o *In) GetValues() []ValuesInner {
+func (o *In) GetValues() []ValuesInner1 {
 	if o == nil {
-		var ret []ValuesInner
+		var ret []ValuesInner1
 		return ret
 	}
 
@@ -119,7 +119,7 @@ func (o *In) GetValues() []ValuesInner {
 
 // GetValuesOk returns a tuple with the Values field value
 // and a boolean to check if the value has been set.
-func (o *In) GetValuesOk() ([]ValuesInner, bool) {
+func (o *In) GetValuesOk() ([]ValuesInner1, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -127,7 +127,7 @@ func (o *In) GetValuesOk() ([]ValuesInner, bool) {
 }
 
 // SetValues sets field value
-func (o *In) SetValues(v []ValuesInner) {
+func (o *In) SetValues(v []ValuesInner1) {
 	o.Values = v
 }
 

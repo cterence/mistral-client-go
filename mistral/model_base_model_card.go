@@ -39,6 +39,7 @@ type BaseModelCard struct {
 	Type *string `json:"type,omitempty"`
 	AudioTranscriptionCapabilities NullableAudioTranscriptionCapabilities `json:"audio_transcription_capabilities,omitempty"`
 	AudioSpeechCapabilities NullableAudioSpeechCapabilities `json:"audio_speech_capabilities,omitempty"`
+	ReleasedAt NullableString `json:"released_at,omitempty"`
 }
 
 type _BaseModelCard BaseModelCard
@@ -690,6 +691,48 @@ func (o *BaseModelCard) UnsetAudioSpeechCapabilities() {
 	o.AudioSpeechCapabilities.Unset()
 }
 
+// GetReleasedAt returns the ReleasedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *BaseModelCard) GetReleasedAt() string {
+	if o == nil || IsNil(o.ReleasedAt.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ReleasedAt.Get()
+}
+
+// GetReleasedAtOk returns a tuple with the ReleasedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *BaseModelCard) GetReleasedAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ReleasedAt.Get(), o.ReleasedAt.IsSet()
+}
+
+// HasReleasedAt returns a boolean if a field has been set.
+func (o *BaseModelCard) HasReleasedAt() bool {
+	if o != nil && o.ReleasedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReleasedAt gets a reference to the given NullableString and assigns it to the ReleasedAt field.
+func (o *BaseModelCard) SetReleasedAt(v string) {
+	o.ReleasedAt.Set(&v)
+}
+// SetReleasedAtNil sets the value for ReleasedAt to be an explicit nil
+func (o *BaseModelCard) SetReleasedAtNil() {
+	o.ReleasedAt.Set(nil)
+}
+
+// UnsetReleasedAt ensures that no value is present for ReleasedAt, not even an explicit nil
+func (o *BaseModelCard) UnsetReleasedAt() {
+	o.ReleasedAt.Unset()
+}
+
 func (o BaseModelCard) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -746,6 +789,9 @@ func (o BaseModelCard) ToMap() (map[string]interface{}, error) {
 	}
 	if o.AudioSpeechCapabilities.IsSet() {
 		toSerialize["audio_speech_capabilities"] = o.AudioSpeechCapabilities.Get()
+	}
+	if o.ReleasedAt.IsSet() {
+		toSerialize["released_at"] = o.ReleasedAt.Get()
 	}
 	return toSerialize, nil
 }

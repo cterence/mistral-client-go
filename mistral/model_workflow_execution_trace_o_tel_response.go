@@ -50,6 +50,8 @@ type WorkflowExecutionTraceOTelResponse struct {
 	Result NullableAnyOf `json:"result"`
 	// The execution's search keys (metadata), if requested via include_search_keys.
 	SearchKeys map[string]*string `json:"search_keys,omitempty"`
+	// Why the execution stopped, when the API can tell. Today only WF_1116: Billing's spend check terminated its latest run before any worker ran it.
+	Error NullableExecutionError `json:"error,omitempty"`
 	// The data source of the trace
 	DataSource string `json:"data_source"`
 	// The ID of the trace
@@ -544,6 +546,48 @@ func (o *WorkflowExecutionTraceOTelResponse) SetSearchKeys(v map[string]*string)
 	o.SearchKeys = v
 }
 
+// GetError returns the Error field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkflowExecutionTraceOTelResponse) GetError() ExecutionError {
+	if o == nil || IsNil(o.Error.Get()) {
+		var ret ExecutionError
+		return ret
+	}
+	return *o.Error.Get()
+}
+
+// GetErrorOk returns a tuple with the Error field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkflowExecutionTraceOTelResponse) GetErrorOk() (*ExecutionError, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Error.Get(), o.Error.IsSet()
+}
+
+// HasError returns a boolean if a field has been set.
+func (o *WorkflowExecutionTraceOTelResponse) HasError() bool {
+	if o != nil && o.Error.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetError gets a reference to the given NullableExecutionError and assigns it to the Error field.
+func (o *WorkflowExecutionTraceOTelResponse) SetError(v ExecutionError) {
+	o.Error.Set(&v)
+}
+// SetErrorNil sets the value for Error to be an explicit nil
+func (o *WorkflowExecutionTraceOTelResponse) SetErrorNil() {
+	o.Error.Set(nil)
+}
+
+// UnsetError ensures that no value is present for Error, not even an explicit nil
+func (o *WorkflowExecutionTraceOTelResponse) UnsetError() {
+	o.Error.Unset()
+}
+
 // GetDataSource returns the DataSource field value
 func (o *WorkflowExecutionTraceOTelResponse) GetDataSource() string {
 	if o == nil {
@@ -689,6 +733,9 @@ func (o WorkflowExecutionTraceOTelResponse) ToMap() (map[string]interface{}, err
 	toSerialize["result"] = o.Result.Get()
 	if o.SearchKeys != nil {
 		toSerialize["search_keys"] = o.SearchKeys
+	}
+	if o.Error.IsSet() {
+		toSerialize["error"] = o.Error.Get()
 	}
 	toSerialize["data_source"] = o.DataSource
 	if o.OtelTraceId.IsSet() {

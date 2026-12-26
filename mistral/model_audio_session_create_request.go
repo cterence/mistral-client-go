@@ -28,6 +28,8 @@ type AudioSessionCreateRequest struct {
 	WelcomeMessage NullableString `json:"welcome_message,omitempty"`
 	AgentId NullableString `json:"agent_id,omitempty"`
 	AgentVersion NullableInt32 `json:"agent_version,omitempty"`
+	// Custom worker to dispatch to: omit it for the managed worker, send an empty string for the workspace's default custom worker, or the name a worker registered with. Custom workers must be enabled for the workspace.
+	WorkerName NullableString `json:"worker_name,omitempty" validate:"regexp=^[A-Za-z0-9_-]{0\\,64}$"`
 }
 
 // NewAudioSessionCreateRequest instantiates a new AudioSessionCreateRequest object
@@ -376,6 +378,48 @@ func (o *AudioSessionCreateRequest) UnsetAgentVersion() {
 	o.AgentVersion.Unset()
 }
 
+// GetWorkerName returns the WorkerName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AudioSessionCreateRequest) GetWorkerName() string {
+	if o == nil || IsNil(o.WorkerName.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.WorkerName.Get()
+}
+
+// GetWorkerNameOk returns a tuple with the WorkerName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AudioSessionCreateRequest) GetWorkerNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.WorkerName.Get(), o.WorkerName.IsSet()
+}
+
+// HasWorkerName returns a boolean if a field has been set.
+func (o *AudioSessionCreateRequest) HasWorkerName() bool {
+	if o != nil && o.WorkerName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWorkerName gets a reference to the given NullableString and assigns it to the WorkerName field.
+func (o *AudioSessionCreateRequest) SetWorkerName(v string) {
+	o.WorkerName.Set(&v)
+}
+// SetWorkerNameNil sets the value for WorkerName to be an explicit nil
+func (o *AudioSessionCreateRequest) SetWorkerNameNil() {
+	o.WorkerName.Set(nil)
+}
+
+// UnsetWorkerName ensures that no value is present for WorkerName, not even an explicit nil
+func (o *AudioSessionCreateRequest) UnsetWorkerName() {
+	o.WorkerName.Unset()
+}
+
 func (o AudioSessionCreateRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -412,6 +456,9 @@ func (o AudioSessionCreateRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.AgentVersion.IsSet() {
 		toSerialize["agent_version"] = o.AgentVersion.Get()
+	}
+	if o.WorkerName.IsSet() {
+		toSerialize["worker_name"] = o.WorkerName.Get()
 	}
 	return toSerialize, nil
 }
