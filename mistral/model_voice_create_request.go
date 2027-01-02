@@ -25,9 +25,7 @@ type VoiceCreateRequest struct {
 	Name string `json:"name"`
 	Languages []string `json:"languages,omitempty"`
 	Gender NullableVoiceGender `json:"gender,omitempty"`
-	Age NullableInt32 `json:"age,omitempty"`
 	Tags []string `json:"tags,omitempty"`
-	Color NullableString `json:"color,omitempty"`
 	Description NullableString `json:"description,omitempty"`
 	RetentionNotice *int32 `json:"retention_notice,omitempty"`
 	// Base64-encoded audio file
@@ -158,48 +156,6 @@ func (o *VoiceCreateRequest) UnsetGender() {
 	o.Gender.Unset()
 }
 
-// GetAge returns the Age field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VoiceCreateRequest) GetAge() int32 {
-	if o == nil || IsNil(o.Age.Get()) {
-		var ret int32
-		return ret
-	}
-	return *o.Age.Get()
-}
-
-// GetAgeOk returns a tuple with the Age field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VoiceCreateRequest) GetAgeOk() (*int32, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Age.Get(), o.Age.IsSet()
-}
-
-// HasAge returns a boolean if a field has been set.
-func (o *VoiceCreateRequest) HasAge() bool {
-	if o != nil && o.Age.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAge gets a reference to the given NullableInt32 and assigns it to the Age field.
-func (o *VoiceCreateRequest) SetAge(v int32) {
-	o.Age.Set(&v)
-}
-// SetAgeNil sets the value for Age to be an explicit nil
-func (o *VoiceCreateRequest) SetAgeNil() {
-	o.Age.Set(nil)
-}
-
-// UnsetAge ensures that no value is present for Age, not even an explicit nil
-func (o *VoiceCreateRequest) UnsetAge() {
-	o.Age.Unset()
-}
-
 // GetTags returns the Tags field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *VoiceCreateRequest) GetTags() []string {
 	if o == nil {
@@ -231,48 +187,6 @@ func (o *VoiceCreateRequest) HasTags() bool {
 // SetTags gets a reference to the given []string and assigns it to the Tags field.
 func (o *VoiceCreateRequest) SetTags(v []string) {
 	o.Tags = v
-}
-
-// GetColor returns the Color field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VoiceCreateRequest) GetColor() string {
-	if o == nil || IsNil(o.Color.Get()) {
-		var ret string
-		return ret
-	}
-	return *o.Color.Get()
-}
-
-// GetColorOk returns a tuple with the Color field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VoiceCreateRequest) GetColorOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Color.Get(), o.Color.IsSet()
-}
-
-// HasColor returns a boolean if a field has been set.
-func (o *VoiceCreateRequest) HasColor() bool {
-	if o != nil && o.Color.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetColor gets a reference to the given NullableString and assigns it to the Color field.
-func (o *VoiceCreateRequest) SetColor(v string) {
-	o.Color.Set(&v)
-}
-// SetColorNil sets the value for Color to be an explicit nil
-func (o *VoiceCreateRequest) SetColorNil() {
-	o.Color.Set(nil)
-}
-
-// UnsetColor ensures that no value is present for Color, not even an explicit nil
-func (o *VoiceCreateRequest) UnsetColor() {
-	o.Color.Unset()
 }
 
 // GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -450,14 +364,8 @@ func (o VoiceCreateRequest) ToMap() (map[string]interface{}, error) {
 	if o.Gender.IsSet() {
 		toSerialize["gender"] = o.Gender.Get()
 	}
-	if o.Age.IsSet() {
-		toSerialize["age"] = o.Age.Get()
-	}
 	if o.Tags != nil {
 		toSerialize["tags"] = o.Tags
-	}
-	if o.Color.IsSet() {
-		toSerialize["color"] = o.Color.Get()
 	}
 	if o.Description.IsSet() {
 		toSerialize["description"] = o.Description.Get()

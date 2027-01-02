@@ -16,7 +16,7 @@ import (
 )
 
 
-// Input5 Input data for the signal, matching its schema
+// Input5 Input data for the query, matching its schema
 type Input5 struct {
 	NetworkEncodedInput *NetworkEncodedInput
 	MapmapOfStringAny *map[string]interface{}

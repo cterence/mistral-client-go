@@ -21,6 +21,7 @@ var _ MappedNullable = &TranscriptionStreamEvents{}
 
 // TranscriptionStreamEvents struct for TranscriptionStreamEvents
 type TranscriptionStreamEvents struct {
+	// Name of the event, the same as the `type` of its data.
 	Event TranscriptionStreamEventTypes `json:"event"`
 	Data Data4 `json:"data"`
 }

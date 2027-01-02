@@ -22,12 +22,14 @@ type EntityType string
 const (
 	ENTITYTYPE_USER EntityType = "User"
 	ENTITYTYPE_WORKSPACE EntityType = "Workspace"
+	ENTITYTYPE_GROUP EntityType = "Group"
 )
 
 // All allowed values of EntityType enum
 var AllowedEntityTypeEnumValues = []EntityType{
 	"User",
 	"Workspace",
+	"Group",
 }
 
 func (v *EntityType) UnmarshalJSON(src []byte) error {

@@ -40,7 +40,7 @@ func (r ApiCreateClientSessionV1ClientSessionsPostRequest) Execute() (*CreateRea
 /*
 CreateClientSessionV1ClientSessionsPost Create Client Session
 
-Create a client session. Requires the `create_client_session` permission.
+Create a client session. Requires the `client_sessions.create` permission.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiCreateClientSessionV1ClientSessionsPostRequest

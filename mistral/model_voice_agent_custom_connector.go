@@ -23,9 +23,10 @@ var _ MappedNullable = &VoiceAgentCustomConnector{}
 type VoiceAgentCustomConnector struct {
 	Type *string `json:"type,omitempty"`
 	ConnectorId string `json:"connector_id"`
-	Authorization NullableCustomConnectorAuthorization `json:"authorization,omitempty"`
 	ToolConfiguration NullableToolConfiguration `json:"tool_configuration,omitempty"`
-	Filler NullableStaticToolFiller `json:"filler,omitempty"`
+	Filler NullableHangUpToolFiller `json:"filler,omitempty"`
+	// Maximum time in milliseconds the agent waits for each tool call on this connector. Applies to all tools of the connector. Defaults to 30000 when unset. Between 5000 and 60000.
+	TimeoutMs NullableInt32 `json:"timeout_ms,omitempty"`
 }
 
 type _VoiceAgentCustomConnector VoiceAgentCustomConnector
@@ -108,48 +109,6 @@ func (o *VoiceAgentCustomConnector) SetConnectorId(v string) {
 	o.ConnectorId = v
 }
 
-// GetAuthorization returns the Authorization field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VoiceAgentCustomConnector) GetAuthorization() CustomConnectorAuthorization {
-	if o == nil || IsNil(o.Authorization.Get()) {
-		var ret CustomConnectorAuthorization
-		return ret
-	}
-	return *o.Authorization.Get()
-}
-
-// GetAuthorizationOk returns a tuple with the Authorization field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VoiceAgentCustomConnector) GetAuthorizationOk() (*CustomConnectorAuthorization, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Authorization.Get(), o.Authorization.IsSet()
-}
-
-// HasAuthorization returns a boolean if a field has been set.
-func (o *VoiceAgentCustomConnector) HasAuthorization() bool {
-	if o != nil && o.Authorization.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAuthorization gets a reference to the given NullableCustomConnectorAuthorization and assigns it to the Authorization field.
-func (o *VoiceAgentCustomConnector) SetAuthorization(v CustomConnectorAuthorization) {
-	o.Authorization.Set(&v)
-}
-// SetAuthorizationNil sets the value for Authorization to be an explicit nil
-func (o *VoiceAgentCustomConnector) SetAuthorizationNil() {
-	o.Authorization.Set(nil)
-}
-
-// UnsetAuthorization ensures that no value is present for Authorization, not even an explicit nil
-func (o *VoiceAgentCustomConnector) UnsetAuthorization() {
-	o.Authorization.Unset()
-}
-
 // GetToolConfiguration returns the ToolConfiguration field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *VoiceAgentCustomConnector) GetToolConfiguration() ToolConfiguration {
 	if o == nil || IsNil(o.ToolConfiguration.Get()) {
@@ -193,9 +152,9 @@ func (o *VoiceAgentCustomConnector) UnsetToolConfiguration() {
 }
 
 // GetFiller returns the Filler field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VoiceAgentCustomConnector) GetFiller() StaticToolFiller {
+func (o *VoiceAgentCustomConnector) GetFiller() HangUpToolFiller {
 	if o == nil || IsNil(o.Filler.Get()) {
-		var ret StaticToolFiller
+		var ret HangUpToolFiller
 		return ret
 	}
 	return *o.Filler.Get()
@@ -204,7 +163,7 @@ func (o *VoiceAgentCustomConnector) GetFiller() StaticToolFiller {
 // GetFillerOk returns a tuple with the Filler field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VoiceAgentCustomConnector) GetFillerOk() (*StaticToolFiller, bool) {
+func (o *VoiceAgentCustomConnector) GetFillerOk() (*HangUpToolFiller, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -220,8 +179,8 @@ func (o *VoiceAgentCustomConnector) HasFiller() bool {
 	return false
 }
 
-// SetFiller gets a reference to the given NullableStaticToolFiller and assigns it to the Filler field.
-func (o *VoiceAgentCustomConnector) SetFiller(v StaticToolFiller) {
+// SetFiller gets a reference to the given NullableHangUpToolFiller and assigns it to the Filler field.
+func (o *VoiceAgentCustomConnector) SetFiller(v HangUpToolFiller) {
 	o.Filler.Set(&v)
 }
 // SetFillerNil sets the value for Filler to be an explicit nil
@@ -232,6 +191,48 @@ func (o *VoiceAgentCustomConnector) SetFillerNil() {
 // UnsetFiller ensures that no value is present for Filler, not even an explicit nil
 func (o *VoiceAgentCustomConnector) UnsetFiller() {
 	o.Filler.Unset()
+}
+
+// GetTimeoutMs returns the TimeoutMs field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *VoiceAgentCustomConnector) GetTimeoutMs() int32 {
+	if o == nil || IsNil(o.TimeoutMs.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.TimeoutMs.Get()
+}
+
+// GetTimeoutMsOk returns a tuple with the TimeoutMs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *VoiceAgentCustomConnector) GetTimeoutMsOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TimeoutMs.Get(), o.TimeoutMs.IsSet()
+}
+
+// HasTimeoutMs returns a boolean if a field has been set.
+func (o *VoiceAgentCustomConnector) HasTimeoutMs() bool {
+	if o != nil && o.TimeoutMs.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTimeoutMs gets a reference to the given NullableInt32 and assigns it to the TimeoutMs field.
+func (o *VoiceAgentCustomConnector) SetTimeoutMs(v int32) {
+	o.TimeoutMs.Set(&v)
+}
+// SetTimeoutMsNil sets the value for TimeoutMs to be an explicit nil
+func (o *VoiceAgentCustomConnector) SetTimeoutMsNil() {
+	o.TimeoutMs.Set(nil)
+}
+
+// UnsetTimeoutMs ensures that no value is present for TimeoutMs, not even an explicit nil
+func (o *VoiceAgentCustomConnector) UnsetTimeoutMs() {
+	o.TimeoutMs.Unset()
 }
 
 func (o VoiceAgentCustomConnector) MarshalJSON() ([]byte, error) {
@@ -248,14 +249,14 @@ func (o VoiceAgentCustomConnector) ToMap() (map[string]interface{}, error) {
 		toSerialize["type"] = o.Type
 	}
 	toSerialize["connector_id"] = o.ConnectorId
-	if o.Authorization.IsSet() {
-		toSerialize["authorization"] = o.Authorization.Get()
-	}
 	if o.ToolConfiguration.IsSet() {
 		toSerialize["tool_configuration"] = o.ToolConfiguration.Get()
 	}
 	if o.Filler.IsSet() {
 		toSerialize["filler"] = o.Filler.Get()
+	}
+	if o.TimeoutMs.IsSet() {
+		toSerialize["timeout_ms"] = o.TimeoutMs.Get()
 	}
 	return toSerialize, nil
 }

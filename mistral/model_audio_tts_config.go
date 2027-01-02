@@ -22,6 +22,7 @@ type AudioTTSConfig struct {
 	Model *string `json:"model,omitempty"`
 	VoiceId *string `json:"voice_id,omitempty"`
 	Expressiveness NullableFloat32 `json:"expressiveness,omitempty"`
+	PhonemeHints map[string][]IPAPhoneme `json:"phoneme_hints,omitempty"`
 }
 
 // NewAudioTTSConfig instantiates a new AudioTTSConfig object
@@ -147,6 +148,39 @@ func (o *AudioTTSConfig) UnsetExpressiveness() {
 	o.Expressiveness.Unset()
 }
 
+// GetPhonemeHints returns the PhonemeHints field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AudioTTSConfig) GetPhonemeHints() map[string][]IPAPhoneme {
+	if o == nil {
+		var ret map[string][]IPAPhoneme
+		return ret
+	}
+	return o.PhonemeHints
+}
+
+// GetPhonemeHintsOk returns a tuple with the PhonemeHints field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AudioTTSConfig) GetPhonemeHintsOk() (map[string][]IPAPhoneme, bool) {
+	if o == nil || IsNil(o.PhonemeHints) {
+		return map[string][]IPAPhoneme{}, false
+	}
+	return o.PhonemeHints, true
+}
+
+// HasPhonemeHints returns a boolean if a field has been set.
+func (o *AudioTTSConfig) HasPhonemeHints() bool {
+	if o != nil && !IsNil(o.PhonemeHints) {
+		return true
+	}
+
+	return false
+}
+
+// SetPhonemeHints gets a reference to the given map[string][]IPAPhoneme and assigns it to the PhonemeHints field.
+func (o *AudioTTSConfig) SetPhonemeHints(v map[string][]IPAPhoneme) {
+	o.PhonemeHints = v
+}
+
 func (o AudioTTSConfig) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -165,6 +199,9 @@ func (o AudioTTSConfig) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Expressiveness.IsSet() {
 		toSerialize["expressiveness"] = o.Expressiveness.Get()
+	}
+	if o.PhonemeHints != nil {
+		toSerialize["phoneme_hints"] = o.PhonemeHints
 	}
 	return toSerialize, nil
 }

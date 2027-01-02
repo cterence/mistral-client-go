@@ -28,9 +28,17 @@ type ServiceAccount struct {
 	OrganizationId string `json:"organization_id"`
 	WorkspaceId string `json:"workspace_id"`
 	Description NullableString `json:"description"`
+	Kind ServiceAccountKind `json:"kind"`
 	CreatedAt time.Time `json:"created_at"`
 	UpdatedAt time.Time `json:"updated_at"`
 	DeletedAt NullableTime `json:"deleted_at"`
+	SuspendedAt NullableTime `json:"suspended_at"`
+	// ID of the user or service account (see owner_type) who sponsored the service account, if any. Recorded at creation and not updated afterwards, so it may name a user who has since left the organization or a service account that has since been deleted.
+	OwnerId NullableString `json:"owner_id"`
+	// Whether owner_id names a user or a service account; null when there is no owner.
+	OwnerType NullablePrincipalType `json:"owner_type"`
+	// Workspace role UUIDs the service account holds, when the caller may see them.
+	RoleIds []string `json:"role_ids,omitempty"`
 }
 
 type _ServiceAccount ServiceAccount
@@ -39,7 +47,7 @@ type _ServiceAccount ServiceAccount
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewServiceAccount(id string, name string, customerId string, organizationId string, workspaceId string, description NullableString, createdAt time.Time, updatedAt time.Time, deletedAt NullableTime) *ServiceAccount {
+func NewServiceAccount(id string, name string, customerId string, organizationId string, workspaceId string, description NullableString, kind ServiceAccountKind, createdAt time.Time, updatedAt time.Time, deletedAt NullableTime, suspendedAt NullableTime, ownerId NullableString, ownerType NullablePrincipalType) *ServiceAccount {
 	this := ServiceAccount{}
 	this.Id = id
 	this.Name = name
@@ -47,9 +55,13 @@ func NewServiceAccount(id string, name string, customerId string, organizationId
 	this.OrganizationId = organizationId
 	this.WorkspaceId = workspaceId
 	this.Description = description
+	this.Kind = kind
 	this.CreatedAt = createdAt
 	this.UpdatedAt = updatedAt
 	this.DeletedAt = deletedAt
+	this.SuspendedAt = suspendedAt
+	this.OwnerId = ownerId
+	this.OwnerType = ownerType
 	return &this
 }
 
@@ -207,6 +219,30 @@ func (o *ServiceAccount) SetDescription(v string) {
 	o.Description.Set(&v)
 }
 
+// GetKind returns the Kind field value
+func (o *ServiceAccount) GetKind() ServiceAccountKind {
+	if o == nil {
+		var ret ServiceAccountKind
+		return ret
+	}
+
+	return o.Kind
+}
+
+// GetKindOk returns a tuple with the Kind field value
+// and a boolean to check if the value has been set.
+func (o *ServiceAccount) GetKindOk() (*ServiceAccountKind, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Kind, true
+}
+
+// SetKind sets field value
+func (o *ServiceAccount) SetKind(v ServiceAccountKind) {
+	o.Kind = v
+}
+
 // GetCreatedAt returns the CreatedAt field value
 func (o *ServiceAccount) GetCreatedAt() time.Time {
 	if o == nil {
@@ -281,6 +317,117 @@ func (o *ServiceAccount) SetDeletedAt(v time.Time) {
 	o.DeletedAt.Set(&v)
 }
 
+// GetSuspendedAt returns the SuspendedAt field value
+// If the value is explicit nil, the zero value for time.Time will be returned
+func (o *ServiceAccount) GetSuspendedAt() time.Time {
+	if o == nil || o.SuspendedAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+
+	return *o.SuspendedAt.Get()
+}
+
+// GetSuspendedAtOk returns a tuple with the SuspendedAt field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ServiceAccount) GetSuspendedAtOk() (*time.Time, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SuspendedAt.Get(), o.SuspendedAt.IsSet()
+}
+
+// SetSuspendedAt sets field value
+func (o *ServiceAccount) SetSuspendedAt(v time.Time) {
+	o.SuspendedAt.Set(&v)
+}
+
+// GetOwnerId returns the OwnerId field value
+// If the value is explicit nil, the zero value for string will be returned
+func (o *ServiceAccount) GetOwnerId() string {
+	if o == nil || o.OwnerId.Get() == nil {
+		var ret string
+		return ret
+	}
+
+	return *o.OwnerId.Get()
+}
+
+// GetOwnerIdOk returns a tuple with the OwnerId field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ServiceAccount) GetOwnerIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.OwnerId.Get(), o.OwnerId.IsSet()
+}
+
+// SetOwnerId sets field value
+func (o *ServiceAccount) SetOwnerId(v string) {
+	o.OwnerId.Set(&v)
+}
+
+// GetOwnerType returns the OwnerType field value
+// If the value is explicit nil, the zero value for PrincipalType will be returned
+func (o *ServiceAccount) GetOwnerType() PrincipalType {
+	if o == nil || o.OwnerType.Get() == nil {
+		var ret PrincipalType
+		return ret
+	}
+
+	return *o.OwnerType.Get()
+}
+
+// GetOwnerTypeOk returns a tuple with the OwnerType field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ServiceAccount) GetOwnerTypeOk() (*PrincipalType, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.OwnerType.Get(), o.OwnerType.IsSet()
+}
+
+// SetOwnerType sets field value
+func (o *ServiceAccount) SetOwnerType(v PrincipalType) {
+	o.OwnerType.Set(&v)
+}
+
+// GetRoleIds returns the RoleIds field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ServiceAccount) GetRoleIds() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.RoleIds
+}
+
+// GetRoleIdsOk returns a tuple with the RoleIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ServiceAccount) GetRoleIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.RoleIds) {
+		return nil, false
+	}
+	return o.RoleIds, true
+}
+
+// HasRoleIds returns a boolean if a field has been set.
+func (o *ServiceAccount) HasRoleIds() bool {
+	if o != nil && !IsNil(o.RoleIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetRoleIds gets a reference to the given []string and assigns it to the RoleIds field.
+func (o *ServiceAccount) SetRoleIds(v []string) {
+	o.RoleIds = v
+}
+
 func (o ServiceAccount) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -297,9 +444,16 @@ func (o ServiceAccount) ToMap() (map[string]interface{}, error) {
 	toSerialize["organization_id"] = o.OrganizationId
 	toSerialize["workspace_id"] = o.WorkspaceId
 	toSerialize["description"] = o.Description.Get()
+	toSerialize["kind"] = o.Kind
 	toSerialize["created_at"] = o.CreatedAt
 	toSerialize["updated_at"] = o.UpdatedAt
 	toSerialize["deleted_at"] = o.DeletedAt.Get()
+	toSerialize["suspended_at"] = o.SuspendedAt.Get()
+	toSerialize["owner_id"] = o.OwnerId.Get()
+	toSerialize["owner_type"] = o.OwnerType.Get()
+	if o.RoleIds != nil {
+		toSerialize["role_ids"] = o.RoleIds
+	}
 	return toSerialize, nil
 }
 
@@ -314,9 +468,13 @@ func (o *ServiceAccount) UnmarshalJSON(data []byte) (err error) {
 		"organization_id",
 		"workspace_id",
 		"description",
+		"kind",
 		"created_at",
 		"updated_at",
 		"deleted_at",
+		"suspended_at",
+		"owner_id",
+		"owner_type",
 	}
 
 	allProperties := make(map[string]interface{})

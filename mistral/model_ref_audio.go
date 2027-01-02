@@ -17,7 +17,7 @@ import (
 )
 
 
-// RefAudio The audio reference for generating the speech.
+// RefAudio The audio reference for generating the speech. Cannot be combined with voice_id.
 type RefAudio struct {
 	OsFile **os.File
 	String *string

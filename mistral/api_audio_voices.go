@@ -860,7 +860,7 @@ func (r ApiUpdateVoiceV1AudioVoicesVoiceIdPatchRequest) Execute() (*VoiceRespons
 /*
 UpdateVoiceV1AudioVoicesVoiceIdPatch Update voice metadata
 
-Update voice metadata (name, gender, languages, age, tags, retention notice).
+Update voice metadata (name, gender, languages, tags, description, retention notice).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param voiceId

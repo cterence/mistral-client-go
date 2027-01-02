@@ -26,6 +26,8 @@ const (
 	AUDITLOGEVENTTYPE_USER_INFO_UPDATE AuditLogEventType = "user.info.update"
 	AUDITLOGEVENTTYPE_USER_PASSWORD_UPDATE AuditLogEventType = "user.password.update"
 	AUDITLOGEVENTTYPE_USER_PHONE_NUMBER_VERIFY AuditLogEventType = "user.phone_number.verify"
+	AUDITLOGEVENTTYPE_USER_DEACTIVATE AuditLogEventType = "user.deactivate"
+	AUDITLOGEVENTTYPE_USER_REACTIVATE AuditLogEventType = "user.reactivate"
 	AUDITLOGEVENTTYPE_USER_ORGANIZATION_LEAVE AuditLogEventType = "user.organization.leave"
 	AUDITLOGEVENTTYPE_USER_ORGANIZATION_ROLE_UPDATE AuditLogEventType = "user.organization.role.update"
 	AUDITLOGEVENTTYPE_USER_ORGANIZATION_DELETE AuditLogEventType = "user.organization.delete"
@@ -33,6 +35,7 @@ const (
 	AUDITLOGEVENTTYPE_ORGANIZATION_CREATE AuditLogEventType = "organization.create"
 	AUDITLOGEVENTTYPE_ORGANIZATION_DELETE AuditLogEventType = "organization.delete"
 	AUDITLOGEVENTTYPE_ORGANIZATION_UPDATE AuditLogEventType = "organization.update"
+	AUDITLOGEVENTTYPE_ORGANIZATION_MEMBERS_EXPORT AuditLogEventType = "organization.members.export"
 	AUDITLOGEVENTTYPE_ORGANIZATION_INVITE_SEND AuditLogEventType = "organization.invite.send"
 	AUDITLOGEVENTTYPE_ORGANIZATION_INVITE_RESEND AuditLogEventType = "organization.invite.resend"
 	AUDITLOGEVENTTYPE_ORGANIZATION_INVITE_ACCEPTED AuditLogEventType = "organization.invite.accepted"
@@ -50,14 +53,17 @@ const (
 	AUDITLOGEVENTTYPE_ORGANIZATION_SEAT_AUTO_ASSIGN_ENABLE AuditLogEventType = "organization.seat_auto_assign.enable"
 	AUDITLOGEVENTTYPE_ORGANIZATION_SEAT_AUTO_ASSIGN_DISABLE AuditLogEventType = "organization.seat_auto_assign.disable"
 	AUDITLOGEVENTTYPE_ORGANIZATION_KIND_UPDATE AuditLogEventType = "organization.kind.update"
+	AUDITLOGEVENTTYPE_ORGANIZATION_MEMBER_ROLE_SELF_GRANT AuditLogEventType = "organization.member.role.self_grant"
 	AUDITLOGEVENTTYPE_ORGANIZATION_SSO_SEAT_AUTO_ASSIGN_ENABLE AuditLogEventType = "organization.sso_seat_auto_assign.enable"
 	AUDITLOGEVENTTYPE_ORGANIZATION_SSO_SEAT_AUTO_ASSIGN_DISABLE AuditLogEventType = "organization.sso_seat_auto_assign.disable"
 	AUDITLOGEVENTTYPE_WORKSPACE_CREATE AuditLogEventType = "workspace.create"
 	AUDITLOGEVENTTYPE_WORKSPACE_UPDATE AuditLogEventType = "workspace.update"
 	AUDITLOGEVENTTYPE_WORKSPACE_DELETE AuditLogEventType = "workspace.delete"
+	AUDITLOGEVENTTYPE_WORKSPACE_MEMBERS_EXPORT AuditLogEventType = "workspace.members.export"
 	AUDITLOGEVENTTYPE_WORKSPACE_MEMBER_ADD AuditLogEventType = "workspace.member.add"
 	AUDITLOGEVENTTYPE_WORKSPACE_MEMBER_REMOVE AuditLogEventType = "workspace.member.remove"
 	AUDITLOGEVENTTYPE_WORKSPACE_MEMBER_ROLE_UPDATE AuditLogEventType = "workspace.member.role.update"
+	AUDITLOGEVENTTYPE_WORKSPACE_MEMBER_ROLE_SELF_GRANT AuditLogEventType = "workspace.member.role.self_grant"
 	AUDITLOGEVENTTYPE_USER_GROUP_CREATE AuditLogEventType = "user_group.create"
 	AUDITLOGEVENTTYPE_USER_GROUP_UPDATE AuditLogEventType = "user_group.update"
 	AUDITLOGEVENTTYPE_USER_GROUP_DELETE AuditLogEventType = "user_group.delete"
@@ -66,6 +72,8 @@ const (
 	AUDITLOGEVENTTYPE_USER_GROUP_WORKSPACE_PROVISION AuditLogEventType = "user_group.workspace.provision"
 	AUDITLOGEVENTTYPE_USER_GROUP_WORKSPACE_DEPROVISION AuditLogEventType = "user_group.workspace.deprovision"
 	AUDITLOGEVENTTYPE_USER_GROUP_WORKSPACE_UPDATE AuditLogEventType = "user_group.workspace.update"
+	AUDITLOGEVENTTYPE_ENTERPRISE_ACCOUNT_USER_ADDED AuditLogEventType = "enterprise_account.user.added"
+	AUDITLOGEVENTTYPE_ENTERPRISE_ACCOUNT_USER_REMOVED AuditLogEventType = "enterprise_account.user.removed"
 	AUDITLOGEVENTTYPE_BILLING_INFORMATION_UPDATED AuditLogEventType = "billing.information.updated"
 	AUDITLOGEVENTTYPE_BILLING_PAYMENT_METHOD_ADDED AuditLogEventType = "billing.payment_method.added"
 	AUDITLOGEVENTTYPE_BILLING_PAYMENT_METHOD_REMOVED AuditLogEventType = "billing.payment_method.removed"
@@ -84,11 +92,15 @@ const (
 	AUDITLOGEVENTTYPE_BILLING_MONTHLY_LIMIT_UPDATED AuditLogEventType = "billing.monthly_limit.updated"
 	AUDITLOGEVENTTYPE_BILLING_WORKSPACE_MONTHLY_LIMIT_UPDATED AuditLogEventType = "billing.workspace_monthly_limit.updated"
 	AUDITLOGEVENTTYPE_BILLING_SHARED_BUDGET_OVERRIDE_UPDATED AuditLogEventType = "billing.shared_budget_override.updated"
+	AUDITLOGEVENTTYPE_BILLING_SPENDING_LIMIT_CREATED AuditLogEventType = "billing.spending_limit.created"
+	AUDITLOGEVENTTYPE_BILLING_SPENDING_LIMIT_UPDATED AuditLogEventType = "billing.spending_limit.updated"
+	AUDITLOGEVENTTYPE_BILLING_SPENDING_LIMIT_DELETED AuditLogEventType = "billing.spending_limit.deleted"
 	AUDITLOGEVENTTYPE_BILLING_AUTO_RECHARGE_UPDATED AuditLogEventType = "billing.auto_recharge.updated"
 	AUDITLOGEVENTTYPE_BILLING_SEAT_GRANT AuditLogEventType = "billing.seat.grant"
 	AUDITLOGEVENTTYPE_BILLING_SEAT_REVOKE AuditLogEventType = "billing.seat.revoke"
 	AUDITLOGEVENTTYPE_BILLING_PRIORITY_SERVICE_TIER_UPDATED AuditLogEventType = "billing.priority_service_tier.updated"
 	AUDITLOGEVENTTYPE_BILLING_PRIORITY_SERVICE_TIER_REMOVED AuditLogEventType = "billing.priority_service_tier.removed"
+	AUDITLOGEVENTTYPE_BILLING_EXTERNAL_PROVIDER_PRICES_SET AuditLogEventType = "billing.external_provider_prices.set"
 	AUDITLOGEVENTTYPE_LE_CHAT_CONVERSATION_CREATED AuditLogEventType = "le_chat.conversation.created"
 	AUDITLOGEVENTTYPE_LE_CHAT_TEMPORARY_CONVERSATION_CREATED AuditLogEventType = "le_chat.temporary_conversation.created"
 	AUDITLOGEVENTTYPE_LE_CHAT_TEMPORARY_CONVERSATION_CONVERTED AuditLogEventType = "le_chat.temporary_conversation.converted"
@@ -110,6 +122,7 @@ const (
 	AUDITLOGEVENTTYPE_API_KEY_CREATE AuditLogEventType = "api_key.create"
 	AUDITLOGEVENTTYPE_API_KEY_ROTATE AuditLogEventType = "api_key.rotate"
 	AUDITLOGEVENTTYPE_API_KEY_DELETE AuditLogEventType = "api_key.delete"
+	AUDITLOGEVENTTYPE_API_KEY_EXPIRATION_UPDATE AuditLogEventType = "api_key.expiration.update"
 	AUDITLOGEVENTTYPE_API_KEY_POLICY_UPDATE AuditLogEventType = "api_key_policy.update"
 	AUDITLOGEVENTTYPE_SECRET_STORE_ENTRY_CREATE AuditLogEventType = "secret_store.entry.create"
 	AUDITLOGEVENTTYPE_SECRET_STORE_ENTRY_UPDATE AuditLogEventType = "secret_store.entry.update"
@@ -117,14 +130,19 @@ const (
 	AUDITLOGEVENTTYPE_SERVICE_ACCOUNT_CREATE AuditLogEventType = "service_account.create"
 	AUDITLOGEVENTTYPE_SERVICE_ACCOUNT_UPDATE AuditLogEventType = "service_account.update"
 	AUDITLOGEVENTTYPE_SERVICE_ACCOUNT_DELETE AuditLogEventType = "service_account.delete"
+	AUDITLOGEVENTTYPE_SERVICE_ACCOUNT_SUSPEND AuditLogEventType = "service_account.suspend"
+	AUDITLOGEVENTTYPE_SERVICE_ACCOUNT_RESUME AuditLogEventType = "service_account.resume"
 	AUDITLOGEVENTTYPE_SERVICE_ACCOUNT_CLIENT_SECRET_CREATE AuditLogEventType = "service_account.client_secret.create"
 	AUDITLOGEVENTTYPE_SERVICE_ACCOUNT_CLIENT_SECRET_DELETE AuditLogEventType = "service_account.client_secret.delete"
 	AUDITLOGEVENTTYPE_SERVICE_ACCOUNT_ROLES_SET AuditLogEventType = "service_account.roles.set"
 	AUDITLOGEVENTTYPE_WORKLOAD_IDENTITY_CREDENTIAL_REGISTRATION_CREATE AuditLogEventType = "workload_identity.credential_registration.create"
 	AUDITLOGEVENTTYPE_WORKLOAD_IDENTITY_CREDENTIAL_CREATE AuditLogEventType = "workload_identity.credential.create"
+	AUDITLOGEVENTTYPE_WORKLOAD_IDENTITY_CREDENTIAL_REVOKE AuditLogEventType = "workload_identity.credential.revoke"
 	AUDITLOGEVENTTYPE_TRUSTED_ISSUER_CREATE AuditLogEventType = "trusted_issuer.create"
 	AUDITLOGEVENTTYPE_TRUSTED_ISSUER_UPDATE AuditLogEventType = "trusted_issuer.update"
 	AUDITLOGEVENTTYPE_TRUSTED_ISSUER_DELETE AuditLogEventType = "trusted_issuer.delete"
+	AUDITLOGEVENTTYPE_WEBHOOK_ENDPOINT_CREATE AuditLogEventType = "webhook_endpoint.create"
+	AUDITLOGEVENTTYPE_WEBHOOK_ENDPOINT_DELETE AuditLogEventType = "webhook_endpoint.delete"
 	AUDITLOGEVENTTYPE_AGENT_CREATE AuditLogEventType = "agent.create"
 	AUDITLOGEVENTTYPE_AGENT_DELETE AuditLogEventType = "agent.delete"
 	AUDITLOGEVENTTYPE_AGENT_UPDATE AuditLogEventType = "agent.update"
@@ -148,6 +166,7 @@ const (
 	AUDITLOGEVENTTYPE_KNOWLEDGE_BASE_CREATE AuditLogEventType = "knowledge_base.create"
 	AUDITLOGEVENTTYPE_KNOWLEDGE_BASE_DELETE AuditLogEventType = "knowledge_base.delete"
 	AUDITLOGEVENTTYPE_KNOWLEDGE_BASE_UPDATE AuditLogEventType = "knowledge_base.update"
+	AUDITLOGEVENTTYPE_KNOWLEDGE_BASE_LOAD AuditLogEventType = "knowledge_base.load"
 	AUDITLOGEVENTTYPE_KNOWLEDGE_BASE_VERSION_CREATE AuditLogEventType = "knowledge_base.version.create"
 	AUDITLOGEVENTTYPE_CUSTOM_VOICE_CREATE AuditLogEventType = "custom_voice.create"
 	AUDITLOGEVENTTYPE_CUSTOM_VOICE_UPDATE AuditLogEventType = "custom_voice.update"
@@ -261,6 +280,7 @@ const (
 	AUDITLOGEVENTTYPE_SECRETS_MANAGER_SECRET_REVEALED AuditLogEventType = "secrets_manager.secret.revealed"
 	AUDITLOGEVENTTYPE_SECRETS_MANAGER_SECRET_METADATA_UPDATED AuditLogEventType = "secrets_manager.secret.metadata_updated"
 	AUDITLOGEVENTTYPE_SECRETS_MANAGER_SECRET_DELETED AuditLogEventType = "secrets_manager.secret.deleted"
+	AUDITLOGEVENTTYPE_SECRETS_MANAGER_SECRET_DESTROYED AuditLogEventType = "secrets_manager.secret.destroyed"
 	AUDITLOGEVENTTYPE_SECRETS_MANAGER_SECRET_VERSION_DELETED AuditLogEventType = "secrets_manager.secret.version.deleted"
 	AUDITLOGEVENTTYPE_SECRETS_MANAGER_SECRET_VERSION_RESTORED AuditLogEventType = "secrets_manager.secret.version.restored"
 	AUDITLOGEVENTTYPE_RATE_LIMIT_RULE_CREATE AuditLogEventType = "rate_limit.rule.create"
@@ -294,6 +314,67 @@ const (
 	AUDITLOGEVENTTYPE_WORKFLOW_MANAGED_DEPLOYMENT_CREDENTIAL_PROVISIONED AuditLogEventType = "workflow.managed_deployment.credential.provisioned"
 	AUDITLOGEVENTTYPE_WORKFLOW_MANAGED_DEPLOYMENT_CREDENTIAL_REVOKED AuditLogEventType = "workflow.managed_deployment.credential.revoked"
 	AUDITLOGEVENTTYPE_WORKFLOW_MANAGED_DEPLOYMENT_STATUS_CHANGED AuditLogEventType = "workflow.managed_deployment.status.changed"
+	AUDITLOGEVENTTYPE_OBSERVABILITY_DESTINATION_CREATED AuditLogEventType = "observability.destination.created"
+	AUDITLOGEVENTTYPE_OBSERVABILITY_DESTINATION_UPDATED AuditLogEventType = "observability.destination.updated"
+	AUDITLOGEVENTTYPE_OBSERVABILITY_DESTINATION_DELETED AuditLogEventType = "observability.destination.deleted"
+	AUDITLOGEVENTTYPE_APP_DOMAIN_RENAME AuditLogEventType = "app.domain.rename"
+	AUDITLOGEVENTTYPE_GIT_SERVER_PUSH AuditLogEventType = "git_server.push"
+	AUDITLOGEVENTTYPE_GIT_SERVER_REPO_CREATE AuditLogEventType = "git_server.repo.create"
+	AUDITLOGEVENTTYPE_GIT_SERVER_REPO_FORK AuditLogEventType = "git_server.repo.fork"
+	AUDITLOGEVENTTYPE_GIT_SERVER_REPO_IMPORT AuditLogEventType = "git_server.repo.import"
+	AUDITLOGEVENTTYPE_GIT_SERVER_REPO_DELETE AuditLogEventType = "git_server.repo.delete"
+	AUDITLOGEVENTTYPE_GIT_SERVER_REPO_BULK_DELETE AuditLogEventType = "git_server.repo.bulk_delete"
+	AUDITLOGEVENTTYPE_GIT_SERVER_REPO_RESTORE AuditLogEventType = "git_server.repo.restore"
+	AUDITLOGEVENTTYPE_GIT_SERVER_REPO_PRIVATE AuditLogEventType = "git_server.repo.private"
+	AUDITLOGEVENTTYPE_GIT_SERVER_REPO_MANAGED_BY AuditLogEventType = "git_server.repo.managed_by"
+	AUDITLOGEVENTTYPE_GIT_SERVER_REPO_ROLE_SET AuditLogEventType = "git_server.repo_role.set"
+	AUDITLOGEVENTTYPE_GIT_SERVER_REPO_ROLE_DELETE AuditLogEventType = "git_server.repo_role.delete"
+	AUDITLOGEVENTTYPE_GIT_SERVER_TOKEN_REVOKE AuditLogEventType = "git_server.token.revoke"
+	AUDITLOGEVENTTYPE_GIT_SERVER_FETCH_TOKEN_MINT AuditLogEventType = "git_server.fetch_token.mint"
+	AUDITLOGEVENTTYPE_GIT_SERVER_FETCH_TOKEN_REVOKE AuditLogEventType = "git_server.fetch_token.revoke"
+	AUDITLOGEVENTTYPE_GIT_SERVER_TAG_CREATE AuditLogEventType = "git_server.tag.create"
+	AUDITLOGEVENTTYPE_GIT_SERVER_BRANCH_CREATE AuditLogEventType = "git_server.branch.create"
+	AUDITLOGEVENTTYPE_GIT_SERVER_BRANCH_UPDATE AuditLogEventType = "git_server.branch.update"
+	AUDITLOGEVENTTYPE_GIT_SERVER_MERGE_REQUEST_OPEN AuditLogEventType = "git_server.merge_request.open"
+	AUDITLOGEVENTTYPE_GIT_SERVER_MERGE_REQUEST_MERGE AuditLogEventType = "git_server.merge_request.merge"
+	AUDITLOGEVENTTYPE_GIT_SERVER_MERGE_REQUEST_CLOSE AuditLogEventType = "git_server.merge_request.close"
+	AUDITLOGEVENTTYPE_GIT_SERVER_MERGE_REQUEST_REOPEN AuditLogEventType = "git_server.merge_request.reopen"
+	AUDITLOGEVENTTYPE_GIT_SERVER_MERGE_REQUEST_EDIT AuditLogEventType = "git_server.merge_request.edit"
+	AUDITLOGEVENTTYPE_GIT_SERVER_MERGE_REQUEST_APPROVE AuditLogEventType = "git_server.merge_request.approve"
+	AUDITLOGEVENTTYPE_GIT_SERVER_MERGE_REQUEST_REQUEST_CHANGES AuditLogEventType = "git_server.merge_request.request_changes"
+	AUDITLOGEVENTTYPE_GIT_SERVER_MERGE_REQUEST_UNAPPROVE AuditLogEventType = "git_server.merge_request.unapprove"
+	AUDITLOGEVENTTYPE_GIT_SERVER_REVIEW_COMMENT AuditLogEventType = "git_server.review.comment"
+	AUDITLOGEVENTTYPE_GIT_SERVER_REVIEW_RESOLVE AuditLogEventType = "git_server.review.resolve"
+	AUDITLOGEVENTTYPE_GIT_SERVER_CHECK_SET AuditLogEventType = "git_server.check.set"
+	AUDITLOGEVENTTYPE_GIT_SERVER_REQUIRED_APPROVALS_SET AuditLogEventType = "git_server.required_approvals.set"
+	AUDITLOGEVENTTYPE_GIT_SERVER_REQUIRED_CHECKS_SET AuditLogEventType = "git_server.required_checks.set"
+	AUDITLOGEVENTTYPE_GIT_SERVER_BRANCH_RULES_SET AuditLogEventType = "git_server.branch_rules.set"
+	AUDITLOGEVENTTYPE_GIT_SERVER_MERGE_ONLY_BRANCHES_SET AuditLogEventType = "git_server.merge_only_branches.set"
+	AUDITLOGEVENTTYPE_GIT_SERVER_BYPASS_ACTORS_SET AuditLogEventType = "git_server.bypass_actors.set"
+	AUDITLOGEVENTTYPE_GIT_SERVER_MERGE_STRATEGIES_SET AuditLogEventType = "git_server.merge_strategies.set"
+	AUDITLOGEVENTTYPE_GIT_SERVER_MERGE_DEFAULTS_SET AuditLogEventType = "git_server.merge_defaults.set"
+	AUDITLOGEVENTTYPE_GIT_SERVER_CLONE_SETTINGS_SET AuditLogEventType = "git_server.clone_settings.set"
+	AUDITLOGEVENTTYPE_GIT_SERVER_VERIFIED_SIGNATURES_SET AuditLogEventType = "git_server.verified_signatures.set"
+	AUDITLOGEVENTTYPE_GIT_SERVER_SIGNING_KEY_ADD AuditLogEventType = "git_server.signing_key.add"
+	AUDITLOGEVENTTYPE_GIT_SERVER_SIGNING_KEY_DELETE AuditLogEventType = "git_server.signing_key.delete"
+	AUDITLOGEVENTTYPE_GIT_SERVER_SSH_KEY_ADD AuditLogEventType = "git_server.ssh_key.add"
+	AUDITLOGEVENTTYPE_GIT_SERVER_SSH_KEY_REVOKE AuditLogEventType = "git_server.ssh_key.revoke"
+	AUDITLOGEVENTTYPE_GIT_SERVER_SSH_DEPLOY_KEY_ADD AuditLogEventType = "git_server.ssh_deploy_key.add"
+	AUDITLOGEVENTTYPE_GIT_SERVER_SSH_DEPLOY_KEY_REVOKE AuditLogEventType = "git_server.ssh_deploy_key.revoke"
+	AUDITLOGEVENTTYPE_GIT_SERVER_DEPLOY_KEY_ADD AuditLogEventType = "git_server.deploy_key.add"
+	AUDITLOGEVENTTYPE_GIT_SERVER_DEPLOY_KEY_REVOKE AuditLogEventType = "git_server.deploy_key.revoke"
+	AUDITLOGEVENTTYPE_GIT_SERVER_CI_SECRET_SET AuditLogEventType = "git_server.ci_secret.set"
+	AUDITLOGEVENTTYPE_GIT_SERVER_CI_SECRET_DELETE AuditLogEventType = "git_server.ci_secret.delete"
+	AUDITLOGEVENTTYPE_GIT_SERVER_CI_SECRET_RELEASE AuditLogEventType = "git_server.ci_secret.release"
+	AUDITLOGEVENTTYPE_GIT_SERVER_CI_CONNECT AuditLogEventType = "git_server.ci.connect"
+	AUDITLOGEVENTTYPE_GIT_SERVER_OWNER_SETTINGS_SET AuditLogEventType = "git_server.owner_settings.set"
+	AUDITLOGEVENTTYPE_GIT_SERVER_DEPLOY_SET AuditLogEventType = "git_server.deploy.set"
+	AUDITLOGEVENTTYPE_GIT_SERVER_WEBHOOK_CREATE AuditLogEventType = "git_server.webhook.create"
+	AUDITLOGEVENTTYPE_GIT_SERVER_WEBHOOK_DELETE AuditLogEventType = "git_server.webhook.delete"
+	AUDITLOGEVENTTYPE_GIT_SERVER_MIRROR_CREATE AuditLogEventType = "git_server.mirror.create"
+	AUDITLOGEVENTTYPE_GIT_SERVER_MIRROR_DELETE AuditLogEventType = "git_server.mirror.delete"
+	AUDITLOGEVENTTYPE_GIT_SERVER_PULL_MIRROR_SET AuditLogEventType = "git_server.pull_mirror.set"
+	AUDITLOGEVENTTYPE_GIT_SERVER_PULL_MIRROR_DELETE AuditLogEventType = "git_server.pull_mirror.delete"
 )
 
 // All allowed values of AuditLogEventType enum
@@ -304,6 +385,8 @@ var AllowedAuditLogEventTypeEnumValues = []AuditLogEventType{
 	"user.info.update",
 	"user.password.update",
 	"user.phone_number.verify",
+	"user.deactivate",
+	"user.reactivate",
 	"user.organization.leave",
 	"user.organization.role.update",
 	"user.organization.delete",
@@ -311,6 +394,7 @@ var AllowedAuditLogEventTypeEnumValues = []AuditLogEventType{
 	"organization.create",
 	"organization.delete",
 	"organization.update",
+	"organization.members.export",
 	"organization.invite.send",
 	"organization.invite.resend",
 	"organization.invite.accepted",
@@ -328,14 +412,17 @@ var AllowedAuditLogEventTypeEnumValues = []AuditLogEventType{
 	"organization.seat_auto_assign.enable",
 	"organization.seat_auto_assign.disable",
 	"organization.kind.update",
+	"organization.member.role.self_grant",
 	"organization.sso_seat_auto_assign.enable",
 	"organization.sso_seat_auto_assign.disable",
 	"workspace.create",
 	"workspace.update",
 	"workspace.delete",
+	"workspace.members.export",
 	"workspace.member.add",
 	"workspace.member.remove",
 	"workspace.member.role.update",
+	"workspace.member.role.self_grant",
 	"user_group.create",
 	"user_group.update",
 	"user_group.delete",
@@ -344,6 +431,8 @@ var AllowedAuditLogEventTypeEnumValues = []AuditLogEventType{
 	"user_group.workspace.provision",
 	"user_group.workspace.deprovision",
 	"user_group.workspace.update",
+	"enterprise_account.user.added",
+	"enterprise_account.user.removed",
 	"billing.information.updated",
 	"billing.payment_method.added",
 	"billing.payment_method.removed",
@@ -362,11 +451,15 @@ var AllowedAuditLogEventTypeEnumValues = []AuditLogEventType{
 	"billing.monthly_limit.updated",
 	"billing.workspace_monthly_limit.updated",
 	"billing.shared_budget_override.updated",
+	"billing.spending_limit.created",
+	"billing.spending_limit.updated",
+	"billing.spending_limit.deleted",
 	"billing.auto_recharge.updated",
 	"billing.seat.grant",
 	"billing.seat.revoke",
 	"billing.priority_service_tier.updated",
 	"billing.priority_service_tier.removed",
+	"billing.external_provider_prices.set",
 	"le_chat.conversation.created",
 	"le_chat.temporary_conversation.created",
 	"le_chat.temporary_conversation.converted",
@@ -388,6 +481,7 @@ var AllowedAuditLogEventTypeEnumValues = []AuditLogEventType{
 	"api_key.create",
 	"api_key.rotate",
 	"api_key.delete",
+	"api_key.expiration.update",
 	"api_key_policy.update",
 	"secret_store.entry.create",
 	"secret_store.entry.update",
@@ -395,14 +489,19 @@ var AllowedAuditLogEventTypeEnumValues = []AuditLogEventType{
 	"service_account.create",
 	"service_account.update",
 	"service_account.delete",
+	"service_account.suspend",
+	"service_account.resume",
 	"service_account.client_secret.create",
 	"service_account.client_secret.delete",
 	"service_account.roles.set",
 	"workload_identity.credential_registration.create",
 	"workload_identity.credential.create",
+	"workload_identity.credential.revoke",
 	"trusted_issuer.create",
 	"trusted_issuer.update",
 	"trusted_issuer.delete",
+	"webhook_endpoint.create",
+	"webhook_endpoint.delete",
 	"agent.create",
 	"agent.delete",
 	"agent.update",
@@ -426,6 +525,7 @@ var AllowedAuditLogEventTypeEnumValues = []AuditLogEventType{
 	"knowledge_base.create",
 	"knowledge_base.delete",
 	"knowledge_base.update",
+	"knowledge_base.load",
 	"knowledge_base.version.create",
 	"custom_voice.create",
 	"custom_voice.update",
@@ -539,6 +639,7 @@ var AllowedAuditLogEventTypeEnumValues = []AuditLogEventType{
 	"secrets_manager.secret.revealed",
 	"secrets_manager.secret.metadata_updated",
 	"secrets_manager.secret.deleted",
+	"secrets_manager.secret.destroyed",
 	"secrets_manager.secret.version.deleted",
 	"secrets_manager.secret.version.restored",
 	"rate_limit.rule.create",
@@ -572,6 +673,67 @@ var AllowedAuditLogEventTypeEnumValues = []AuditLogEventType{
 	"workflow.managed_deployment.credential.provisioned",
 	"workflow.managed_deployment.credential.revoked",
 	"workflow.managed_deployment.status.changed",
+	"observability.destination.created",
+	"observability.destination.updated",
+	"observability.destination.deleted",
+	"app.domain.rename",
+	"git_server.push",
+	"git_server.repo.create",
+	"git_server.repo.fork",
+	"git_server.repo.import",
+	"git_server.repo.delete",
+	"git_server.repo.bulk_delete",
+	"git_server.repo.restore",
+	"git_server.repo.private",
+	"git_server.repo.managed_by",
+	"git_server.repo_role.set",
+	"git_server.repo_role.delete",
+	"git_server.token.revoke",
+	"git_server.fetch_token.mint",
+	"git_server.fetch_token.revoke",
+	"git_server.tag.create",
+	"git_server.branch.create",
+	"git_server.branch.update",
+	"git_server.merge_request.open",
+	"git_server.merge_request.merge",
+	"git_server.merge_request.close",
+	"git_server.merge_request.reopen",
+	"git_server.merge_request.edit",
+	"git_server.merge_request.approve",
+	"git_server.merge_request.request_changes",
+	"git_server.merge_request.unapprove",
+	"git_server.review.comment",
+	"git_server.review.resolve",
+	"git_server.check.set",
+	"git_server.required_approvals.set",
+	"git_server.required_checks.set",
+	"git_server.branch_rules.set",
+	"git_server.merge_only_branches.set",
+	"git_server.bypass_actors.set",
+	"git_server.merge_strategies.set",
+	"git_server.merge_defaults.set",
+	"git_server.clone_settings.set",
+	"git_server.verified_signatures.set",
+	"git_server.signing_key.add",
+	"git_server.signing_key.delete",
+	"git_server.ssh_key.add",
+	"git_server.ssh_key.revoke",
+	"git_server.ssh_deploy_key.add",
+	"git_server.ssh_deploy_key.revoke",
+	"git_server.deploy_key.add",
+	"git_server.deploy_key.revoke",
+	"git_server.ci_secret.set",
+	"git_server.ci_secret.delete",
+	"git_server.ci_secret.release",
+	"git_server.ci.connect",
+	"git_server.owner_settings.set",
+	"git_server.deploy.set",
+	"git_server.webhook.create",
+	"git_server.webhook.delete",
+	"git_server.mirror.create",
+	"git_server.mirror.delete",
+	"git_server.pull_mirror.set",
+	"git_server.pull_mirror.delete",
 }
 
 func (v *AuditLogEventType) UnmarshalJSON(src []byte) error {

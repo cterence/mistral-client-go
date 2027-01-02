@@ -28,6 +28,8 @@ type AuthenticationConfiguration struct {
 	Status NullableCredentialsStatus `json:"status,omitempty"`
 	IsDefault *bool `json:"is_default,omitempty"`
 	CreatorId NullableString `json:"creator_id,omitempty"`
+	// The connector now requests OAuth2 scopes these credentials were not obtained with. Reconnecting obtains credentials for the current scopes.
+	ScopesOutdated *bool `json:"scopes_outdated,omitempty"`
 }
 
 type _AuthenticationConfiguration AuthenticationConfiguration
@@ -43,6 +45,8 @@ func NewAuthenticationConfiguration(name string, authenticationType Authenticati
 	this.Scope = scope
 	var isDefault bool = false
 	this.IsDefault = &isDefault
+	var scopesOutdated bool = false
+	this.ScopesOutdated = &scopesOutdated
 	return &this
 }
 
@@ -53,6 +57,8 @@ func NewAuthenticationConfigurationWithDefaults() *AuthenticationConfiguration {
 	this := AuthenticationConfiguration{}
 	var isDefault bool = false
 	this.IsDefault = &isDefault
+	var scopesOutdated bool = false
+	this.ScopesOutdated = &scopesOutdated
 	return &this
 }
 
@@ -286,6 +292,38 @@ func (o *AuthenticationConfiguration) UnsetCreatorId() {
 	o.CreatorId.Unset()
 }
 
+// GetScopesOutdated returns the ScopesOutdated field value if set, zero value otherwise.
+func (o *AuthenticationConfiguration) GetScopesOutdated() bool {
+	if o == nil || IsNil(o.ScopesOutdated) {
+		var ret bool
+		return ret
+	}
+	return *o.ScopesOutdated
+}
+
+// GetScopesOutdatedOk returns a tuple with the ScopesOutdated field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AuthenticationConfiguration) GetScopesOutdatedOk() (*bool, bool) {
+	if o == nil || IsNil(o.ScopesOutdated) {
+		return nil, false
+	}
+	return o.ScopesOutdated, true
+}
+
+// HasScopesOutdated returns a boolean if a field has been set.
+func (o *AuthenticationConfiguration) HasScopesOutdated() bool {
+	if o != nil && !IsNil(o.ScopesOutdated) {
+		return true
+	}
+
+	return false
+}
+
+// SetScopesOutdated gets a reference to the given bool and assigns it to the ScopesOutdated field.
+func (o *AuthenticationConfiguration) SetScopesOutdated(v bool) {
+	o.ScopesOutdated = &v
+}
+
 func (o AuthenticationConfiguration) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -310,6 +348,9 @@ func (o AuthenticationConfiguration) ToMap() (map[string]interface{}, error) {
 	}
 	if o.CreatorId.IsSet() {
 		toSerialize["creator_id"] = o.CreatorId.Get()
+	}
+	if !IsNil(o.ScopesOutdated) {
+		toSerialize["scopes_outdated"] = o.ScopesOutdated
 	}
 	return toSerialize, nil
 }

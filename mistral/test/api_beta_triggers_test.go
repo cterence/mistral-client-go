@@ -22,11 +22,39 @@ func Test_mistral_BetaTriggersAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test BetaTriggersAPIService ActivateTriggerV1TriggersTriggerIdActivatePost", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var triggerId string
+
+		resp, httpRes, err := apiClient.BetaTriggersAPI.ActivateTriggerV1TriggersTriggerIdActivatePost(context.Background(), triggerId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test BetaTriggersAPIService CreateTriggerV1TriggersPost", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.BetaTriggersAPI.CreateTriggerV1TriggersPost(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BetaTriggersAPIService DeactivateTriggerV1TriggersTriggerIdDeactivatePost", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var triggerId string
+
+		resp, httpRes, err := apiClient.BetaTriggersAPI.DeactivateTriggerV1TriggersTriggerIdDeactivatePost(context.Background(), triggerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

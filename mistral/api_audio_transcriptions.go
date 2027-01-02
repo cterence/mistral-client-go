@@ -31,6 +31,8 @@ type ApiAudioApiV1TranscriptionsPostRequest struct {
 	fileUrl *string
 	fileId *string
 	language *string
+	languages *[]string
+	returnLanguage *bool
 	temperature *float32
 	stream *bool
 	diarize *bool
@@ -39,63 +41,79 @@ type ApiAudioApiV1TranscriptionsPostRequest struct {
 	timestampGranularities *[]TimestampGranularity
 }
 
-// ID of the model to be used.
+// ID of the model to use. Realtime transcription models are not accepted: use the [realtime endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime) for them.
 func (r ApiAudioApiV1TranscriptionsPostRequest) Model(model string) ApiAudioApiV1TranscriptionsPostRequest {
 	r.model = &model
 	return r
 }
 
-// The File object (not file name) to be uploaded.  To upload a file and specify a custom file name you should format your request as such:  &#x60;&#x60;&#x60;bash  file&#x3D;@path/to/your/file.jsonl;filename&#x3D;custom_name.jsonl  &#x60;&#x60;&#x60;  Otherwise, you can just keep the original file name:  &#x60;&#x60;&#x60;bash  file&#x3D;@path/to/your/file.jsonl  &#x60;&#x60;&#x60;
+// Audio file to transcribe. Provide exactly one of &#x60;file&#x60;, &#x60;file_url&#x60; or &#x60;file_id&#x60;.
 func (r ApiAudioApiV1TranscriptionsPostRequest) File(file *os.File) ApiAudioApiV1TranscriptionsPostRequest {
 	r.file = &file
 	return r
 }
 
-// Url of a file to be transcribed
+// URL of the audio file to transcribe, which the server downloads. Provide exactly one of &#x60;file&#x60;, &#x60;file_url&#x60; or &#x60;file_id&#x60;.
 func (r ApiAudioApiV1TranscriptionsPostRequest) FileUrl(fileUrl string) ApiAudioApiV1TranscriptionsPostRequest {
 	r.fileUrl = &fileUrl
 	return r
 }
 
-// ID of a file uploaded to /v1/files
+// ID of an audio file uploaded with the [Files API](https://docs.mistral.ai/api/endpoint/files#operation-files_api_routes_upload_file). Provide exactly one of &#x60;file&#x60;, &#x60;file_url&#x60; or &#x60;file_id&#x60;.
 func (r ApiAudioApiV1TranscriptionsPostRequest) FileId(fileId string) ApiAudioApiV1TranscriptionsPostRequest {
 	r.fileId = &fileId
 	return r
 }
 
-// Language of the audio, e.g. &#39;en&#39;. Providing the language can boost accuracy.
+// Language of the audio, as a BCP 47 language tag such as &#x60;en&#x60;. Providing it can improve accuracy. Each model supports its own [languages](https://docs.mistral.ai/studio/audio/specs-and-limits/languages), and some accept only two-letter codes. Cannot be combined with &#x60;languages&#x60; or &#x60;return_language&#x60;.
 func (r ApiAudioApiV1TranscriptionsPostRequest) Language(language string) ApiAudioApiV1TranscriptionsPostRequest {
 	r.language = &language
 	return r
 }
 
+// Distinct candidate languages of the audio, as BCP 47 language tags, when the audio is known to be in one of them. With &#x60;return_language&#x60;, the model returns the one it detects; otherwise the candidates guide the transcription. Cannot be combined with &#x60;language&#x60;. Not all models support it.
+func (r ApiAudioApiV1TranscriptionsPostRequest) Languages(languages []string) ApiAudioApiV1TranscriptionsPostRequest {
+	r.languages = &languages
+	return r
+}
+
+// Whether to detect the language of the audio and return it in &#x60;language&#x60;, and in a &#x60;transcription.language&#x60; event when streaming. Cannot be combined with &#x60;language&#x60;.
+func (r ApiAudioApiV1TranscriptionsPostRequest) ReturnLanguage(returnLanguage bool) ApiAudioApiV1TranscriptionsPostRequest {
+	r.returnLanguage = &returnLanguage
+	return r
+}
+
+// Sampling temperature, from 0 to 1.5. Lower values make the output more deterministic. Leave it unset to use the model&#39;s default.
 func (r ApiAudioApiV1TranscriptionsPostRequest) Temperature(temperature float32) ApiAudioApiV1TranscriptionsPostRequest {
 	r.temperature = &temperature
 	return r
 }
 
+// Whether to stream the transcription as server-sent events while the audio is transcribed. In the SDKs, call &#x60;transcriptions.stream&#x60; to stream.
 func (r ApiAudioApiV1TranscriptionsPostRequest) Stream(stream bool) ApiAudioApiV1TranscriptionsPostRequest {
 	r.stream = &stream
 	return r
 }
 
+// Whether to identify the speakers and label each segment with its &#x60;speaker_id&#x60;. Requires &#x60;timestamp_granularities&#x60; set to &#x60;[\\\&quot;segment\\\&quot;]&#x60;. Not all models support it.
 func (r ApiAudioApiV1TranscriptionsPostRequest) Diarize(diarize bool) ApiAudioApiV1TranscriptionsPostRequest {
 	r.diarize = &diarize
 	return r
 }
 
+// Words or phrases likely to appear in the audio, such as names or technical terms, to help the model transcribe them. In a multipart request, repeat the field for each item: a single field is split on commas. Some models accept only single words, without spaces or commas. Not all models support it. See [Bias context and vocabulary](https://docs.mistral.ai/studio/audio/speech-to-text/bias-context-and-vocabulary).
 func (r ApiAudioApiV1TranscriptionsPostRequest) ContextBias(contextBias []string) ApiAudioApiV1TranscriptionsPostRequest {
 	r.contextBias = &contextBias
 	return r
 }
 
-// Dictionary of speaker names and reference audios for speakers who are known to appear in the audio. When enabled, diarize must be true. Predicted speakers will be matched against reference speakers from this dictionary.
+// Base64-encoded audio clips of speakers known to appear in the audio, keyed by speaker name. Segments of a matching speaker get that name as &#x60;speaker_id&#x60;. In a multipart request, send one field per speaker, such as &#x60;speaker_references[alice]&#x60;, or one field holding a JSON object. Requires &#x60;diarize&#x60;. Not all models support it.
 func (r ApiAudioApiV1TranscriptionsPostRequest) SpeakerReferences(speakerReferences map[string]string) ApiAudioApiV1TranscriptionsPostRequest {
 	r.speakerReferences = &speakerReferences
 	return r
 }
 
-// Granularities of timestamps to include in the response.
+// Timestamps to add to the response, as a list: &#x60;[\\\&quot;segment\\\&quot;]&#x60; for timestamped segments of the transcript, or &#x60;[\\\&quot;word\\\&quot;]&#x60; for one segment per word. Not all models support &#x60;word&#x60;. Realtime transcription has no timestamps.
 func (r ApiAudioApiV1TranscriptionsPostRequest) TimestampGranularities(timestampGranularities []TimestampGranularity) ApiAudioApiV1TranscriptionsPostRequest {
 	r.timestampGranularities = &timestampGranularities
 	return r
@@ -106,9 +124,9 @@ func (r ApiAudioApiV1TranscriptionsPostRequest) Execute() (*TranscriptionRespons
 }
 
 /*
-AudioApiV1TranscriptionsPost Create Transcription
+AudioApiV1TranscriptionsPost Create transcription
 
-Create Transcription
+Transcribe an audio file into text. Send the audio as an upload (`file`), a URL (`file_url`) or the ID of an uploaded file (`file_id`). The response can also include the detected language, timestamped segments and speaker labels. Set `stream` to `true` to get the transcription as server-sent events while it is produced; in the SDKs, call `transcriptions.stream`. To transcribe live audio, use the [realtime WebSocket endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiAudioApiV1TranscriptionsPostRequest
@@ -174,6 +192,12 @@ func (a *AudioTranscriptionsAPIService) AudioApiV1TranscriptionsPostExecute(r Ap
 	if r.language != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "language", r.language, "", "")
 	}
+	if r.languages != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "languages", r.languages, "", "csv")
+	}
+	if r.returnLanguage != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "return_language", r.returnLanguage, "", "")
+	}
 	if r.temperature != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "temperature", r.temperature, "", "")
 	}
@@ -237,6 +261,8 @@ type ApiAudioApiV1TranscriptionsPostStreamRequest struct {
 	fileUrl *string
 	fileId *string
 	language *string
+	languages *[]string
+	returnLanguage *bool
 	temperature *float32
 	stream *bool
 	diarize *bool
@@ -245,62 +271,79 @@ type ApiAudioApiV1TranscriptionsPostStreamRequest struct {
 	timestampGranularities *[]TimestampGranularity
 }
 
+// ID of the model to use. Realtime transcription models are not accepted: use the [realtime endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime) for them.
 func (r ApiAudioApiV1TranscriptionsPostStreamRequest) Model(model string) ApiAudioApiV1TranscriptionsPostStreamRequest {
 	r.model = &model
 	return r
 }
 
-// The File object (not file name) to be uploaded.  To upload a file and specify a custom file name you should format your request as such:  &#x60;&#x60;&#x60;bash  file&#x3D;@path/to/your/file.jsonl;filename&#x3D;custom_name.jsonl  &#x60;&#x60;&#x60;  Otherwise, you can just keep the original file name:  &#x60;&#x60;&#x60;bash  file&#x3D;@path/to/your/file.jsonl  &#x60;&#x60;&#x60;
+// Audio file to transcribe. Provide exactly one of &#x60;file&#x60;, &#x60;file_url&#x60; or &#x60;file_id&#x60;.
 func (r ApiAudioApiV1TranscriptionsPostStreamRequest) File(file *os.File) ApiAudioApiV1TranscriptionsPostStreamRequest {
 	r.file = &file
 	return r
 }
 
-// Url of a file to be transcribed
+// URL of the audio file to transcribe, which the server downloads. Provide exactly one of &#x60;file&#x60;, &#x60;file_url&#x60; or &#x60;file_id&#x60;.
 func (r ApiAudioApiV1TranscriptionsPostStreamRequest) FileUrl(fileUrl string) ApiAudioApiV1TranscriptionsPostStreamRequest {
 	r.fileUrl = &fileUrl
 	return r
 }
 
-// ID of a file uploaded to /v1/files
+// ID of an audio file uploaded with the [Files API](https://docs.mistral.ai/api/endpoint/files#operation-files_api_routes_upload_file). Provide exactly one of &#x60;file&#x60;, &#x60;file_url&#x60; or &#x60;file_id&#x60;.
 func (r ApiAudioApiV1TranscriptionsPostStreamRequest) FileId(fileId string) ApiAudioApiV1TranscriptionsPostStreamRequest {
 	r.fileId = &fileId
 	return r
 }
 
-// Language of the audio, e.g. &#39;en&#39;. Providing the language can boost accuracy.
+// Language of the audio, as a BCP 47 language tag such as &#x60;en&#x60;. Providing it can improve accuracy. Each model supports its own [languages](https://docs.mistral.ai/studio/audio/specs-and-limits/languages), and some accept only two-letter codes. Cannot be combined with &#x60;languages&#x60; or &#x60;return_language&#x60;.
 func (r ApiAudioApiV1TranscriptionsPostStreamRequest) Language(language string) ApiAudioApiV1TranscriptionsPostStreamRequest {
 	r.language = &language
 	return r
 }
 
+// Distinct candidate languages of the audio, as BCP 47 language tags, when the audio is known to be in one of them. With &#x60;return_language&#x60;, the model returns the one it detects; otherwise the candidates guide the transcription. Cannot be combined with &#x60;language&#x60;. Not all models support it.
+func (r ApiAudioApiV1TranscriptionsPostStreamRequest) Languages(languages []string) ApiAudioApiV1TranscriptionsPostStreamRequest {
+	r.languages = &languages
+	return r
+}
+
+// Whether to detect the language of the audio and return it in &#x60;language&#x60;, and in a &#x60;transcription.language&#x60; event when streaming. Cannot be combined with &#x60;language&#x60;.
+func (r ApiAudioApiV1TranscriptionsPostStreamRequest) ReturnLanguage(returnLanguage bool) ApiAudioApiV1TranscriptionsPostStreamRequest {
+	r.returnLanguage = &returnLanguage
+	return r
+}
+
+// Sampling temperature, from 0 to 1.5. Lower values make the output more deterministic. Leave it unset to use the model&#39;s default.
 func (r ApiAudioApiV1TranscriptionsPostStreamRequest) Temperature(temperature float32) ApiAudioApiV1TranscriptionsPostStreamRequest {
 	r.temperature = &temperature
 	return r
 }
 
+// Whether to stream the transcription as server-sent events while the audio is transcribed. In the SDKs, call &#x60;transcriptions.stream&#x60; to stream.
 func (r ApiAudioApiV1TranscriptionsPostStreamRequest) Stream(stream bool) ApiAudioApiV1TranscriptionsPostStreamRequest {
 	r.stream = &stream
 	return r
 }
 
+// Whether to identify the speakers and label each segment with its &#x60;speaker_id&#x60;. Requires &#x60;timestamp_granularities&#x60; set to &#x60;[\\\&quot;segment\\\&quot;]&#x60;. Not all models support it.
 func (r ApiAudioApiV1TranscriptionsPostStreamRequest) Diarize(diarize bool) ApiAudioApiV1TranscriptionsPostStreamRequest {
 	r.diarize = &diarize
 	return r
 }
 
+// Words or phrases likely to appear in the audio, such as names or technical terms, to help the model transcribe them. In a multipart request, repeat the field for each item: a single field is split on commas. Some models accept only single words, without spaces or commas. Not all models support it. See [Bias context and vocabulary](https://docs.mistral.ai/studio/audio/speech-to-text/bias-context-and-vocabulary).
 func (r ApiAudioApiV1TranscriptionsPostStreamRequest) ContextBias(contextBias []string) ApiAudioApiV1TranscriptionsPostStreamRequest {
 	r.contextBias = &contextBias
 	return r
 }
 
-// Dictionary of speaker names and reference audios for speakers who are known to appear in the audio. When enabled, diarize must be true. Predicted speakers will be matched against reference speakers from this dictionary.
+// Base64-encoded audio clips of speakers known to appear in the audio, keyed by speaker name. Segments of a matching speaker get that name as &#x60;speaker_id&#x60;. In a multipart request, send one field per speaker, such as &#x60;speaker_references[alice]&#x60;, or one field holding a JSON object. Requires &#x60;diarize&#x60;. Not all models support it.
 func (r ApiAudioApiV1TranscriptionsPostStreamRequest) SpeakerReferences(speakerReferences map[string]string) ApiAudioApiV1TranscriptionsPostStreamRequest {
 	r.speakerReferences = &speakerReferences
 	return r
 }
 
-// Granularities of timestamps to include in the response.
+// Timestamps to add to the response, as a list: &#x60;[\\\&quot;segment\\\&quot;]&#x60; for timestamped segments of the transcript, or &#x60;[\\\&quot;word\\\&quot;]&#x60; for one segment per word. Not all models support &#x60;word&#x60;. Realtime transcription has no timestamps.
 func (r ApiAudioApiV1TranscriptionsPostStreamRequest) TimestampGranularities(timestampGranularities []TimestampGranularity) ApiAudioApiV1TranscriptionsPostStreamRequest {
 	r.timestampGranularities = &timestampGranularities
 	return r
@@ -313,7 +356,7 @@ func (r ApiAudioApiV1TranscriptionsPostStreamRequest) Execute() (*TranscriptionS
 /*
 AudioApiV1TranscriptionsPostStream Create Streaming Transcription (SSE)
 
-Create Streaming Transcription (SSE)
+Transcribe an audio file and stream the transcription as server-sent events: `transcription.text.delta` events with pieces of the transcript, or `transcription.segment` events when timestamps or diarization are requested, a `transcription.language` event when `return_language` is set, and a final `transcription.done` event with the full transcription and the usage. Errors found before the stream starts are returned as JSON. To transcribe live audio, use the [realtime WebSocket endpoint](https://docs.mistral.ai/studio/audio/speech-to-text/transcribe-in-realtime).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiAudioApiV1TranscriptionsPostStreamRequest
@@ -378,6 +421,12 @@ func (a *AudioTranscriptionsAPIService) AudioApiV1TranscriptionsPostStreamExecut
 	}
 	if r.language != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "language", r.language, "", "")
+	}
+	if r.languages != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "languages", r.languages, "", "csv")
+	}
+	if r.returnLanguage != nil {
+		parameterAddToHeaderOrQuery(localVarFormParams, "return_language", r.returnLanguage, "", "")
 	}
 	if r.temperature != nil {
 		parameterAddToHeaderOrQuery(localVarFormParams, "temperature", r.temperature, "", "")

@@ -194,7 +194,7 @@ type ApiGetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetRequest struct 
 	runId string
 }
 
-func (r ApiGetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetRequest) Execute() (*EvaluationRunV2Response, *http.Response, error) {
+func (r ApiGetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetRequest) Execute() (*EvaluationRunV2WithRefsResponse, *http.Response, error) {
 	return r.ApiService.GetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetExecute(r)
 }
 
@@ -216,13 +216,13 @@ func (a *BetaObservabilityEvaluationsRunsAPIService) GetEvaluationRunV2V1Observa
 }
 
 // Execute executes the request
-//  @return EvaluationRunV2Response
-func (a *BetaObservabilityEvaluationsRunsAPIService) GetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetExecute(r ApiGetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetRequest) (*EvaluationRunV2Response, *http.Response, error) {
+//  @return EvaluationRunV2WithRefsResponse
+func (a *BetaObservabilityEvaluationsRunsAPIService) GetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetExecute(r ApiGetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGetRequest) (*EvaluationRunV2WithRefsResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *EvaluationRunV2Response
+		localVarReturnValue  *EvaluationRunV2WithRefsResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BetaObservabilityEvaluationsRunsAPIService.GetEvaluationRunV2V1ObservabilityEvaluationRunsV2RunIdGet")

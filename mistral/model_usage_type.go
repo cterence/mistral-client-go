@@ -15,7 +15,7 @@ import (
 	"fmt"
 )
 
-// UsageType The UsageType maps a recorded usage to a billable metric in Lago.  For example `UsageType.COMPLETION` maps to `api_tokens` in Lago. A new UsageType is billed only once it is added to `USAGE_TYPE_TO_LAGO_EVENT_TYPE_MAP` in kazekit.usage, which the job reporting the usage relies on. Types left out of it, such as `WORKFLOW_EXECUTIONS`, are recorded but not reported to Lago.
+// UsageType Type of usage recorded for the Organization.
 type UsageType string
 
 // List of UsageType
@@ -34,6 +34,7 @@ const (
 	USAGETYPE_AUDIO_CHARACTERS UsageType = "audio_characters"
 	USAGETYPE_AUDIO_AGENTS UsageType = "audio_agents"
 	USAGETYPE_CONNECTORS UsageType = "connectors"
+	USAGETYPE_CONNECTOR_GATEWAY_RELAY UsageType = "connector_gateway_relay"
 	USAGETYPE_WORKFLOW_EXECUTIONS UsageType = "workflow_executions"
 	USAGETYPE_SKILL_ACTIVATIONS UsageType = "skill_activations"
 	USAGETYPE_MANAGED_INDEX_STORAGE_BYTES UsageType = "managed_index_storage_bytes"
@@ -62,6 +63,7 @@ var AllowedUsageTypeEnumValues = []UsageType{
 	"audio_characters",
 	"audio_agents",
 	"connectors",
+	"connector_gateway_relay",
 	"workflow_executions",
 	"skill_activations",
 	"managed_index_storage_bytes",

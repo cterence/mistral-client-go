@@ -23,7 +23,9 @@ var _ MappedNullable = &UpdateInvocationBody{}
 type UpdateInvocationBody struct {
 	// The name of the update to request
 	Name string `json:"name"`
-	Input NullableInput4 `json:"input,omitempty"`
+	Input NullableInput5 `json:"input,omitempty"`
+	// Cleartext technical values (ids, flags) for the code this call runs, read with `get_call_context()`. Not covered by payload encryption: never put customer content here.
+	CallContext map[string]SignalInvocationBodyCallContextValue `json:"call_context,omitempty"`
 }
 
 type _UpdateInvocationBody UpdateInvocationBody
@@ -71,9 +73,9 @@ func (o *UpdateInvocationBody) SetName(v string) {
 }
 
 // GetInput returns the Input field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *UpdateInvocationBody) GetInput() Input4 {
+func (o *UpdateInvocationBody) GetInput() Input5 {
 	if o == nil || IsNil(o.Input.Get()) {
-		var ret Input4
+		var ret Input5
 		return ret
 	}
 	return *o.Input.Get()
@@ -82,7 +84,7 @@ func (o *UpdateInvocationBody) GetInput() Input4 {
 // GetInputOk returns a tuple with the Input field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *UpdateInvocationBody) GetInputOk() (*Input4, bool) {
+func (o *UpdateInvocationBody) GetInputOk() (*Input5, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -98,8 +100,8 @@ func (o *UpdateInvocationBody) HasInput() bool {
 	return false
 }
 
-// SetInput gets a reference to the given NullableInput4 and assigns it to the Input field.
-func (o *UpdateInvocationBody) SetInput(v Input4) {
+// SetInput gets a reference to the given NullableInput5 and assigns it to the Input field.
+func (o *UpdateInvocationBody) SetInput(v Input5) {
 	o.Input.Set(&v)
 }
 // SetInputNil sets the value for Input to be an explicit nil
@@ -110,6 +112,39 @@ func (o *UpdateInvocationBody) SetInputNil() {
 // UnsetInput ensures that no value is present for Input, not even an explicit nil
 func (o *UpdateInvocationBody) UnsetInput() {
 	o.Input.Unset()
+}
+
+// GetCallContext returns the CallContext field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UpdateInvocationBody) GetCallContext() map[string]SignalInvocationBodyCallContextValue {
+	if o == nil {
+		var ret map[string]SignalInvocationBodyCallContextValue
+		return ret
+	}
+	return o.CallContext
+}
+
+// GetCallContextOk returns a tuple with the CallContext field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UpdateInvocationBody) GetCallContextOk() (map[string]SignalInvocationBodyCallContextValue, bool) {
+	if o == nil || IsNil(o.CallContext) {
+		return map[string]SignalInvocationBodyCallContextValue{}, false
+	}
+	return o.CallContext, true
+}
+
+// HasCallContext returns a boolean if a field has been set.
+func (o *UpdateInvocationBody) HasCallContext() bool {
+	if o != nil && !IsNil(o.CallContext) {
+		return true
+	}
+
+	return false
+}
+
+// SetCallContext gets a reference to the given map[string]SignalInvocationBodyCallContextValue and assigns it to the CallContext field.
+func (o *UpdateInvocationBody) SetCallContext(v map[string]SignalInvocationBodyCallContextValue) {
+	o.CallContext = v
 }
 
 func (o UpdateInvocationBody) MarshalJSON() ([]byte, error) {
@@ -125,6 +160,9 @@ func (o UpdateInvocationBody) ToMap() (map[string]interface{}, error) {
 	toSerialize["name"] = o.Name
 	if o.Input.IsSet() {
 		toSerialize["input"] = o.Input.Get()
+	}
+	if o.CallContext != nil {
+		toSerialize["call_context"] = o.CallContext
 	}
 	return toSerialize, nil
 }

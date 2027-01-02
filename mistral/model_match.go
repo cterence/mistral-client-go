@@ -19,6 +19,7 @@ import (
 // Match - struct for Match
 type Match struct {
 	And *And
+	Contains *Contains
 	Equal *Equal
 	In *In
 	Not *Not
@@ -30,6 +31,13 @@ type Match struct {
 func AndAsMatch(v *And) Match {
 	return Match{
 		And: v,
+	}
+}
+
+// ContainsAsMatch is a convenience function that returns Contains wrapped in Match
+func ContainsAsMatch(v *Contains) Match {
+	return Match{
+		Contains: v,
 	}
 }
 
@@ -88,6 +96,23 @@ func (dst *Match) UnmarshalJSON(data []byte) error {
 		}
 	} else {
 		dst.And = nil
+	}
+
+	// try to unmarshal data into Contains
+	err = newStrictDecoder(data).Decode(&dst.Contains)
+	if err == nil {
+		jsonContains, _ := json.Marshal(dst.Contains)
+		if string(jsonContains) == "{}" { // empty struct
+			dst.Contains = nil
+		} else {
+			if err = validator.Validate(dst.Contains); err != nil {
+				dst.Contains = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.Contains = nil
 	}
 
 	// try to unmarshal data into Equal
@@ -178,6 +203,7 @@ func (dst *Match) UnmarshalJSON(data []byte) error {
 	if match > 1 { // more than 1 match
 		// reset to nil
 		dst.And = nil
+		dst.Contains = nil
 		dst.Equal = nil
 		dst.In = nil
 		dst.Not = nil
@@ -200,6 +226,10 @@ func (dst *Match) UnmarshalJSON(data []byte) error {
 func (src Match) MarshalJSON() ([]byte, error) {
 	if src.And != nil {
 		return json.Marshal(&src.And)
+	}
+
+	if src.Contains != nil {
+		return json.Marshal(&src.Contains)
 	}
 
 	if src.Equal != nil {
@@ -234,6 +264,10 @@ func (obj *Match) GetActualInstance() (interface{}) {
 		return obj.And
 	}
 
+	if obj.Contains != nil {
+		return obj.Contains
+	}
+
 	if obj.Equal != nil {
 		return obj.Equal
 	}
@@ -262,6 +296,10 @@ func (obj *Match) GetActualInstance() (interface{}) {
 func (obj Match) GetActualInstanceValue() (interface{}) {
 	if obj.And != nil {
 		return *obj.And
+	}
+
+	if obj.Contains != nil {
+		return *obj.Contains
 	}
 
 	if obj.Equal != nil {

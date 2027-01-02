@@ -23,7 +23,7 @@ var _ MappedNullable = &TransferTarget{}
 type TransferTarget struct {
 	Id string `json:"id" validate:"regexp=^[a-z0-9][a-z0-9_-]{0\\,31}$"`
 	Condition string `json:"condition"`
-	Destination Destination `json:"destination"`
+	Destination Destination1 `json:"destination"`
 }
 
 type _TransferTarget TransferTarget
@@ -32,7 +32,7 @@ type _TransferTarget TransferTarget
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTransferTarget(id string, condition string, destination Destination) *TransferTarget {
+func NewTransferTarget(id string, condition string, destination Destination1) *TransferTarget {
 	this := TransferTarget{}
 	this.Id = id
 	this.Condition = condition
@@ -97,9 +97,9 @@ func (o *TransferTarget) SetCondition(v string) {
 }
 
 // GetDestination returns the Destination field value
-func (o *TransferTarget) GetDestination() Destination {
+func (o *TransferTarget) GetDestination() Destination1 {
 	if o == nil {
-		var ret Destination
+		var ret Destination1
 		return ret
 	}
 
@@ -108,7 +108,7 @@ func (o *TransferTarget) GetDestination() Destination {
 
 // GetDestinationOk returns a tuple with the Destination field value
 // and a boolean to check if the value has been set.
-func (o *TransferTarget) GetDestinationOk() (*Destination, bool) {
+func (o *TransferTarget) GetDestinationOk() (*Destination1, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -116,7 +116,7 @@ func (o *TransferTarget) GetDestinationOk() (*Destination, bool) {
 }
 
 // SetDestination sets field value
-func (o *TransferTarget) SetDestination(v Destination) {
+func (o *TransferTarget) SetDestination(v Destination1) {
 	o.Destination = v
 }
 

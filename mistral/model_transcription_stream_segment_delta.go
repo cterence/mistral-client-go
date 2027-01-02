@@ -19,12 +19,17 @@ import (
 // checks if the TranscriptionStreamSegmentDelta type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TranscriptionStreamSegmentDelta{}
 
-// TranscriptionStreamSegmentDelta struct for TranscriptionStreamSegmentDelta
+// TranscriptionStreamSegmentDelta A segment of the transcript, sent instead of text deltas when timestamps or diarization are requested.
 type TranscriptionStreamSegmentDelta struct {
+	// Type of the event, always `transcription.segment`.
 	Type *string `json:"type,omitempty"`
+	// Text of the segment, with its leading space if it has one: concatenate the segments in order to get the full transcript.
 	Text string `json:"text"`
+	// Start time of the segment, in seconds from the beginning of the audio. Null if the model gave none.
 	Start NullableFloat32 `json:"start"`
+	// End time of the segment, in seconds from the beginning of the audio. Null if the model gave none.
 	End NullableFloat32 `json:"end"`
+	// Speaker of the segment when the audio is diarized: `speaker_1`, `speaker_2` and so on, the name given in `speaker_references` for a matching speaker, or `unknown`. Null without diarization.
 	SpeakerId NullableString `json:"speaker_id,omitempty"`
 }
 

@@ -30,6 +30,10 @@ type FTModelCard struct {
 	Name NullableString `json:"name,omitempty"`
 	Description NullableString `json:"description,omitempty"`
 	MaxContextLength *int32 `json:"max_context_length,omitempty"`
+	// The most images one request may hold; null when the model takes no images or its limit is unknown.
+	MaxImages NullableInt32 `json:"max_images,omitempty"`
+	// API-level reasoning_effort values accepted by this model, ordered from lowest to highest; null when not applicable or unknown, empty when the model reasons without accepting reasoning_effort.
+	ReasoningEfforts []string `json:"reasoning_efforts,omitempty"`
 	Aliases []string `json:"aliases,omitempty"`
 	Deprecation NullableTime `json:"deprecation,omitempty"`
 	DeprecationReplacementModel NullableString `json:"deprecation_replacement_model,omitempty"`
@@ -347,6 +351,81 @@ func (o *FTModelCard) HasMaxContextLength() bool {
 // SetMaxContextLength gets a reference to the given int32 and assigns it to the MaxContextLength field.
 func (o *FTModelCard) SetMaxContextLength(v int32) {
 	o.MaxContextLength = &v
+}
+
+// GetMaxImages returns the MaxImages field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FTModelCard) GetMaxImages() int32 {
+	if o == nil || IsNil(o.MaxImages.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxImages.Get()
+}
+
+// GetMaxImagesOk returns a tuple with the MaxImages field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FTModelCard) GetMaxImagesOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MaxImages.Get(), o.MaxImages.IsSet()
+}
+
+// HasMaxImages returns a boolean if a field has been set.
+func (o *FTModelCard) HasMaxImages() bool {
+	if o != nil && o.MaxImages.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxImages gets a reference to the given NullableInt32 and assigns it to the MaxImages field.
+func (o *FTModelCard) SetMaxImages(v int32) {
+	o.MaxImages.Set(&v)
+}
+// SetMaxImagesNil sets the value for MaxImages to be an explicit nil
+func (o *FTModelCard) SetMaxImagesNil() {
+	o.MaxImages.Set(nil)
+}
+
+// UnsetMaxImages ensures that no value is present for MaxImages, not even an explicit nil
+func (o *FTModelCard) UnsetMaxImages() {
+	o.MaxImages.Unset()
+}
+
+// GetReasoningEfforts returns the ReasoningEfforts field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *FTModelCard) GetReasoningEfforts() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.ReasoningEfforts
+}
+
+// GetReasoningEffortsOk returns a tuple with the ReasoningEfforts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *FTModelCard) GetReasoningEffortsOk() ([]string, bool) {
+	if o == nil || IsNil(o.ReasoningEfforts) {
+		return nil, false
+	}
+	return o.ReasoningEfforts, true
+}
+
+// HasReasoningEfforts returns a boolean if a field has been set.
+func (o *FTModelCard) HasReasoningEfforts() bool {
+	if o != nil && !IsNil(o.ReasoningEfforts) {
+		return true
+	}
+
+	return false
+}
+
+// SetReasoningEfforts gets a reference to the given []string and assigns it to the ReasoningEfforts field.
+func (o *FTModelCard) SetReasoningEfforts(v []string) {
+	o.ReasoningEfforts = v
 }
 
 // GetAliases returns the Aliases field value if set, zero value otherwise.
@@ -722,6 +801,12 @@ func (o FTModelCard) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.MaxContextLength) {
 		toSerialize["max_context_length"] = o.MaxContextLength
+	}
+	if o.MaxImages.IsSet() {
+		toSerialize["max_images"] = o.MaxImages.Get()
+	}
+	if o.ReasoningEfforts != nil {
+		toSerialize["reasoning_efforts"] = o.ReasoningEfforts
 	}
 	if !IsNil(o.Aliases) {
 		toSerialize["aliases"] = o.Aliases

@@ -62,4 +62,18 @@ func Test_mistral_WorkflowsRunsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test WorkflowsRunsAPIService StreamRunHistory", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var runId string
+
+		resp, httpRes, err := apiClient.WorkflowsRunsAPI.StreamRunHistory(context.Background(), runId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 }

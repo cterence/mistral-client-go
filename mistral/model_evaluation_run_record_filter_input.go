@@ -23,6 +23,8 @@ type EvaluationRunRecordFilterInput struct {
 	OutputFilters NullableContentSearchFilterGroup `json:"output_filters,omitempty"`
 	ScoreFilters NullableScoreFilterGroup `json:"score_filters,omitempty"`
 	GoalFilters NullableGoalStatusFilterGroup `json:"goal_filters,omitempty"`
+	// Keep records whose execution status is one of these values.
+	Statuses []RecordExecutionStatus `json:"statuses,omitempty"`
 	Sort NullableEvaluationRunRecordFilterInputSort `json:"sort,omitempty"`
 }
 
@@ -211,6 +213,39 @@ func (o *EvaluationRunRecordFilterInput) UnsetGoalFilters() {
 	o.GoalFilters.Unset()
 }
 
+// GetStatuses returns the Statuses field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EvaluationRunRecordFilterInput) GetStatuses() []RecordExecutionStatus {
+	if o == nil {
+		var ret []RecordExecutionStatus
+		return ret
+	}
+	return o.Statuses
+}
+
+// GetStatusesOk returns a tuple with the Statuses field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EvaluationRunRecordFilterInput) GetStatusesOk() ([]RecordExecutionStatus, bool) {
+	if o == nil || IsNil(o.Statuses) {
+		return nil, false
+	}
+	return o.Statuses, true
+}
+
+// HasStatuses returns a boolean if a field has been set.
+func (o *EvaluationRunRecordFilterInput) HasStatuses() bool {
+	if o != nil && !IsNil(o.Statuses) {
+		return true
+	}
+
+	return false
+}
+
+// SetStatuses gets a reference to the given []RecordExecutionStatus and assigns it to the Statuses field.
+func (o *EvaluationRunRecordFilterInput) SetStatuses(v []RecordExecutionStatus) {
+	o.Statuses = v
+}
+
 // GetSort returns the Sort field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *EvaluationRunRecordFilterInput) GetSort() EvaluationRunRecordFilterInputSort {
 	if o == nil || IsNil(o.Sort.Get()) {
@@ -274,6 +309,9 @@ func (o EvaluationRunRecordFilterInput) ToMap() (map[string]interface{}, error) 
 	}
 	if o.GoalFilters.IsSet() {
 		toSerialize["goal_filters"] = o.GoalFilters.Get()
+	}
+	if o.Statuses != nil {
+		toSerialize["statuses"] = o.Statuses
 	}
 	if o.Sort.IsSet() {
 		toSerialize["sort"] = o.Sort.Get()

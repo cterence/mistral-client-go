@@ -17,14 +17,14 @@ import (
 // checks if the DeploymentMistralCloudBackendSpec type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DeploymentMistralCloudBackendSpec{}
 
-// DeploymentMistralCloudBackendSpec Worker configuration for the Mistral Cloud backend.
+// DeploymentMistralCloudBackendSpec Deprecated nested form of the spec's 'build_directory', 'dockerfile_path' and 'secrets'.
 type DeploymentMistralCloudBackendSpec struct {
 	Type *string `json:"type,omitempty"`
 	// Docker build context, as a path in the repo. Defaults to the repo root.
 	BuildDirectory NullableString `json:"build_directory,omitempty"`
 	// Path to the Dockerfile, relative to 'build_directory'. Defaults to 'Dockerfile'.
 	DockerfilePath NullableString `json:"dockerfile_path,omitempty"`
-	// Secrets to bind to the worker, as 'secret:workspace:<NAME>' references. Each is available during build and run: as a Dockerfile build arg (declare a matching 'ARG') and as an env var. On update, the field carries the complete set: send the full list to rebind, an empty list to unbind all, omit it to leave the bindings unchanged.
+	// Secrets to bind to the worker, as 'secret:workspace:&lt;NAME&gt;' references. Each is available during build and run: as a Dockerfile build arg (declare a matching 'ARG') and as an env var. On update, the field carries the complete set: send the full list to rebind, an empty list to unbind all, omit it to leave the bindings unchanged.
 	Secrets []DeploymentSecretBinding `json:"secrets,omitempty"`
 }
 

@@ -19,10 +19,12 @@ import (
 // checks if the TranscriptionStreamLanguage type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TranscriptionStreamLanguage{}
 
-// TranscriptionStreamLanguage struct for TranscriptionStreamLanguage
+// TranscriptionStreamLanguage Language detected in the audio.
 type TranscriptionStreamLanguage struct {
+	// Type of the event, always `transcription.language`.
 	Type *string `json:"type,omitempty"`
-	AudioLanguage string `json:"audio_language" validate:"regexp=^\\w{2}$"`
+	// Language detected in the audio, as a BCP 47 language tag.
+	AudioLanguage string `json:"audio_language" validate:"regexp=^[A-Za-z]{2\\,3}(?:[-_][A-Za-z0-9]+)*$"`
 }
 
 type _TranscriptionStreamLanguage TranscriptionStreamLanguage

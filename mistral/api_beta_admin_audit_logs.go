@@ -31,6 +31,8 @@ type ApiUsersApiAdminAuditLogsGetAuditLogsRequest struct {
 	eventType *[]AuditLogEventType
 	targetType *[]TargetType
 	actorUserUuid *string
+	actorServiceAccountId *string
+	actorApiKeyId *string
 	sort *string
 	after *time.Time
 	before *time.Time
@@ -58,6 +60,18 @@ func (r ApiUsersApiAdminAuditLogsGetAuditLogsRequest) TargetType(targetType []Ta
 // Filter logs by the UUID of the user who performed the action.
 func (r ApiUsersApiAdminAuditLogsGetAuditLogsRequest) ActorUserUuid(actorUserUuid string) ApiUsersApiAdminAuditLogsGetAuditLogsRequest {
 	r.actorUserUuid = &actorUserUuid
+	return r
+}
+
+// Filter logs by the service account recorded in actor_metadata.service_account_id. Logs from services that do not record it are not matched.
+func (r ApiUsersApiAdminAuditLogsGetAuditLogsRequest) ActorServiceAccountId(actorServiceAccountId string) ApiUsersApiAdminAuditLogsGetAuditLogsRequest {
+	r.actorServiceAccountId = &actorServiceAccountId
+	return r
+}
+
+// Filter logs by the ID of the API key that performed the action, whether a user or a service account used it.
+func (r ApiUsersApiAdminAuditLogsGetAuditLogsRequest) ActorApiKeyId(actorApiKeyId string) ApiUsersApiAdminAuditLogsGetAuditLogsRequest {
+	r.actorApiKeyId = &actorApiKeyId
 	return r
 }
 
@@ -94,8 +108,15 @@ UsersApiAdminAuditLogsGetAuditLogs Get Audit Logs
 
 List audit log entries for the Organization.
 
+**Deprecated.** Use `GET /v2/admin/audit-logs`, which pages with a cursor. Paging this route with
+`before` or `after` skips or repeats entries that share a creation time.
+
+Answers 500 with error code 16003 when the query exceeds its time limit; narrow the filters and retry.
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiUsersApiAdminAuditLogsGetAuditLogsRequest
+
+Deprecated
 */
 func (a *BetaAdminAuditLogsAPIService) UsersApiAdminAuditLogsGetAuditLogs(ctx context.Context) ApiUsersApiAdminAuditLogsGetAuditLogsRequest {
 	return ApiUsersApiAdminAuditLogsGetAuditLogsRequest{
@@ -106,6 +127,7 @@ func (a *BetaAdminAuditLogsAPIService) UsersApiAdminAuditLogsGetAuditLogs(ctx co
 
 // Execute executes the request
 //  @return []AuditLogOut
+// Deprecated
 func (a *BetaAdminAuditLogsAPIService) UsersApiAdminAuditLogsGetAuditLogsExecute(r ApiUsersApiAdminAuditLogsGetAuditLogsRequest) ([]AuditLogOut, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -160,6 +182,12 @@ func (a *BetaAdminAuditLogsAPIService) UsersApiAdminAuditLogsGetAuditLogsExecute
 	}
 	if r.actorUserUuid != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "actor_user_uuid", r.actorUserUuid, "form", "")
+	}
+	if r.actorServiceAccountId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "actor_service_account_id", r.actorServiceAccountId, "form", "")
+	}
+	if r.actorApiKeyId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "actor_api_key_id", r.actorApiKeyId, "form", "")
 	}
 	if r.sort != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sort", r.sort, "form", "")
@@ -219,6 +247,27 @@ func (a *BetaAdminAuditLogsAPIService) UsersApiAdminAuditLogsGetAuditLogsExecute
 		newErr := &GenericOpenAPIError{
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v AdminErrorOUT
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v RateLimitExceededOUT
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

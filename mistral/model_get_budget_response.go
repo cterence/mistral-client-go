@@ -25,6 +25,8 @@ type GetBudgetResponse struct {
 	VibeBudget BudgetDetail `json:"vibe_budget"`
 	// API budget usage details.
 	ApiBudget BudgetDetail `json:"api_budget"`
+	// Whether API and Vibe usage draw one budget in this billing period. When true, the API and Vibe fields both report that one budget, windows included: show it once, and don't add the two.
+	Merged *bool `json:"merged,omitempty"`
 }
 
 type _GetBudgetResponse GetBudgetResponse
@@ -37,6 +39,8 @@ func NewGetBudgetResponse(vibeBudget BudgetDetail, apiBudget BudgetDetail) *GetB
 	this := GetBudgetResponse{}
 	this.VibeBudget = vibeBudget
 	this.ApiBudget = apiBudget
+	var merged bool = false
+	this.Merged = &merged
 	return &this
 }
 
@@ -45,6 +49,8 @@ func NewGetBudgetResponse(vibeBudget BudgetDetail, apiBudget BudgetDetail) *GetB
 // but it doesn't guarantee that properties required by API are set
 func NewGetBudgetResponseWithDefaults() *GetBudgetResponse {
 	this := GetBudgetResponse{}
+	var merged bool = false
+	this.Merged = &merged
 	return &this
 }
 
@@ -96,6 +102,38 @@ func (o *GetBudgetResponse) SetApiBudget(v BudgetDetail) {
 	o.ApiBudget = v
 }
 
+// GetMerged returns the Merged field value if set, zero value otherwise.
+func (o *GetBudgetResponse) GetMerged() bool {
+	if o == nil || IsNil(o.Merged) {
+		var ret bool
+		return ret
+	}
+	return *o.Merged
+}
+
+// GetMergedOk returns a tuple with the Merged field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBudgetResponse) GetMergedOk() (*bool, bool) {
+	if o == nil || IsNil(o.Merged) {
+		return nil, false
+	}
+	return o.Merged, true
+}
+
+// HasMerged returns a boolean if a field has been set.
+func (o *GetBudgetResponse) HasMerged() bool {
+	if o != nil && !IsNil(o.Merged) {
+		return true
+	}
+
+	return false
+}
+
+// SetMerged gets a reference to the given bool and assigns it to the Merged field.
+func (o *GetBudgetResponse) SetMerged(v bool) {
+	o.Merged = &v
+}
+
 func (o GetBudgetResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -108,6 +146,9 @@ func (o GetBudgetResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["vibe_budget"] = o.VibeBudget
 	toSerialize["api_budget"] = o.ApiBudget
+	if !IsNil(o.Merged) {
+		toSerialize["merged"] = o.Merged
+	}
 	return toSerialize, nil
 }
 

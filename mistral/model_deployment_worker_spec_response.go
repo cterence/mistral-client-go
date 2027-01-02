@@ -21,12 +21,28 @@ var _ MappedNullable = &DeploymentWorkerSpecResponse{}
 
 // DeploymentWorkerSpecResponse struct for DeploymentWorkerSpecResponse
 type DeploymentWorkerSpecResponse struct {
-	// GitHub repository the worker builds from. Empty for a worker built from an archive.
+	// Deprecated: read 'repository_url'. The GitHub repository the worker builds from, empty for any other source.
+	// Deprecated
 	GithubUrl string `json:"github_url"`
 	Type *string `json:"type,omitempty"`
+	// Repository the worker builds from, on GitHub or the git server, if any.
+	RepositoryUrl NullableString `json:"repository_url,omitempty"`
 	Revision NullableString `json:"revision,omitempty"`
 	// Archive the worker builds from, if any.
 	ArchiveId NullableString `json:"archive_id,omitempty"`
+	// Prebuilt Docker image the worker runs, if any.
+	Image NullableString `json:"image,omitempty"`
+	// Secret the image is pulled with, as 'secret:workspace:&lt;name&gt;', if any.
+	RegistrySecret NullableString `json:"registry_secret,omitempty"`
+	// Docker build context, as a path in the repo. Defaults to the repo root.
+	BuildDirectory NullableString `json:"build_directory,omitempty"`
+	// Path to the Dockerfile, relative to 'build_directory'. Defaults to 'Dockerfile'.
+	DockerfilePath NullableString `json:"dockerfile_path,omitempty"`
+	// Skip initializing git submodules when the builder clones the repository. Set it when the repository has private submodules the build cannot fetch. Applies to a repository source only: an archive is the build context, with no submodules to skip.
+	SkipSubmodules NullableBool `json:"skip_submodules,omitempty"`
+	// Secrets to bind to the worker, as 'secret:workspace:&lt;NAME&gt;' references. Each is available during build and run: as a Dockerfile build arg (declare a matching 'ARG') and as an env var. On update, the field carries the complete set: send the full list to rebind, an empty list to unbind all, omit it to leave the bindings unchanged.
+	Secrets []DeploymentSecretBinding `json:"secrets,omitempty"`
+	// Deprecated
 	BackendSpec BackendSpec `json:"backend_spec"`
 	RestartedAt NullableString `json:"restarted_at,omitempty"`
 	Commit NullableGitCommitMetadata `json:"commit,omitempty"`
@@ -59,6 +75,7 @@ func NewDeploymentWorkerSpecResponseWithDefaults() *DeploymentWorkerSpecResponse
 }
 
 // GetGithubUrl returns the GithubUrl field value
+// Deprecated
 func (o *DeploymentWorkerSpecResponse) GetGithubUrl() string {
 	if o == nil {
 		var ret string
@@ -70,6 +87,7 @@ func (o *DeploymentWorkerSpecResponse) GetGithubUrl() string {
 
 // GetGithubUrlOk returns a tuple with the GithubUrl field value
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *DeploymentWorkerSpecResponse) GetGithubUrlOk() (*string, bool) {
 	if o == nil {
 		return nil, false
@@ -78,6 +96,7 @@ func (o *DeploymentWorkerSpecResponse) GetGithubUrlOk() (*string, bool) {
 }
 
 // SetGithubUrl sets field value
+// Deprecated
 func (o *DeploymentWorkerSpecResponse) SetGithubUrl(v string) {
 	o.GithubUrl = v
 }
@@ -112,6 +131,48 @@ func (o *DeploymentWorkerSpecResponse) HasType() bool {
 // SetType gets a reference to the given string and assigns it to the Type field.
 func (o *DeploymentWorkerSpecResponse) SetType(v string) {
 	o.Type = &v
+}
+
+// GetRepositoryUrl returns the RepositoryUrl field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DeploymentWorkerSpecResponse) GetRepositoryUrl() string {
+	if o == nil || IsNil(o.RepositoryUrl.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.RepositoryUrl.Get()
+}
+
+// GetRepositoryUrlOk returns a tuple with the RepositoryUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DeploymentWorkerSpecResponse) GetRepositoryUrlOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RepositoryUrl.Get(), o.RepositoryUrl.IsSet()
+}
+
+// HasRepositoryUrl returns a boolean if a field has been set.
+func (o *DeploymentWorkerSpecResponse) HasRepositoryUrl() bool {
+	if o != nil && o.RepositoryUrl.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRepositoryUrl gets a reference to the given NullableString and assigns it to the RepositoryUrl field.
+func (o *DeploymentWorkerSpecResponse) SetRepositoryUrl(v string) {
+	o.RepositoryUrl.Set(&v)
+}
+// SetRepositoryUrlNil sets the value for RepositoryUrl to be an explicit nil
+func (o *DeploymentWorkerSpecResponse) SetRepositoryUrlNil() {
+	o.RepositoryUrl.Set(nil)
+}
+
+// UnsetRepositoryUrl ensures that no value is present for RepositoryUrl, not even an explicit nil
+func (o *DeploymentWorkerSpecResponse) UnsetRepositoryUrl() {
+	o.RepositoryUrl.Unset()
 }
 
 // GetRevision returns the Revision field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -198,7 +259,251 @@ func (o *DeploymentWorkerSpecResponse) UnsetArchiveId() {
 	o.ArchiveId.Unset()
 }
 
+// GetImage returns the Image field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DeploymentWorkerSpecResponse) GetImage() string {
+	if o == nil || IsNil(o.Image.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Image.Get()
+}
+
+// GetImageOk returns a tuple with the Image field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DeploymentWorkerSpecResponse) GetImageOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Image.Get(), o.Image.IsSet()
+}
+
+// HasImage returns a boolean if a field has been set.
+func (o *DeploymentWorkerSpecResponse) HasImage() bool {
+	if o != nil && o.Image.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetImage gets a reference to the given NullableString and assigns it to the Image field.
+func (o *DeploymentWorkerSpecResponse) SetImage(v string) {
+	o.Image.Set(&v)
+}
+// SetImageNil sets the value for Image to be an explicit nil
+func (o *DeploymentWorkerSpecResponse) SetImageNil() {
+	o.Image.Set(nil)
+}
+
+// UnsetImage ensures that no value is present for Image, not even an explicit nil
+func (o *DeploymentWorkerSpecResponse) UnsetImage() {
+	o.Image.Unset()
+}
+
+// GetRegistrySecret returns the RegistrySecret field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DeploymentWorkerSpecResponse) GetRegistrySecret() string {
+	if o == nil || IsNil(o.RegistrySecret.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.RegistrySecret.Get()
+}
+
+// GetRegistrySecretOk returns a tuple with the RegistrySecret field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DeploymentWorkerSpecResponse) GetRegistrySecretOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RegistrySecret.Get(), o.RegistrySecret.IsSet()
+}
+
+// HasRegistrySecret returns a boolean if a field has been set.
+func (o *DeploymentWorkerSpecResponse) HasRegistrySecret() bool {
+	if o != nil && o.RegistrySecret.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRegistrySecret gets a reference to the given NullableString and assigns it to the RegistrySecret field.
+func (o *DeploymentWorkerSpecResponse) SetRegistrySecret(v string) {
+	o.RegistrySecret.Set(&v)
+}
+// SetRegistrySecretNil sets the value for RegistrySecret to be an explicit nil
+func (o *DeploymentWorkerSpecResponse) SetRegistrySecretNil() {
+	o.RegistrySecret.Set(nil)
+}
+
+// UnsetRegistrySecret ensures that no value is present for RegistrySecret, not even an explicit nil
+func (o *DeploymentWorkerSpecResponse) UnsetRegistrySecret() {
+	o.RegistrySecret.Unset()
+}
+
+// GetBuildDirectory returns the BuildDirectory field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DeploymentWorkerSpecResponse) GetBuildDirectory() string {
+	if o == nil || IsNil(o.BuildDirectory.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.BuildDirectory.Get()
+}
+
+// GetBuildDirectoryOk returns a tuple with the BuildDirectory field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DeploymentWorkerSpecResponse) GetBuildDirectoryOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BuildDirectory.Get(), o.BuildDirectory.IsSet()
+}
+
+// HasBuildDirectory returns a boolean if a field has been set.
+func (o *DeploymentWorkerSpecResponse) HasBuildDirectory() bool {
+	if o != nil && o.BuildDirectory.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBuildDirectory gets a reference to the given NullableString and assigns it to the BuildDirectory field.
+func (o *DeploymentWorkerSpecResponse) SetBuildDirectory(v string) {
+	o.BuildDirectory.Set(&v)
+}
+// SetBuildDirectoryNil sets the value for BuildDirectory to be an explicit nil
+func (o *DeploymentWorkerSpecResponse) SetBuildDirectoryNil() {
+	o.BuildDirectory.Set(nil)
+}
+
+// UnsetBuildDirectory ensures that no value is present for BuildDirectory, not even an explicit nil
+func (o *DeploymentWorkerSpecResponse) UnsetBuildDirectory() {
+	o.BuildDirectory.Unset()
+}
+
+// GetDockerfilePath returns the DockerfilePath field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DeploymentWorkerSpecResponse) GetDockerfilePath() string {
+	if o == nil || IsNil(o.DockerfilePath.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.DockerfilePath.Get()
+}
+
+// GetDockerfilePathOk returns a tuple with the DockerfilePath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DeploymentWorkerSpecResponse) GetDockerfilePathOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DockerfilePath.Get(), o.DockerfilePath.IsSet()
+}
+
+// HasDockerfilePath returns a boolean if a field has been set.
+func (o *DeploymentWorkerSpecResponse) HasDockerfilePath() bool {
+	if o != nil && o.DockerfilePath.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDockerfilePath gets a reference to the given NullableString and assigns it to the DockerfilePath field.
+func (o *DeploymentWorkerSpecResponse) SetDockerfilePath(v string) {
+	o.DockerfilePath.Set(&v)
+}
+// SetDockerfilePathNil sets the value for DockerfilePath to be an explicit nil
+func (o *DeploymentWorkerSpecResponse) SetDockerfilePathNil() {
+	o.DockerfilePath.Set(nil)
+}
+
+// UnsetDockerfilePath ensures that no value is present for DockerfilePath, not even an explicit nil
+func (o *DeploymentWorkerSpecResponse) UnsetDockerfilePath() {
+	o.DockerfilePath.Unset()
+}
+
+// GetSkipSubmodules returns the SkipSubmodules field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DeploymentWorkerSpecResponse) GetSkipSubmodules() bool {
+	if o == nil || IsNil(o.SkipSubmodules.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.SkipSubmodules.Get()
+}
+
+// GetSkipSubmodulesOk returns a tuple with the SkipSubmodules field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DeploymentWorkerSpecResponse) GetSkipSubmodulesOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SkipSubmodules.Get(), o.SkipSubmodules.IsSet()
+}
+
+// HasSkipSubmodules returns a boolean if a field has been set.
+func (o *DeploymentWorkerSpecResponse) HasSkipSubmodules() bool {
+	if o != nil && o.SkipSubmodules.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSkipSubmodules gets a reference to the given NullableBool and assigns it to the SkipSubmodules field.
+func (o *DeploymentWorkerSpecResponse) SetSkipSubmodules(v bool) {
+	o.SkipSubmodules.Set(&v)
+}
+// SetSkipSubmodulesNil sets the value for SkipSubmodules to be an explicit nil
+func (o *DeploymentWorkerSpecResponse) SetSkipSubmodulesNil() {
+	o.SkipSubmodules.Set(nil)
+}
+
+// UnsetSkipSubmodules ensures that no value is present for SkipSubmodules, not even an explicit nil
+func (o *DeploymentWorkerSpecResponse) UnsetSkipSubmodules() {
+	o.SkipSubmodules.Unset()
+}
+
+// GetSecrets returns the Secrets field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DeploymentWorkerSpecResponse) GetSecrets() []DeploymentSecretBinding {
+	if o == nil {
+		var ret []DeploymentSecretBinding
+		return ret
+	}
+	return o.Secrets
+}
+
+// GetSecretsOk returns a tuple with the Secrets field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DeploymentWorkerSpecResponse) GetSecretsOk() ([]DeploymentSecretBinding, bool) {
+	if o == nil || IsNil(o.Secrets) {
+		return nil, false
+	}
+	return o.Secrets, true
+}
+
+// HasSecrets returns a boolean if a field has been set.
+func (o *DeploymentWorkerSpecResponse) HasSecrets() bool {
+	if o != nil && !IsNil(o.Secrets) {
+		return true
+	}
+
+	return false
+}
+
+// SetSecrets gets a reference to the given []DeploymentSecretBinding and assigns it to the Secrets field.
+func (o *DeploymentWorkerSpecResponse) SetSecrets(v []DeploymentSecretBinding) {
+	o.Secrets = v
+}
+
 // GetBackendSpec returns the BackendSpec field value
+// Deprecated
 func (o *DeploymentWorkerSpecResponse) GetBackendSpec() BackendSpec {
 	if o == nil {
 		var ret BackendSpec
@@ -210,6 +515,7 @@ func (o *DeploymentWorkerSpecResponse) GetBackendSpec() BackendSpec {
 
 // GetBackendSpecOk returns a tuple with the BackendSpec field value
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *DeploymentWorkerSpecResponse) GetBackendSpecOk() (*BackendSpec, bool) {
 	if o == nil {
 		return nil, false
@@ -218,6 +524,7 @@ func (o *DeploymentWorkerSpecResponse) GetBackendSpecOk() (*BackendSpec, bool) {
 }
 
 // SetBackendSpec sets field value
+// Deprecated
 func (o *DeploymentWorkerSpecResponse) SetBackendSpec(v BackendSpec) {
 	o.BackendSpec = v
 }
@@ -353,11 +660,32 @@ func (o DeploymentWorkerSpecResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
 	}
+	if o.RepositoryUrl.IsSet() {
+		toSerialize["repository_url"] = o.RepositoryUrl.Get()
+	}
 	if o.Revision.IsSet() {
 		toSerialize["revision"] = o.Revision.Get()
 	}
 	if o.ArchiveId.IsSet() {
 		toSerialize["archive_id"] = o.ArchiveId.Get()
+	}
+	if o.Image.IsSet() {
+		toSerialize["image"] = o.Image.Get()
+	}
+	if o.RegistrySecret.IsSet() {
+		toSerialize["registry_secret"] = o.RegistrySecret.Get()
+	}
+	if o.BuildDirectory.IsSet() {
+		toSerialize["build_directory"] = o.BuildDirectory.Get()
+	}
+	if o.DockerfilePath.IsSet() {
+		toSerialize["dockerfile_path"] = o.DockerfilePath.Get()
+	}
+	if o.SkipSubmodules.IsSet() {
+		toSerialize["skip_submodules"] = o.SkipSubmodules.Get()
+	}
+	if o.Secrets != nil {
+		toSerialize["secrets"] = o.Secrets
 	}
 	toSerialize["backend_spec"] = o.BackendSpec
 	if o.RestartedAt.IsSet() {

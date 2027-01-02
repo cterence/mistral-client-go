@@ -19,6 +19,7 @@ import (
 // EvaluatorV2StatisticsInner - struct for EvaluatorV2StatisticsInner
 type EvaluatorV2StatisticsInner struct {
 	ClassificationStatisticSpec *ClassificationStatisticSpec
+	PassStatisticSpec *PassStatisticSpec
 	PercentileStatisticSpec *PercentileStatisticSpec
 	SimpleNumericStatisticSpec *SimpleNumericStatisticSpec
 }
@@ -27,6 +28,13 @@ type EvaluatorV2StatisticsInner struct {
 func ClassificationStatisticSpecAsEvaluatorV2StatisticsInner(v *ClassificationStatisticSpec) EvaluatorV2StatisticsInner {
 	return EvaluatorV2StatisticsInner{
 		ClassificationStatisticSpec: v,
+	}
+}
+
+// PassStatisticSpecAsEvaluatorV2StatisticsInner is a convenience function that returns PassStatisticSpec wrapped in EvaluatorV2StatisticsInner
+func PassStatisticSpecAsEvaluatorV2StatisticsInner(v *PassStatisticSpec) EvaluatorV2StatisticsInner {
+	return EvaluatorV2StatisticsInner{
+		PassStatisticSpec: v,
 	}
 }
 
@@ -66,6 +74,23 @@ func (dst *EvaluatorV2StatisticsInner) UnmarshalJSON(data []byte) error {
 		dst.ClassificationStatisticSpec = nil
 	}
 
+	// try to unmarshal data into PassStatisticSpec
+	err = newStrictDecoder(data).Decode(&dst.PassStatisticSpec)
+	if err == nil {
+		jsonPassStatisticSpec, _ := json.Marshal(dst.PassStatisticSpec)
+		if string(jsonPassStatisticSpec) == "{}" { // empty struct
+			dst.PassStatisticSpec = nil
+		} else {
+			if err = validator.Validate(dst.PassStatisticSpec); err != nil {
+				dst.PassStatisticSpec = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.PassStatisticSpec = nil
+	}
+
 	// try to unmarshal data into PercentileStatisticSpec
 	err = newStrictDecoder(data).Decode(&dst.PercentileStatisticSpec)
 	if err == nil {
@@ -103,6 +128,7 @@ func (dst *EvaluatorV2StatisticsInner) UnmarshalJSON(data []byte) error {
 	if match > 1 { // more than 1 match
 		// reset to nil
 		dst.ClassificationStatisticSpec = nil
+		dst.PassStatisticSpec = nil
 		dst.PercentileStatisticSpec = nil
 		dst.SimpleNumericStatisticSpec = nil
 
@@ -122,6 +148,10 @@ func (dst *EvaluatorV2StatisticsInner) UnmarshalJSON(data []byte) error {
 func (src EvaluatorV2StatisticsInner) MarshalJSON() ([]byte, error) {
 	if src.ClassificationStatisticSpec != nil {
 		return json.Marshal(&src.ClassificationStatisticSpec)
+	}
+
+	if src.PassStatisticSpec != nil {
+		return json.Marshal(&src.PassStatisticSpec)
 	}
 
 	if src.PercentileStatisticSpec != nil {
@@ -144,6 +174,10 @@ func (obj *EvaluatorV2StatisticsInner) GetActualInstance() (interface{}) {
 		return obj.ClassificationStatisticSpec
 	}
 
+	if obj.PassStatisticSpec != nil {
+		return obj.PassStatisticSpec
+	}
+
 	if obj.PercentileStatisticSpec != nil {
 		return obj.PercentileStatisticSpec
 	}
@@ -160,6 +194,10 @@ func (obj *EvaluatorV2StatisticsInner) GetActualInstance() (interface{}) {
 func (obj EvaluatorV2StatisticsInner) GetActualInstanceValue() (interface{}) {
 	if obj.ClassificationStatisticSpec != nil {
 		return *obj.ClassificationStatisticSpec
+	}
+
+	if obj.PassStatisticSpec != nil {
+		return *obj.PassStatisticSpec
 	}
 
 	if obj.PercentileStatisticSpec != nil {

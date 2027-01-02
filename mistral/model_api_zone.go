@@ -23,6 +23,7 @@ const (
 	APIZONE_GLOBAL ApiZone = "global"
 	APIZONE_US ApiZone = "us"
 	APIZONE_EU ApiZone = "eu"
+	APIZONE_EU_MISTRAL ApiZone = "eu_mistral"
 )
 
 // All allowed values of ApiZone enum
@@ -30,6 +31,7 @@ var AllowedApiZoneEnumValues = []ApiZone{
 	"global",
 	"us",
 	"eu",
+	"eu_mistral",
 }
 
 func (v *ApiZone) UnmarshalJSON(src []byte) error {

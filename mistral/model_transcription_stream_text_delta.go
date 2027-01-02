@@ -19,9 +19,11 @@ import (
 // checks if the TranscriptionStreamTextDelta type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TranscriptionStreamTextDelta{}
 
-// TranscriptionStreamTextDelta struct for TranscriptionStreamTextDelta
+// TranscriptionStreamTextDelta A piece of the transcript, sent as soon as it is generated.
 type TranscriptionStreamTextDelta struct {
+	// Type of the event, always `transcription.text.delta`.
 	Type *string `json:"type,omitempty"`
+	// Next piece of the transcript. Concatenate the pieces in order to get the full transcript.
 	Text string `json:"text"`
 }
 

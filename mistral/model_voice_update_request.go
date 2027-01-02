@@ -22,7 +22,6 @@ type VoiceUpdateRequest struct {
 	Name NullableString `json:"name,omitempty"`
 	Languages []string `json:"languages,omitempty"`
 	Gender NullableVoiceGender `json:"gender,omitempty"`
-	Age NullableInt32 `json:"age,omitempty"`
 	Tags []string `json:"tags,omitempty"`
 	Description NullableString `json:"description,omitempty"`
 	RetentionNotice NullableInt32 `json:"retention_notice,omitempty"`
@@ -162,48 +161,6 @@ func (o *VoiceUpdateRequest) UnsetGender() {
 	o.Gender.Unset()
 }
 
-// GetAge returns the Age field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VoiceUpdateRequest) GetAge() int32 {
-	if o == nil || IsNil(o.Age.Get()) {
-		var ret int32
-		return ret
-	}
-	return *o.Age.Get()
-}
-
-// GetAgeOk returns a tuple with the Age field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VoiceUpdateRequest) GetAgeOk() (*int32, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Age.Get(), o.Age.IsSet()
-}
-
-// HasAge returns a boolean if a field has been set.
-func (o *VoiceUpdateRequest) HasAge() bool {
-	if o != nil && o.Age.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAge gets a reference to the given NullableInt32 and assigns it to the Age field.
-func (o *VoiceUpdateRequest) SetAge(v int32) {
-	o.Age.Set(&v)
-}
-// SetAgeNil sets the value for Age to be an explicit nil
-func (o *VoiceUpdateRequest) SetAgeNil() {
-	o.Age.Set(nil)
-}
-
-// UnsetAge ensures that no value is present for Age, not even an explicit nil
-func (o *VoiceUpdateRequest) UnsetAge() {
-	o.Age.Unset()
-}
-
 // GetTags returns the Tags field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *VoiceUpdateRequest) GetTags() []string {
 	if o == nil {
@@ -339,9 +296,6 @@ func (o VoiceUpdateRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Gender.IsSet() {
 		toSerialize["gender"] = o.Gender.Get()
-	}
-	if o.Age.IsSet() {
-		toSerialize["age"] = o.Age.Get()
 	}
 	if o.Tags != nil {
 		toSerialize["tags"] = o.Tags

@@ -19,9 +19,11 @@ import (
 // checks if the SpeechStreamAudioDelta type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SpeechStreamAudioDelta{}
 
-// SpeechStreamAudioDelta struct for SpeechStreamAudioDelta
+// SpeechStreamAudioDelta A chunk of the generated audio.
 type SpeechStreamAudioDelta struct {
+	// Type of the event, always `speech.audio.delta`.
 	Type *string `json:"type,omitempty"`
+	// Next chunk of the generated audio in the requested `response_format`, base64-encoded. Decode the chunks and concatenate them in order to get the full audio. With `pcm`, each chunk holds 32-bit float little-endian samples.
 	AudioData string `json:"audio_data"`
 }
 

@@ -15,7 +15,7 @@ import (
 	"fmt"
 )
 
-// WorkspaceRole the model 'WorkspaceRole'
+// WorkspaceRole Deprecated role code. Use the role names that `GET /v1/admin/roles` returns.
 type WorkspaceRole string
 
 // List of WorkspaceRole

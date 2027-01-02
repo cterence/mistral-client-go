@@ -32,6 +32,10 @@ type CreateTrigger struct {
 	OwnerType TriggersOwnerType `json:"owner_type"`
 	// Human-readable title of the trigger
 	Title string `json:"title"`
+	// What this trigger is for. Surrounding whitespace is trimmed; a blank value is stored as null.
+	Description NullableString `json:"description,omitempty"`
+	// Optional key-value metadata for this trigger, at most 16 KiB as JSON.
+	Metadata map[string]*interface{} `json:"metadata,omitempty"`
 }
 
 type _CreateTrigger CreateTrigger
@@ -220,6 +224,80 @@ func (o *CreateTrigger) SetTitle(v string) {
 	o.Title = v
 }
 
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreateTrigger) GetDescription() string {
+	if o == nil || IsNil(o.Description.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Description.Get()
+}
+
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreateTrigger) GetDescriptionOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Description.Get(), o.Description.IsSet()
+}
+
+// HasDescription returns a boolean if a field has been set.
+func (o *CreateTrigger) HasDescription() bool {
+	if o != nil && o.Description.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
+func (o *CreateTrigger) SetDescription(v string) {
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *CreateTrigger) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *CreateTrigger) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetMetadata returns the Metadata field value if set, zero value otherwise.
+func (o *CreateTrigger) GetMetadata() map[string]*interface{} {
+	if o == nil || IsNil(o.Metadata) {
+		var ret map[string]*interface{}
+		return ret
+	}
+	return o.Metadata
+}
+
+// GetMetadataOk returns a tuple with the Metadata field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateTrigger) GetMetadataOk() (map[string]*interface{}, bool) {
+	if o == nil || IsNil(o.Metadata) {
+		return map[string]*interface{}{}, false
+	}
+	return o.Metadata, true
+}
+
+// HasMetadata returns a boolean if a field has been set.
+func (o *CreateTrigger) HasMetadata() bool {
+	if o != nil && !IsNil(o.Metadata) {
+		return true
+	}
+
+	return false
+}
+
+// SetMetadata gets a reference to the given map[string]*interface{} and assigns it to the Metadata field.
+func (o *CreateTrigger) SetMetadata(v map[string]*interface{}) {
+	o.Metadata = v
+}
+
 func (o CreateTrigger) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -238,6 +316,12 @@ func (o CreateTrigger) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["owner_type"] = o.OwnerType
 	toSerialize["title"] = o.Title
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
+	if !IsNil(o.Metadata) {
+		toSerialize["metadata"] = o.Metadata
+	}
 	return toSerialize, nil
 }
 

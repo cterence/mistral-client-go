@@ -37,6 +37,7 @@ type ManagedDeploymentResponse struct {
 	DeployedAt NullableTime `json:"deployed_at,omitempty"`
 	IsHardened *bool `json:"is_hardened,omitempty"`
 	RuntimeCredentialId NullableString `json:"runtime_credential_id,omitempty"`
+	// Deprecated: every managed deployment runs as a service account. 'service_account' when a runtime credential exists, null otherwise.
 	RuntimePrincipalType NullablePrincipalType `json:"runtime_principal_type,omitempty"`
 }
 

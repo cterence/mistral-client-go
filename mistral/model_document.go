@@ -35,6 +35,8 @@ type Document struct {
 	NumberOfPages NullableInt32 `json:"number_of_pages,omitempty"`
 	// Processing status of the document. 
 	ProcessStatus ProcessStatus `json:"process_status"`
+	// Why processing failed, when the cause is outside the document. Set only when `process_status` is `error`.
+	ProcessErrorCode NullableDocumentProcessErrorCode `json:"process_error_code,omitempty"`
 	UploadedById NullableString `json:"uploaded_by_id"`
 	// Filter by agent name
 	UploadedByType NullableString `json:"uploaded_by_type"`
@@ -432,6 +434,48 @@ func (o *Document) SetProcessStatus(v ProcessStatus) {
 	o.ProcessStatus = v
 }
 
+// GetProcessErrorCode returns the ProcessErrorCode field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Document) GetProcessErrorCode() DocumentProcessErrorCode {
+	if o == nil || IsNil(o.ProcessErrorCode.Get()) {
+		var ret DocumentProcessErrorCode
+		return ret
+	}
+	return *o.ProcessErrorCode.Get()
+}
+
+// GetProcessErrorCodeOk returns a tuple with the ProcessErrorCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Document) GetProcessErrorCodeOk() (*DocumentProcessErrorCode, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ProcessErrorCode.Get(), o.ProcessErrorCode.IsSet()
+}
+
+// HasProcessErrorCode returns a boolean if a field has been set.
+func (o *Document) HasProcessErrorCode() bool {
+	if o != nil && o.ProcessErrorCode.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetProcessErrorCode gets a reference to the given NullableDocumentProcessErrorCode and assigns it to the ProcessErrorCode field.
+func (o *Document) SetProcessErrorCode(v DocumentProcessErrorCode) {
+	o.ProcessErrorCode.Set(&v)
+}
+// SetProcessErrorCodeNil sets the value for ProcessErrorCode to be an explicit nil
+func (o *Document) SetProcessErrorCodeNil() {
+	o.ProcessErrorCode.Set(nil)
+}
+
+// UnsetProcessErrorCode ensures that no value is present for ProcessErrorCode, not even an explicit nil
+func (o *Document) UnsetProcessErrorCode() {
+	o.ProcessErrorCode.Unset()
+}
+
 // GetUploadedById returns the UploadedById field value
 // If the value is explicit nil, the zero value for string will be returned
 func (o *Document) GetUploadedById() string {
@@ -764,6 +808,9 @@ func (o Document) ToMap() (map[string]interface{}, error) {
 		toSerialize["number_of_pages"] = o.NumberOfPages.Get()
 	}
 	toSerialize["process_status"] = o.ProcessStatus
+	if o.ProcessErrorCode.IsSet() {
+		toSerialize["process_error_code"] = o.ProcessErrorCode.Get()
+	}
 	toSerialize["uploaded_by_id"] = o.UploadedById.Get()
 	toSerialize["uploaded_by_type"] = o.UploadedByType.Get()
 	if o.TokensProcessingMainContent.IsSet() {

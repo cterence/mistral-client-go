@@ -29,6 +29,8 @@ type OAuth2AuthorizationCodeAuthMethod struct {
 	AuthData AuthData `json:"auth_data"`
 	// OAuth2 authorization server metadata (endpoints, scopes_supported, ...).
 	Oauth2ServerMetadata NullableExtendedOAuthServerMetadata `json:"oauth2_server_metadata,omitempty"`
+	// How the client secret is sent to the token endpoint: in the request body (client_secret_post) or in an HTTP Basic header (client_secret_basic). Defaults to client_secret_post.
+	TokenEndpointAuthMethod NullableString `json:"token_endpoint_auth_method,omitempty"`
 }
 
 type _OAuth2AuthorizationCodeAuthMethod OAuth2AuthorizationCodeAuthMethod
@@ -222,6 +224,48 @@ func (o *OAuth2AuthorizationCodeAuthMethod) UnsetOauth2ServerMetadata() {
 	o.Oauth2ServerMetadata.Unset()
 }
 
+// GetTokenEndpointAuthMethod returns the TokenEndpointAuthMethod field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OAuth2AuthorizationCodeAuthMethod) GetTokenEndpointAuthMethod() string {
+	if o == nil || IsNil(o.TokenEndpointAuthMethod.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.TokenEndpointAuthMethod.Get()
+}
+
+// GetTokenEndpointAuthMethodOk returns a tuple with the TokenEndpointAuthMethod field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OAuth2AuthorizationCodeAuthMethod) GetTokenEndpointAuthMethodOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TokenEndpointAuthMethod.Get(), o.TokenEndpointAuthMethod.IsSet()
+}
+
+// HasTokenEndpointAuthMethod returns a boolean if a field has been set.
+func (o *OAuth2AuthorizationCodeAuthMethod) HasTokenEndpointAuthMethod() bool {
+	if o != nil && o.TokenEndpointAuthMethod.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTokenEndpointAuthMethod gets a reference to the given NullableString and assigns it to the TokenEndpointAuthMethod field.
+func (o *OAuth2AuthorizationCodeAuthMethod) SetTokenEndpointAuthMethod(v string) {
+	o.TokenEndpointAuthMethod.Set(&v)
+}
+// SetTokenEndpointAuthMethodNil sets the value for TokenEndpointAuthMethod to be an explicit nil
+func (o *OAuth2AuthorizationCodeAuthMethod) SetTokenEndpointAuthMethodNil() {
+	o.TokenEndpointAuthMethod.Set(nil)
+}
+
+// UnsetTokenEndpointAuthMethod ensures that no value is present for TokenEndpointAuthMethod, not even an explicit nil
+func (o *OAuth2AuthorizationCodeAuthMethod) UnsetTokenEndpointAuthMethod() {
+	o.TokenEndpointAuthMethod.Unset()
+}
+
 func (o OAuth2AuthorizationCodeAuthMethod) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -244,6 +288,9 @@ func (o OAuth2AuthorizationCodeAuthMethod) ToMap() (map[string]interface{}, erro
 	toSerialize["auth_data"] = o.AuthData
 	if o.Oauth2ServerMetadata.IsSet() {
 		toSerialize["oauth2_server_metadata"] = o.Oauth2ServerMetadata.Get()
+	}
+	if o.TokenEndpointAuthMethod.IsSet() {
+		toSerialize["token_endpoint_auth_method"] = o.TokenEndpointAuthMethod.Get()
 	}
 	return toSerialize, nil
 }

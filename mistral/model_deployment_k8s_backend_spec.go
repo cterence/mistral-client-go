@@ -17,7 +17,7 @@ import (
 // checks if the DeploymentK8sBackendSpec type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DeploymentK8sBackendSpec{}
 
-// DeploymentK8sBackendSpec Worker configuration for the Kubernetes backend.
+// DeploymentK8sBackendSpec Deprecated: no managed deployment runs on Kubernetes any more, and abraxas never returns this arm.
 type DeploymentK8sBackendSpec struct {
 	Type *string `json:"type,omitempty"`
 	// Either a 'module:function' reference (e.g. 'worker:main') or a '.py' script path relative to 'working_dir'.

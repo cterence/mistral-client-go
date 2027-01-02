@@ -19,13 +19,19 @@ import (
 // checks if the TranscriptionStreamDone type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TranscriptionStreamDone{}
 
-// TranscriptionStreamDone struct for TranscriptionStreamDone
+// TranscriptionStreamDone Last event of the stream, with the full transcription and the usage of the request.
 type TranscriptionStreamDone struct {
+	// Model that transcribed the audio.
 	Model string `json:"model"`
+	// Full transcript of the audio.
 	Text string `json:"text"`
-	Language NullableString `json:"language" validate:"regexp=^\\w{2}$"`
+	// Language detected in the audio, as a BCP 47 language tag. Null if the language was not detected: set `return_language` to detect it.
+	Language NullableString `json:"language" validate:"regexp=^[A-Za-z]{2\\,3}(?:[-_][A-Za-z0-9]+)*$"`
+	// Segments of the transcript. Empty unless timestamps or diarization are requested.
 	Segments []TranscriptionSegmentChunk `json:"segments,omitempty"`
+	// Usage of the request.
 	Usage UsageInfo `json:"usage"`
+	// Type of the event, always `transcription.done`.
 	Type *string `json:"type,omitempty"`
 }
 

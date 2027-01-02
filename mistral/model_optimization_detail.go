@@ -27,6 +27,7 @@ type OptimizationDetail struct {
 	UpdatedAt time.Time `json:"updated_at"`
 	DeletedAt NullableTime `json:"deleted_at"`
 	CreatorId string `json:"creator_id"`
+	CreatorType *PrincipalType `json:"creator_type,omitempty"`
 	ProjectId string `json:"project_id"`
 	EvaluationId NullableString `json:"evaluation_id,omitempty"`
 	Name string `json:"name"`
@@ -39,6 +40,7 @@ type OptimizationDetail struct {
 	WorkflowExecutionId NullableString `json:"workflow_execution_id,omitempty"`
 	WorkflowRunId NullableString `json:"workflow_run_id,omitempty"`
 	ObjectiveSpec map[string]*interface{} `json:"objective_spec,omitempty"`
+	Config map[string]*interface{} `json:"config,omitempty"`
 	Outcome map[string]*interface{} `json:"outcome,omitempty"`
 	Evaluation NullableOptimizationReference `json:"evaluation,omitempty"`
 	Project NullableOptimizationReference `json:"project,omitempty"`
@@ -57,6 +59,8 @@ func NewOptimizationDetail(id string, createdAt time.Time, updatedAt time.Time, 
 	this.UpdatedAt = updatedAt
 	this.DeletedAt = deletedAt
 	this.CreatorId = creatorId
+	var creatorType PrincipalType = PRINCIPALTYPE_USER
+	this.CreatorType = &creatorType
 	this.ProjectId = projectId
 	this.Name = name
 	this.Algorithm = algorithm
@@ -70,6 +74,8 @@ func NewOptimizationDetail(id string, createdAt time.Time, updatedAt time.Time, 
 // but it doesn't guarantee that properties required by API are set
 func NewOptimizationDetailWithDefaults() *OptimizationDetail {
 	this := OptimizationDetail{}
+	var creatorType PrincipalType = PRINCIPALTYPE_USER
+	this.CreatorType = &creatorType
 	return &this
 }
 
@@ -193,6 +199,38 @@ func (o *OptimizationDetail) GetCreatorIdOk() (*string, bool) {
 // SetCreatorId sets field value
 func (o *OptimizationDetail) SetCreatorId(v string) {
 	o.CreatorId = v
+}
+
+// GetCreatorType returns the CreatorType field value if set, zero value otherwise.
+func (o *OptimizationDetail) GetCreatorType() PrincipalType {
+	if o == nil || IsNil(o.CreatorType) {
+		var ret PrincipalType
+		return ret
+	}
+	return *o.CreatorType
+}
+
+// GetCreatorTypeOk returns a tuple with the CreatorType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OptimizationDetail) GetCreatorTypeOk() (*PrincipalType, bool) {
+	if o == nil || IsNil(o.CreatorType) {
+		return nil, false
+	}
+	return o.CreatorType, true
+}
+
+// HasCreatorType returns a boolean if a field has been set.
+func (o *OptimizationDetail) HasCreatorType() bool {
+	if o != nil && !IsNil(o.CreatorType) {
+		return true
+	}
+
+	return false
+}
+
+// SetCreatorType gets a reference to the given PrincipalType and assigns it to the CreatorType field.
+func (o *OptimizationDetail) SetCreatorType(v PrincipalType) {
+	o.CreatorType = &v
 }
 
 // GetProjectId returns the ProjectId field value
@@ -590,6 +628,39 @@ func (o *OptimizationDetail) SetObjectiveSpec(v map[string]*interface{}) {
 	o.ObjectiveSpec = v
 }
 
+// GetConfig returns the Config field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OptimizationDetail) GetConfig() map[string]*interface{} {
+	if o == nil {
+		var ret map[string]*interface{}
+		return ret
+	}
+	return o.Config
+}
+
+// GetConfigOk returns a tuple with the Config field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *OptimizationDetail) GetConfigOk() (map[string]*interface{}, bool) {
+	if o == nil || IsNil(o.Config) {
+		return map[string]*interface{}{}, false
+	}
+	return o.Config, true
+}
+
+// HasConfig returns a boolean if a field has been set.
+func (o *OptimizationDetail) HasConfig() bool {
+	if o != nil && !IsNil(o.Config) {
+		return true
+	}
+
+	return false
+}
+
+// SetConfig gets a reference to the given map[string]*interface{} and assigns it to the Config field.
+func (o *OptimizationDetail) SetConfig(v map[string]*interface{}) {
+	o.Config = v
+}
+
 // GetOutcome returns the Outcome field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *OptimizationDetail) GetOutcome() map[string]*interface{} {
 	if o == nil {
@@ -722,6 +793,9 @@ func (o OptimizationDetail) ToMap() (map[string]interface{}, error) {
 	toSerialize["updated_at"] = o.UpdatedAt
 	toSerialize["deleted_at"] = o.DeletedAt.Get()
 	toSerialize["creator_id"] = o.CreatorId
+	if !IsNil(o.CreatorType) {
+		toSerialize["creator_type"] = o.CreatorType
+	}
 	toSerialize["project_id"] = o.ProjectId
 	if o.EvaluationId.IsSet() {
 		toSerialize["evaluation_id"] = o.EvaluationId.Get()
@@ -747,6 +821,9 @@ func (o OptimizationDetail) ToMap() (map[string]interface{}, error) {
 	}
 	if o.ObjectiveSpec != nil {
 		toSerialize["objective_spec"] = o.ObjectiveSpec
+	}
+	if o.Config != nil {
+		toSerialize["config"] = o.Config
 	}
 	if o.Outcome != nil {
 		toSerialize["outcome"] = o.Outcome

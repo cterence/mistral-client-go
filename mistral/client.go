@@ -101,6 +101,8 @@ type APIClient struct {
 
 	BetaObservabilityDatasetsRecordsAPI *BetaObservabilityDatasetsRecordsAPIService
 
+	BetaObservabilityDestinationsAPI *BetaObservabilityDestinationsAPIService
+
 	BetaObservabilityEvaluationsAPI *BetaObservabilityEvaluationsAPIService
 
 	BetaObservabilityEvaluationsOptimizationsAPI *BetaObservabilityEvaluationsOptimizationsAPIService
@@ -111,7 +113,7 @@ type APIClient struct {
 
 	BetaObservabilityEvaluationsRunsAPI *BetaObservabilityEvaluationsRunsAPIService
 
-	BetaObservabilityJudgesAPI *BetaObservabilityJudgesAPIService
+	BetaObservabilityEvaluationsScorersAPI *BetaObservabilityEvaluationsScorersAPIService
 
 	BetaObservabilityLogsAPI *BetaObservabilityLogsAPIService
 
@@ -122,8 +124,6 @@ type APIClient struct {
 	BetaPromptsAPI *BetaPromptsAPIService
 
 	BetaRagIngestionPipelineConfigurationsAPI *BetaRagIngestionPipelineConfigurationsAPIService
-
-	BetaRagSearchIndexesAPI *BetaRagSearchIndexesAPIService
 
 	BetaServiceAccountsAPI *BetaServiceAccountsAPIService
 
@@ -152,6 +152,8 @@ type APIClient struct {
 	RealtimeSessionsAPI *RealtimeSessionsAPIService
 
 	ResponsesAPI *ResponsesAPIService
+
+	WatermarkingAPI *WatermarkingAPIService
 
 	WorkflowsAPI *WorkflowsAPIService
 
@@ -210,18 +212,18 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.BetaLibrariesDocumentsAPI = (*BetaLibrariesDocumentsAPIService)(&c.common)
 	c.BetaObservabilityDatasetsAPI = (*BetaObservabilityDatasetsAPIService)(&c.common)
 	c.BetaObservabilityDatasetsRecordsAPI = (*BetaObservabilityDatasetsRecordsAPIService)(&c.common)
+	c.BetaObservabilityDestinationsAPI = (*BetaObservabilityDestinationsAPIService)(&c.common)
 	c.BetaObservabilityEvaluationsAPI = (*BetaObservabilityEvaluationsAPIService)(&c.common)
 	c.BetaObservabilityEvaluationsOptimizationsAPI = (*BetaObservabilityEvaluationsOptimizationsAPIService)(&c.common)
 	c.BetaObservabilityEvaluationsProjectsAPI = (*BetaObservabilityEvaluationsProjectsAPIService)(&c.common)
 	c.BetaObservabilityEvaluationsRecordsAPI = (*BetaObservabilityEvaluationsRecordsAPIService)(&c.common)
 	c.BetaObservabilityEvaluationsRunsAPI = (*BetaObservabilityEvaluationsRunsAPIService)(&c.common)
-	c.BetaObservabilityJudgesAPI = (*BetaObservabilityJudgesAPIService)(&c.common)
+	c.BetaObservabilityEvaluationsScorersAPI = (*BetaObservabilityEvaluationsScorersAPIService)(&c.common)
 	c.BetaObservabilityLogsAPI = (*BetaObservabilityLogsAPIService)(&c.common)
 	c.BetaObservabilitySpansAPI = (*BetaObservabilitySpansAPIService)(&c.common)
 	c.BetaObservabilityTracesAPI = (*BetaObservabilityTracesAPIService)(&c.common)
 	c.BetaPromptsAPI = (*BetaPromptsAPIService)(&c.common)
 	c.BetaRagIngestionPipelineConfigurationsAPI = (*BetaRagIngestionPipelineConfigurationsAPIService)(&c.common)
-	c.BetaRagSearchIndexesAPI = (*BetaRagSearchIndexesAPIService)(&c.common)
 	c.BetaServiceAccountsAPI = (*BetaServiceAccountsAPIService)(&c.common)
 	c.BetaSkillsAPI = (*BetaSkillsAPIService)(&c.common)
 	c.BetaTriggersAPI = (*BetaTriggersAPIService)(&c.common)
@@ -236,6 +238,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.OcrAPI = (*OcrAPIService)(&c.common)
 	c.RealtimeSessionsAPI = (*RealtimeSessionsAPIService)(&c.common)
 	c.ResponsesAPI = (*ResponsesAPIService)(&c.common)
+	c.WatermarkingAPI = (*WatermarkingAPIService)(&c.common)
 	c.WorkflowsAPI = (*WorkflowsAPIService)(&c.common)
 	c.WorkflowsDeploymentsAPI = (*WorkflowsDeploymentsAPIService)(&c.common)
 	c.WorkflowsEventsAPI = (*WorkflowsEventsAPIService)(&c.common)

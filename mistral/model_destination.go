@@ -12,128 +12,449 @@ package mistral
 
 import (
 	"encoding/json"
+	"time"
+	"bytes"
 	"fmt"
-	"gopkg.in/validator.v2"
 )
 
-// Destination - struct for Destination
+// checks if the Destination type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &Destination{}
+
+// Destination struct for Destination
 type Destination struct {
-	PhoneDestination *PhoneDestination
-	SipDestination *SipDestination
+	Id string `json:"id"`
+	WorkspaceId string `json:"workspace_id"`
+	Name string `json:"name"`
+	Slug string `json:"slug"`
+	Enabled bool `json:"enabled"`
+	Selectors []PipelineConfigSelector `json:"selectors"`
+	Sampling NullablePipelineConfigSampling `json:"sampling"`
+	Protocol string `json:"protocol"`
+	Endpoint string `json:"endpoint"`
+	Insecure bool `json:"insecure"`
+	HeaderNames []string `json:"header_names"`
+	CreatedAt time.Time `json:"created_at"`
+	UpdatedAt time.Time `json:"updated_at"`
 }
 
-// PhoneDestinationAsDestination is a convenience function that returns PhoneDestination wrapped in Destination
-func PhoneDestinationAsDestination(v *PhoneDestination) Destination {
-	return Destination{
-		PhoneDestination: v,
+type _Destination Destination
+
+// NewDestination instantiates a new Destination object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewDestination(id string, workspaceId string, name string, slug string, enabled bool, selectors []PipelineConfigSelector, sampling NullablePipelineConfigSampling, protocol string, endpoint string, insecure bool, headerNames []string, createdAt time.Time, updatedAt time.Time) *Destination {
+	this := Destination{}
+	this.Id = id
+	this.WorkspaceId = workspaceId
+	this.Name = name
+	this.Slug = slug
+	this.Enabled = enabled
+	this.Selectors = selectors
+	this.Sampling = sampling
+	this.Protocol = protocol
+	this.Endpoint = endpoint
+	this.Insecure = insecure
+	this.HeaderNames = headerNames
+	this.CreatedAt = createdAt
+	this.UpdatedAt = updatedAt
+	return &this
+}
+
+// NewDestinationWithDefaults instantiates a new Destination object
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set
+func NewDestinationWithDefaults() *Destination {
+	this := Destination{}
+	return &this
+}
+
+// GetId returns the Id field value
+func (o *Destination) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
 	}
+
+	return o.Id
 }
 
-// SipDestinationAsDestination is a convenience function that returns SipDestination wrapped in Destination
-func SipDestinationAsDestination(v *SipDestination) Destination {
-	return Destination{
-		SipDestination: v,
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *Destination) GetIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
 	}
+	return &o.Id, true
 }
 
+// SetId sets field value
+func (o *Destination) SetId(v string) {
+	o.Id = v
+}
 
-// Unmarshal JSON data into one of the pointers in the struct
-func (dst *Destination) UnmarshalJSON(data []byte) error {
-	var err error
-	match := 0
-	// try to unmarshal data into PhoneDestination
-	err = newStrictDecoder(data).Decode(&dst.PhoneDestination)
-	if err == nil {
-		jsonPhoneDestination, _ := json.Marshal(dst.PhoneDestination)
-		if string(jsonPhoneDestination) == "{}" { // empty struct
-			dst.PhoneDestination = nil
-		} else {
-			if err = validator.Validate(dst.PhoneDestination); err != nil {
-				dst.PhoneDestination = nil
-			} else {
-				match++
-			}
+// GetWorkspaceId returns the WorkspaceId field value
+func (o *Destination) GetWorkspaceId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.WorkspaceId
+}
+
+// GetWorkspaceIdOk returns a tuple with the WorkspaceId field value
+// and a boolean to check if the value has been set.
+func (o *Destination) GetWorkspaceIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.WorkspaceId, true
+}
+
+// SetWorkspaceId sets field value
+func (o *Destination) SetWorkspaceId(v string) {
+	o.WorkspaceId = v
+}
+
+// GetName returns the Name field value
+func (o *Destination) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
+// and a boolean to check if the value has been set.
+func (o *Destination) GetNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Name, true
+}
+
+// SetName sets field value
+func (o *Destination) SetName(v string) {
+	o.Name = v
+}
+
+// GetSlug returns the Slug field value
+func (o *Destination) GetSlug() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Slug
+}
+
+// GetSlugOk returns a tuple with the Slug field value
+// and a boolean to check if the value has been set.
+func (o *Destination) GetSlugOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Slug, true
+}
+
+// SetSlug sets field value
+func (o *Destination) SetSlug(v string) {
+	o.Slug = v
+}
+
+// GetEnabled returns the Enabled field value
+func (o *Destination) GetEnabled() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value
+// and a boolean to check if the value has been set.
+func (o *Destination) GetEnabledOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Enabled, true
+}
+
+// SetEnabled sets field value
+func (o *Destination) SetEnabled(v bool) {
+	o.Enabled = v
+}
+
+// GetSelectors returns the Selectors field value
+func (o *Destination) GetSelectors() []PipelineConfigSelector {
+	if o == nil {
+		var ret []PipelineConfigSelector
+		return ret
+	}
+
+	return o.Selectors
+}
+
+// GetSelectorsOk returns a tuple with the Selectors field value
+// and a boolean to check if the value has been set.
+func (o *Destination) GetSelectorsOk() ([]PipelineConfigSelector, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Selectors, true
+}
+
+// SetSelectors sets field value
+func (o *Destination) SetSelectors(v []PipelineConfigSelector) {
+	o.Selectors = v
+}
+
+// GetSampling returns the Sampling field value
+// If the value is explicit nil, the zero value for PipelineConfigSampling will be returned
+func (o *Destination) GetSampling() PipelineConfigSampling {
+	if o == nil || o.Sampling.Get() == nil {
+		var ret PipelineConfigSampling
+		return ret
+	}
+
+	return *o.Sampling.Get()
+}
+
+// GetSamplingOk returns a tuple with the Sampling field value
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Destination) GetSamplingOk() (*PipelineConfigSampling, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Sampling.Get(), o.Sampling.IsSet()
+}
+
+// SetSampling sets field value
+func (o *Destination) SetSampling(v PipelineConfigSampling) {
+	o.Sampling.Set(&v)
+}
+
+// GetProtocol returns the Protocol field value
+func (o *Destination) GetProtocol() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Protocol
+}
+
+// GetProtocolOk returns a tuple with the Protocol field value
+// and a boolean to check if the value has been set.
+func (o *Destination) GetProtocolOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Protocol, true
+}
+
+// SetProtocol sets field value
+func (o *Destination) SetProtocol(v string) {
+	o.Protocol = v
+}
+
+// GetEndpoint returns the Endpoint field value
+func (o *Destination) GetEndpoint() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Endpoint
+}
+
+// GetEndpointOk returns a tuple with the Endpoint field value
+// and a boolean to check if the value has been set.
+func (o *Destination) GetEndpointOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Endpoint, true
+}
+
+// SetEndpoint sets field value
+func (o *Destination) SetEndpoint(v string) {
+	o.Endpoint = v
+}
+
+// GetInsecure returns the Insecure field value
+func (o *Destination) GetInsecure() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Insecure
+}
+
+// GetInsecureOk returns a tuple with the Insecure field value
+// and a boolean to check if the value has been set.
+func (o *Destination) GetInsecureOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Insecure, true
+}
+
+// SetInsecure sets field value
+func (o *Destination) SetInsecure(v bool) {
+	o.Insecure = v
+}
+
+// GetHeaderNames returns the HeaderNames field value
+func (o *Destination) GetHeaderNames() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+
+	return o.HeaderNames
+}
+
+// GetHeaderNamesOk returns a tuple with the HeaderNames field value
+// and a boolean to check if the value has been set.
+func (o *Destination) GetHeaderNamesOk() ([]string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.HeaderNames, true
+}
+
+// SetHeaderNames sets field value
+func (o *Destination) SetHeaderNames(v []string) {
+	o.HeaderNames = v
+}
+
+// GetCreatedAt returns the CreatedAt field value
+func (o *Destination) GetCreatedAt() time.Time {
+	if o == nil {
+		var ret time.Time
+		return ret
+	}
+
+	return o.CreatedAt
+}
+
+// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// and a boolean to check if the value has been set.
+func (o *Destination) GetCreatedAtOk() (*time.Time, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.CreatedAt, true
+}
+
+// SetCreatedAt sets field value
+func (o *Destination) SetCreatedAt(v time.Time) {
+	o.CreatedAt = v
+}
+
+// GetUpdatedAt returns the UpdatedAt field value
+func (o *Destination) GetUpdatedAt() time.Time {
+	if o == nil {
+		var ret time.Time
+		return ret
+	}
+
+	return o.UpdatedAt
+}
+
+// GetUpdatedAtOk returns a tuple with the UpdatedAt field value
+// and a boolean to check if the value has been set.
+func (o *Destination) GetUpdatedAtOk() (*time.Time, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.UpdatedAt, true
+}
+
+// SetUpdatedAt sets field value
+func (o *Destination) SetUpdatedAt(v time.Time) {
+	o.UpdatedAt = v
+}
+
+func (o Destination) MarshalJSON() ([]byte, error) {
+	toSerialize,err := o.ToMap()
+	if err != nil {
+		return []byte{}, err
+	}
+	return json.Marshal(toSerialize)
+}
+
+func (o Destination) ToMap() (map[string]interface{}, error) {
+	toSerialize := map[string]interface{}{}
+	toSerialize["id"] = o.Id
+	toSerialize["workspace_id"] = o.WorkspaceId
+	toSerialize["name"] = o.Name
+	toSerialize["slug"] = o.Slug
+	toSerialize["enabled"] = o.Enabled
+	toSerialize["selectors"] = o.Selectors
+	toSerialize["sampling"] = o.Sampling.Get()
+	toSerialize["protocol"] = o.Protocol
+	toSerialize["endpoint"] = o.Endpoint
+	toSerialize["insecure"] = o.Insecure
+	toSerialize["header_names"] = o.HeaderNames
+	toSerialize["created_at"] = o.CreatedAt
+	toSerialize["updated_at"] = o.UpdatedAt
+	return toSerialize, nil
+}
+
+func (o *Destination) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"id",
+		"workspace_id",
+		"name",
+		"slug",
+		"enabled",
+		"selectors",
+		"sampling",
+		"protocol",
+		"endpoint",
+		"insecure",
+		"header_names",
+		"created_at",
+		"updated_at",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
-	} else {
-		dst.PhoneDestination = nil
 	}
 
-	// try to unmarshal data into SipDestination
-	err = newStrictDecoder(data).Decode(&dst.SipDestination)
-	if err == nil {
-		jsonSipDestination, _ := json.Marshal(dst.SipDestination)
-		if string(jsonSipDestination) == "{}" { // empty struct
-			dst.SipDestination = nil
-		} else {
-			if err = validator.Validate(dst.SipDestination); err != nil {
-				dst.SipDestination = nil
-			} else {
-				match++
-			}
-		}
-	} else {
-		dst.SipDestination = nil
+	varDestination := _Destination{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	err = decoder.Decode(&varDestination)
+
+	if err != nil {
+		return err
 	}
 
-	if match > 1 { // more than 1 match
-		// reset to nil
-		dst.PhoneDestination = nil
-		dst.SipDestination = nil
+	*o = Destination(varDestination)
 
-		return fmt.Errorf("data matches more than one schema in oneOf(Destination)")
-	} else if match == 1 {
-		return nil // exactly one match
-	} else { // no match
-		if err != nil {
-			return fmt.Errorf("data failed to match schemas in oneOf(Destination): %v", err)
-		}
-
-		return fmt.Errorf("data failed to match schemas in oneOf(Destination)")
-	}
-}
-
-// Marshal data from the first non-nil pointers in the struct to JSON
-func (src Destination) MarshalJSON() ([]byte, error) {
-	if src.PhoneDestination != nil {
-		return json.Marshal(&src.PhoneDestination)
-	}
-
-	if src.SipDestination != nil {
-		return json.Marshal(&src.SipDestination)
-	}
-
-	return nil, nil // no data in oneOf schemas
-}
-
-// Get the actual instance
-func (obj *Destination) GetActualInstance() (interface{}) {
-	if obj == nil {
-		return nil
-	}
-	if obj.PhoneDestination != nil {
-		return obj.PhoneDestination
-	}
-
-	if obj.SipDestination != nil {
-		return obj.SipDestination
-	}
-
-	// all schemas are nil
-	return nil
-}
-
-// Get the actual instance value
-func (obj Destination) GetActualInstanceValue() (interface{}) {
-	if obj.PhoneDestination != nil {
-		return *obj.PhoneDestination
-	}
-
-	if obj.SipDestination != nil {
-		return *obj.SipDestination
-	}
-
-	// all schemas are nil
-	return nil
+	return err
 }
 
 type NullableDestination struct {

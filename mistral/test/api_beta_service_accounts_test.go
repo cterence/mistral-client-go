@@ -99,6 +99,20 @@ func Test_mistral_BetaServiceAccountsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test BetaServiceAccountsAPIService ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePost", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var serviceAccountId string
+
+		resp, httpRes, err := apiClient.BetaServiceAccountsAPI.ResumeServiceAccountV1ServiceAccountsServiceAccountIdResumePost(context.Background(), serviceAccountId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test BetaServiceAccountsAPIService SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPut", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -106,6 +120,20 @@ func Test_mistral_BetaServiceAccountsAPIService(t *testing.T) {
 		var serviceAccountId string
 
 		resp, httpRes, err := apiClient.BetaServiceAccountsAPI.SetServiceAccountRolesV1ServiceAccountsServiceAccountIdRolesPut(context.Background(), serviceAccountId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BetaServiceAccountsAPIService SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPost", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var serviceAccountId string
+
+		resp, httpRes, err := apiClient.BetaServiceAccountsAPI.SuspendServiceAccountV1ServiceAccountsServiceAccountIdSuspendPost(context.Background(), serviceAccountId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

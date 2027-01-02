@@ -25,6 +25,7 @@ const (
 	AUTHENTICATIONTYPE_NONE AuthenticationType = "none"
 	AUTHENTICATIONTYPE_GITHUB_APP AuthenticationType = "github_app"
 	AUTHENTICATIONTYPE_SLACK_APP AuthenticationType = "slack_app"
+	AUTHENTICATIONTYPE_LINEAR_APP AuthenticationType = "linear_app"
 )
 
 // All allowed values of AuthenticationType enum
@@ -34,6 +35,7 @@ var AllowedAuthenticationTypeEnumValues = []AuthenticationType{
 	"none",
 	"github_app",
 	"slack_app",
+	"linear_app",
 }
 
 func (v *AuthenticationType) UnmarshalJSON(src []byte) error {

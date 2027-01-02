@@ -16,44 +16,67 @@ import (
 )
 
 
-// Input4 Input data for the query, matching its schema
+// Input4 Text or content chunks to moderate: one input, or a batch of inputs.
 type Input4 struct {
-	NetworkEncodedInput *NetworkEncodedInput
-	MapmapOfStringAny *map[string]interface{}
+	ArrayOfModerationContentChunk *[]ModerationContentChunk
+	ArrayOfArrayOfModerationContentChunk *[][]ModerationContentChunk
+	ArrayOfString *[]string
+	String *string
 }
 
 // Unmarshal JSON data into any of the pointers in the struct
 func (dst *Input4) UnmarshalJSON(data []byte) error {
 	var err error
-	// this object is nullable so check if the payload is null or empty string
-	if string(data) == "" || string(data) == "{}" {
-		return nil
-	}
-
-	// try to unmarshal JSON data into NetworkEncodedInput
-	err = json.Unmarshal(data, &dst.NetworkEncodedInput);
+	// try to unmarshal JSON data into ArrayOfModerationContentChunk
+	err = json.Unmarshal(data, &dst.ArrayOfModerationContentChunk);
 	if err == nil {
-		jsonNetworkEncodedInput, _ := json.Marshal(dst.NetworkEncodedInput)
-		if string(jsonNetworkEncodedInput) == "{}" { // empty struct
-			dst.NetworkEncodedInput = nil
+		jsonArrayOfModerationContentChunk, _ := json.Marshal(dst.ArrayOfModerationContentChunk)
+		if string(jsonArrayOfModerationContentChunk) == "{}" { // empty struct
+			dst.ArrayOfModerationContentChunk = nil
 		} else {
-			return nil // data stored in dst.NetworkEncodedInput, return on the first match
+			return nil // data stored in dst.ArrayOfModerationContentChunk, return on the first match
 		}
 	} else {
-		dst.NetworkEncodedInput = nil
+		dst.ArrayOfModerationContentChunk = nil
 	}
 
-	// try to unmarshal JSON data into MapmapOfStringAny
-	err = json.Unmarshal(data, &dst.MapmapOfStringAny);
+	// try to unmarshal JSON data into ArrayOfArrayOfModerationContentChunk
+	err = json.Unmarshal(data, &dst.ArrayOfArrayOfModerationContentChunk);
 	if err == nil {
-		jsonMapmapOfStringAny, _ := json.Marshal(dst.MapmapOfStringAny)
-		if string(jsonMapmapOfStringAny) == "{}" { // empty struct
-			dst.MapmapOfStringAny = nil
+		jsonArrayOfArrayOfModerationContentChunk, _ := json.Marshal(dst.ArrayOfArrayOfModerationContentChunk)
+		if string(jsonArrayOfArrayOfModerationContentChunk) == "{}" { // empty struct
+			dst.ArrayOfArrayOfModerationContentChunk = nil
 		} else {
-			return nil // data stored in dst.MapmapOfStringAny, return on the first match
+			return nil // data stored in dst.ArrayOfArrayOfModerationContentChunk, return on the first match
 		}
 	} else {
-		dst.MapmapOfStringAny = nil
+		dst.ArrayOfArrayOfModerationContentChunk = nil
+	}
+
+	// try to unmarshal JSON data into ArrayOfString
+	err = json.Unmarshal(data, &dst.ArrayOfString);
+	if err == nil {
+		jsonArrayOfString, _ := json.Marshal(dst.ArrayOfString)
+		if string(jsonArrayOfString) == "{}" { // empty struct
+			dst.ArrayOfString = nil
+		} else {
+			return nil // data stored in dst.ArrayOfString, return on the first match
+		}
+	} else {
+		dst.ArrayOfString = nil
+	}
+
+	// try to unmarshal JSON data into String
+	err = json.Unmarshal(data, &dst.String);
+	if err == nil {
+		jsonString, _ := json.Marshal(dst.String)
+		if string(jsonString) == "{}" { // empty struct
+			dst.String = nil
+		} else {
+			return nil // data stored in dst.String, return on the first match
+		}
+	} else {
+		dst.String = nil
 	}
 
 	return fmt.Errorf("data failed to match schemas in anyOf(Input4)")
@@ -61,12 +84,20 @@ func (dst *Input4) UnmarshalJSON(data []byte) error {
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src Input4) MarshalJSON() ([]byte, error) {
-	if src.NetworkEncodedInput != nil {
-		return json.Marshal(&src.NetworkEncodedInput)
+	if src.ArrayOfModerationContentChunk != nil {
+		return json.Marshal(&src.ArrayOfModerationContentChunk)
 	}
 
-	if src.MapmapOfStringAny != nil {
-		return json.Marshal(&src.MapmapOfStringAny)
+	if src.ArrayOfArrayOfModerationContentChunk != nil {
+		return json.Marshal(&src.ArrayOfArrayOfModerationContentChunk)
+	}
+
+	if src.ArrayOfString != nil {
+		return json.Marshal(&src.ArrayOfString)
+	}
+
+	if src.String != nil {
+		return json.Marshal(&src.String)
 	}
 
 	return nil, nil // no data in anyOf schemas

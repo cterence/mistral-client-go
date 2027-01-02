@@ -16,7 +16,7 @@ import (
 	"gopkg.in/validator.v2"
 )
 
-// BackendSpec - Backend-specific configuration. 'mistral_cloud' is Mistral Cloud; 'kubernetes' is a deployment that already runs on Kubernetes.
+// BackendSpec - Deprecated: read 'build_directory', 'dockerfile_path' and 'secrets' on the spec instead. Always 'mistral_cloud'.
 type BackendSpec struct {
 	DeploymentK8sBackendSpec *DeploymentK8sBackendSpec
 	DeploymentMistralCloudBackendSpec *DeploymentMistralCloudBackendSpec

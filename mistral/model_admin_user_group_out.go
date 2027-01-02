@@ -25,14 +25,12 @@ type AdminUserGroupOut struct {
 	Uuid string `json:"uuid"`
 	// Name of the user group.
 	Name string `json:"name"`
-	// Optional description of the user group.
-	Description NullableString `json:"description"`
+	// Description of the user group; `\"\"` when it has none.
+	Description string `json:"description"`
 	// Whether the group is managed by an external system.
 	ExternallyManaged NullableBool `json:"externally_managed,omitempty"`
 	// Organization role assigned to the group.
 	OrganizationRole NullableString `json:"organization_role,omitempty"`
-	// UUIDs of the groups this group is directly nested inside.
-	ParentGroupIds []string `json:"parent_group_ids,omitempty"`
 }
 
 type _AdminUserGroupOut AdminUserGroupOut
@@ -41,7 +39,7 @@ type _AdminUserGroupOut AdminUserGroupOut
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAdminUserGroupOut(uuid string, name string, description NullableString) *AdminUserGroupOut {
+func NewAdminUserGroupOut(uuid string, name string, description string) *AdminUserGroupOut {
 	this := AdminUserGroupOut{}
 	this.Uuid = uuid
 	this.Name = name
@@ -106,29 +104,27 @@ func (o *AdminUserGroupOut) SetName(v string) {
 }
 
 // GetDescription returns the Description field value
-// If the value is explicit nil, the zero value for string will be returned
 func (o *AdminUserGroupOut) GetDescription() string {
-	if o == nil || o.Description.Get() == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
 
-	return *o.Description.Get()
+	return o.Description
 }
 
 // GetDescriptionOk returns a tuple with the Description field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AdminUserGroupOut) GetDescriptionOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Description.Get(), o.Description.IsSet()
+	return &o.Description, true
 }
 
 // SetDescription sets field value
 func (o *AdminUserGroupOut) SetDescription(v string) {
-	o.Description.Set(&v)
+	o.Description = v
 }
 
 // GetExternallyManaged returns the ExternallyManaged field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -215,38 +211,6 @@ func (o *AdminUserGroupOut) UnsetOrganizationRole() {
 	o.OrganizationRole.Unset()
 }
 
-// GetParentGroupIds returns the ParentGroupIds field value if set, zero value otherwise.
-func (o *AdminUserGroupOut) GetParentGroupIds() []string {
-	if o == nil || IsNil(o.ParentGroupIds) {
-		var ret []string
-		return ret
-	}
-	return o.ParentGroupIds
-}
-
-// GetParentGroupIdsOk returns a tuple with the ParentGroupIds field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *AdminUserGroupOut) GetParentGroupIdsOk() ([]string, bool) {
-	if o == nil || IsNil(o.ParentGroupIds) {
-		return nil, false
-	}
-	return o.ParentGroupIds, true
-}
-
-// HasParentGroupIds returns a boolean if a field has been set.
-func (o *AdminUserGroupOut) HasParentGroupIds() bool {
-	if o != nil && !IsNil(o.ParentGroupIds) {
-		return true
-	}
-
-	return false
-}
-
-// SetParentGroupIds gets a reference to the given []string and assigns it to the ParentGroupIds field.
-func (o *AdminUserGroupOut) SetParentGroupIds(v []string) {
-	o.ParentGroupIds = v
-}
-
 func (o AdminUserGroupOut) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -259,15 +223,12 @@ func (o AdminUserGroupOut) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["uuid"] = o.Uuid
 	toSerialize["name"] = o.Name
-	toSerialize["description"] = o.Description.Get()
+	toSerialize["description"] = o.Description
 	if o.ExternallyManaged.IsSet() {
 		toSerialize["externally_managed"] = o.ExternallyManaged.Get()
 	}
 	if o.OrganizationRole.IsSet() {
 		toSerialize["organization_role"] = o.OrganizationRole.Get()
-	}
-	if !IsNil(o.ParentGroupIds) {
-		toSerialize["parent_group_ids"] = o.ParentGroupIds
 	}
 	return toSerialize, nil
 }

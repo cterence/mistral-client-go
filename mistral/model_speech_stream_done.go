@@ -19,9 +19,11 @@ import (
 // checks if the SpeechStreamDone type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SpeechStreamDone{}
 
-// SpeechStreamDone struct for SpeechStreamDone
+// SpeechStreamDone Last event of the stream, sent after the last audio chunk, with the usage of the request.  For speech, `usage` counts audio samples, not tokens: - `completion_tokens` is the number of audio samples generated. - `total_tokens` is `prompt_tokens` plus `completion_tokens`.  Speech is billed by the number of characters in `input`, not by these counts.
 type SpeechStreamDone struct {
+	// Type of the event, always `speech.audio.done`.
 	Type *string `json:"type,omitempty"`
+	// Usage of the request.
 	Usage UsageInfo `json:"usage"`
 }
 

@@ -24,6 +24,7 @@ const (
 	ACTORTYPE_API_KEY ActorType = "API_KEY"
 	ACTORTYPE_ADMIN_API_KEY ActorType = "ADMIN_API_KEY"
 	ACTORTYPE_SERVICE_ACCOUNT ActorType = "SERVICE_ACCOUNT"
+	ACTORTYPE_APP ActorType = "APP"
 	ACTORTYPE_OTHER ActorType = "OTHER"
 )
 
@@ -33,6 +34,7 @@ var AllowedActorTypeEnumValues = []ActorType{
 	"API_KEY",
 	"ADMIN_API_KEY",
 	"SERVICE_ACCOUNT",
+	"APP",
 	"OTHER",
 }
 

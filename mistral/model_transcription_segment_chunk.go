@@ -21,11 +21,17 @@ var _ MappedNullable = &TranscriptionSegmentChunk{}
 
 // TranscriptionSegmentChunk struct for TranscriptionSegmentChunk
 type TranscriptionSegmentChunk struct {
+	// Type of the chunk, always `transcription_segment`.
 	Type *string `json:"type,omitempty"`
+	// Text of the segment, with its leading space if it has one: concatenate the segments in order to get the full transcript.
 	Text string `json:"text"`
+	// Start time of the segment, in seconds from the beginning of the audio. Null if the model gave none.
 	Start NullableFloat32 `json:"start"`
+	// End time of the segment, in seconds from the beginning of the audio. Null if the model gave none.
 	End NullableFloat32 `json:"end"`
+	// Confidence score of the segment. Transcription responses do not set it.
 	Score NullableFloat32 `json:"score,omitempty"`
+	// Speaker of the segment when the audio is diarized: `speaker_1`, `speaker_2` and so on, the name given in `speaker_references` for a matching speaker, or `unknown`. Null without diarization.
 	SpeakerId NullableString `json:"speaker_id,omitempty"`
 }
 

@@ -26,14 +26,13 @@ type VoiceResponse struct {
 	Slug NullableString `json:"slug,omitempty"`
 	Languages []string `json:"languages,omitempty"`
 	Gender NullableString `json:"gender,omitempty"`
-	Age NullableInt32 `json:"age,omitempty"`
 	Tags []string `json:"tags,omitempty"`
-	Color NullableString `json:"color,omitempty"`
 	Description NullableString `json:"description,omitempty"`
 	RetentionNotice *int32 `json:"retention_notice,omitempty"`
 	Id string `json:"id"`
 	CreatedAt time.Time `json:"created_at"`
 	UserId NullableString `json:"user_id"`
+	// Seconds cut from the end of the uploaded sample to fit the maximum reference duration. Only set in the create response. Null when nothing was cut, or when the upload does not state its duration.
 	TrimmedSeconds NullableFloat32 `json:"trimmed_seconds,omitempty"`
 	// Cloning technology behind the voice: ivc for instant cloning, pvc for professional cloning.
 	Kind *VoiceKind `json:"kind,omitempty"`
@@ -212,48 +211,6 @@ func (o *VoiceResponse) UnsetGender() {
 	o.Gender.Unset()
 }
 
-// GetAge returns the Age field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VoiceResponse) GetAge() int32 {
-	if o == nil || IsNil(o.Age.Get()) {
-		var ret int32
-		return ret
-	}
-	return *o.Age.Get()
-}
-
-// GetAgeOk returns a tuple with the Age field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VoiceResponse) GetAgeOk() (*int32, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Age.Get(), o.Age.IsSet()
-}
-
-// HasAge returns a boolean if a field has been set.
-func (o *VoiceResponse) HasAge() bool {
-	if o != nil && o.Age.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetAge gets a reference to the given NullableInt32 and assigns it to the Age field.
-func (o *VoiceResponse) SetAge(v int32) {
-	o.Age.Set(&v)
-}
-// SetAgeNil sets the value for Age to be an explicit nil
-func (o *VoiceResponse) SetAgeNil() {
-	o.Age.Set(nil)
-}
-
-// UnsetAge ensures that no value is present for Age, not even an explicit nil
-func (o *VoiceResponse) UnsetAge() {
-	o.Age.Unset()
-}
-
 // GetTags returns the Tags field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *VoiceResponse) GetTags() []string {
 	if o == nil {
@@ -285,48 +242,6 @@ func (o *VoiceResponse) HasTags() bool {
 // SetTags gets a reference to the given []string and assigns it to the Tags field.
 func (o *VoiceResponse) SetTags(v []string) {
 	o.Tags = v
-}
-
-// GetColor returns the Color field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *VoiceResponse) GetColor() string {
-	if o == nil || IsNil(o.Color.Get()) {
-		var ret string
-		return ret
-	}
-	return *o.Color.Get()
-}
-
-// GetColorOk returns a tuple with the Color field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *VoiceResponse) GetColorOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Color.Get(), o.Color.IsSet()
-}
-
-// HasColor returns a boolean if a field has been set.
-func (o *VoiceResponse) HasColor() bool {
-	if o != nil && o.Color.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetColor gets a reference to the given NullableString and assigns it to the Color field.
-func (o *VoiceResponse) SetColor(v string) {
-	o.Color.Set(&v)
-}
-// SetColorNil sets the value for Color to be an explicit nil
-func (o *VoiceResponse) SetColorNil() {
-	o.Color.Set(nil)
-}
-
-// UnsetColor ensures that no value is present for Color, not even an explicit nil
-func (o *VoiceResponse) UnsetColor() {
-	o.Color.Unset()
 }
 
 // GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -595,14 +510,8 @@ func (o VoiceResponse) ToMap() (map[string]interface{}, error) {
 	if o.Gender.IsSet() {
 		toSerialize["gender"] = o.Gender.Get()
 	}
-	if o.Age.IsSet() {
-		toSerialize["age"] = o.Age.Get()
-	}
 	if o.Tags != nil {
 		toSerialize["tags"] = o.Tags
-	}
-	if o.Color.IsSet() {
-		toSerialize["color"] = o.Color.Get()
 	}
 	if o.Description.IsSet() {
 		toSerialize["description"] = o.Description.Get()

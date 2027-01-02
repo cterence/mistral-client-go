@@ -29,6 +29,8 @@ type GoalResultItem struct {
 	Actual float32 `json:"actual"`
 	Passed bool `json:"passed"`
 	Direction NullableString `json:"direction,omitempty"`
+	Coverage NullableFloat32 `json:"coverage,omitempty"`
+	MinCoverage NullableFloat32 `json:"min_coverage,omitempty"`
 }
 
 type _GoalResultItem GoalResultItem
@@ -318,6 +320,90 @@ func (o *GoalResultItem) UnsetDirection() {
 	o.Direction.Unset()
 }
 
+// GetCoverage returns the Coverage field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GoalResultItem) GetCoverage() float32 {
+	if o == nil || IsNil(o.Coverage.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.Coverage.Get()
+}
+
+// GetCoverageOk returns a tuple with the Coverage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GoalResultItem) GetCoverageOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Coverage.Get(), o.Coverage.IsSet()
+}
+
+// HasCoverage returns a boolean if a field has been set.
+func (o *GoalResultItem) HasCoverage() bool {
+	if o != nil && o.Coverage.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCoverage gets a reference to the given NullableFloat32 and assigns it to the Coverage field.
+func (o *GoalResultItem) SetCoverage(v float32) {
+	o.Coverage.Set(&v)
+}
+// SetCoverageNil sets the value for Coverage to be an explicit nil
+func (o *GoalResultItem) SetCoverageNil() {
+	o.Coverage.Set(nil)
+}
+
+// UnsetCoverage ensures that no value is present for Coverage, not even an explicit nil
+func (o *GoalResultItem) UnsetCoverage() {
+	o.Coverage.Unset()
+}
+
+// GetMinCoverage returns the MinCoverage field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GoalResultItem) GetMinCoverage() float32 {
+	if o == nil || IsNil(o.MinCoverage.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.MinCoverage.Get()
+}
+
+// GetMinCoverageOk returns a tuple with the MinCoverage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GoalResultItem) GetMinCoverageOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MinCoverage.Get(), o.MinCoverage.IsSet()
+}
+
+// HasMinCoverage returns a boolean if a field has been set.
+func (o *GoalResultItem) HasMinCoverage() bool {
+	if o != nil && o.MinCoverage.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMinCoverage gets a reference to the given NullableFloat32 and assigns it to the MinCoverage field.
+func (o *GoalResultItem) SetMinCoverage(v float32) {
+	o.MinCoverage.Set(&v)
+}
+// SetMinCoverageNil sets the value for MinCoverage to be an explicit nil
+func (o *GoalResultItem) SetMinCoverageNil() {
+	o.MinCoverage.Set(nil)
+}
+
+// UnsetMinCoverage ensures that no value is present for MinCoverage, not even an explicit nil
+func (o *GoalResultItem) UnsetMinCoverage() {
+	o.MinCoverage.Unset()
+}
+
 func (o GoalResultItem) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -343,6 +429,12 @@ func (o GoalResultItem) ToMap() (map[string]interface{}, error) {
 	toSerialize["passed"] = o.Passed
 	if o.Direction.IsSet() {
 		toSerialize["direction"] = o.Direction.Get()
+	}
+	if o.Coverage.IsSet() {
+		toSerialize["coverage"] = o.Coverage.Get()
+	}
+	if o.MinCoverage.IsSet() {
+		toSerialize["min_coverage"] = o.MinCoverage.Get()
 	}
 	return toSerialize, nil
 }

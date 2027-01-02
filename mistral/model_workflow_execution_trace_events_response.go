@@ -50,6 +50,8 @@ type WorkflowExecutionTraceEventsResponse struct {
 	Result NullableAnyOf `json:"result"`
 	// The execution's search keys (metadata), if requested via include_search_keys.
 	SearchKeys map[string]*string `json:"search_keys,omitempty"`
+	// Why the execution stopped, when the API can tell. Today only WF_1116: Billing's spend check terminated its latest run before any worker ran it.
+	Error NullableExecutionError `json:"error,omitempty"`
 	// The events of the workflow execution
 	Events []EventsInner1 `json:"events,omitempty"`
 }
@@ -539,6 +541,48 @@ func (o *WorkflowExecutionTraceEventsResponse) SetSearchKeys(v map[string]*strin
 	o.SearchKeys = v
 }
 
+// GetError returns the Error field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkflowExecutionTraceEventsResponse) GetError() ExecutionError {
+	if o == nil || IsNil(o.Error.Get()) {
+		var ret ExecutionError
+		return ret
+	}
+	return *o.Error.Get()
+}
+
+// GetErrorOk returns a tuple with the Error field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkflowExecutionTraceEventsResponse) GetErrorOk() (*ExecutionError, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Error.Get(), o.Error.IsSet()
+}
+
+// HasError returns a boolean if a field has been set.
+func (o *WorkflowExecutionTraceEventsResponse) HasError() bool {
+	if o != nil && o.Error.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetError gets a reference to the given NullableExecutionError and assigns it to the Error field.
+func (o *WorkflowExecutionTraceEventsResponse) SetError(v ExecutionError) {
+	o.Error.Set(&v)
+}
+// SetErrorNil sets the value for Error to be an explicit nil
+func (o *WorkflowExecutionTraceEventsResponse) SetErrorNil() {
+	o.Error.Set(nil)
+}
+
+// UnsetError ensures that no value is present for Error, not even an explicit nil
+func (o *WorkflowExecutionTraceEventsResponse) UnsetError() {
+	o.Error.Unset()
+}
+
 // GetEvents returns the Events field value if set, zero value otherwise.
 func (o *WorkflowExecutionTraceEventsResponse) GetEvents() []EventsInner1 {
 	if o == nil || IsNil(o.Events) {
@@ -608,6 +652,9 @@ func (o WorkflowExecutionTraceEventsResponse) ToMap() (map[string]interface{}, e
 	toSerialize["result"] = o.Result.Get()
 	if o.SearchKeys != nil {
 		toSerialize["search_keys"] = o.SearchKeys
+	}
+	if o.Error.IsSet() {
+		toSerialize["error"] = o.Error.Get()
 	}
 	if !IsNil(o.Events) {
 		toSerialize["events"] = o.Events

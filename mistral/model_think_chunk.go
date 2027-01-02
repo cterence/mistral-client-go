@@ -25,7 +25,6 @@ type ThinkChunk struct {
 	Thinking []ThinkingInner `json:"thinking"`
 	// Signature to replay some reasoning blocks across turns.
 	Signature NullableString `json:"signature,omitempty"`
-	// Whether the thinking chunk is closed or not. Currently only used for prefixing.
 	Closed *bool `json:"closed,omitempty"`
 }
 

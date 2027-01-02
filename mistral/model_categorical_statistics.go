@@ -28,6 +28,9 @@ type CategoricalStatistics struct {
 	Values []ScalarStatisticValue `json:"values,omitempty"`
 	ExcludedCount *int32 `json:"excluded_count,omitempty"`
 	ConfusionMatrix NullableConfusionMatrix `json:"confusion_matrix,omitempty"`
+	ExpectedCount NullableInt32 `json:"expected_count,omitempty"`
+	TaskErrorCount NullableInt32 `json:"task_error_count,omitempty"`
+	ScorerErrorCount NullableInt32 `json:"scorer_error_count,omitempty"`
 }
 
 type _CategoricalStatistics CategoricalStatistics
@@ -271,6 +274,132 @@ func (o *CategoricalStatistics) UnsetConfusionMatrix() {
 	o.ConfusionMatrix.Unset()
 }
 
+// GetExpectedCount returns the ExpectedCount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CategoricalStatistics) GetExpectedCount() int32 {
+	if o == nil || IsNil(o.ExpectedCount.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.ExpectedCount.Get()
+}
+
+// GetExpectedCountOk returns a tuple with the ExpectedCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CategoricalStatistics) GetExpectedCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExpectedCount.Get(), o.ExpectedCount.IsSet()
+}
+
+// HasExpectedCount returns a boolean if a field has been set.
+func (o *CategoricalStatistics) HasExpectedCount() bool {
+	if o != nil && o.ExpectedCount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExpectedCount gets a reference to the given NullableInt32 and assigns it to the ExpectedCount field.
+func (o *CategoricalStatistics) SetExpectedCount(v int32) {
+	o.ExpectedCount.Set(&v)
+}
+// SetExpectedCountNil sets the value for ExpectedCount to be an explicit nil
+func (o *CategoricalStatistics) SetExpectedCountNil() {
+	o.ExpectedCount.Set(nil)
+}
+
+// UnsetExpectedCount ensures that no value is present for ExpectedCount, not even an explicit nil
+func (o *CategoricalStatistics) UnsetExpectedCount() {
+	o.ExpectedCount.Unset()
+}
+
+// GetTaskErrorCount returns the TaskErrorCount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CategoricalStatistics) GetTaskErrorCount() int32 {
+	if o == nil || IsNil(o.TaskErrorCount.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.TaskErrorCount.Get()
+}
+
+// GetTaskErrorCountOk returns a tuple with the TaskErrorCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CategoricalStatistics) GetTaskErrorCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TaskErrorCount.Get(), o.TaskErrorCount.IsSet()
+}
+
+// HasTaskErrorCount returns a boolean if a field has been set.
+func (o *CategoricalStatistics) HasTaskErrorCount() bool {
+	if o != nil && o.TaskErrorCount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTaskErrorCount gets a reference to the given NullableInt32 and assigns it to the TaskErrorCount field.
+func (o *CategoricalStatistics) SetTaskErrorCount(v int32) {
+	o.TaskErrorCount.Set(&v)
+}
+// SetTaskErrorCountNil sets the value for TaskErrorCount to be an explicit nil
+func (o *CategoricalStatistics) SetTaskErrorCountNil() {
+	o.TaskErrorCount.Set(nil)
+}
+
+// UnsetTaskErrorCount ensures that no value is present for TaskErrorCount, not even an explicit nil
+func (o *CategoricalStatistics) UnsetTaskErrorCount() {
+	o.TaskErrorCount.Unset()
+}
+
+// GetScorerErrorCount returns the ScorerErrorCount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CategoricalStatistics) GetScorerErrorCount() int32 {
+	if o == nil || IsNil(o.ScorerErrorCount.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.ScorerErrorCount.Get()
+}
+
+// GetScorerErrorCountOk returns a tuple with the ScorerErrorCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CategoricalStatistics) GetScorerErrorCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ScorerErrorCount.Get(), o.ScorerErrorCount.IsSet()
+}
+
+// HasScorerErrorCount returns a boolean if a field has been set.
+func (o *CategoricalStatistics) HasScorerErrorCount() bool {
+	if o != nil && o.ScorerErrorCount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetScorerErrorCount gets a reference to the given NullableInt32 and assigns it to the ScorerErrorCount field.
+func (o *CategoricalStatistics) SetScorerErrorCount(v int32) {
+	o.ScorerErrorCount.Set(&v)
+}
+// SetScorerErrorCountNil sets the value for ScorerErrorCount to be an explicit nil
+func (o *CategoricalStatistics) SetScorerErrorCountNil() {
+	o.ScorerErrorCount.Set(nil)
+}
+
+// UnsetScorerErrorCount ensures that no value is present for ScorerErrorCount, not even an explicit nil
+func (o *CategoricalStatistics) UnsetScorerErrorCount() {
+	o.ScorerErrorCount.Unset()
+}
+
 func (o CategoricalStatistics) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -295,6 +424,15 @@ func (o CategoricalStatistics) ToMap() (map[string]interface{}, error) {
 	}
 	if o.ConfusionMatrix.IsSet() {
 		toSerialize["confusion_matrix"] = o.ConfusionMatrix.Get()
+	}
+	if o.ExpectedCount.IsSet() {
+		toSerialize["expected_count"] = o.ExpectedCount.Get()
+	}
+	if o.TaskErrorCount.IsSet() {
+		toSerialize["task_error_count"] = o.TaskErrorCount.Get()
+	}
+	if o.ScorerErrorCount.IsSet() {
+		toSerialize["scorer_error_count"] = o.ScorerErrorCount.Get()
 	}
 	return toSerialize, nil
 }

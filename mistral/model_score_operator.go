@@ -25,6 +25,7 @@ const (
 	SCOREOPERATOR_LT ScoreOperator = "lt"
 	SCOREOPERATOR_LTE ScoreOperator = "lte"
 	SCOREOPERATOR_EQ ScoreOperator = "eq"
+	SCOREOPERATOR_IN ScoreOperator = "in"
 )
 
 // All allowed values of ScoreOperator enum
@@ -34,6 +35,7 @@ var AllowedScoreOperatorEnumValues = []ScoreOperator{
 	"lt",
 	"lte",
 	"eq",
+	"in",
 }
 
 func (v *ScoreOperator) UnmarshalJSON(src []byte) error {

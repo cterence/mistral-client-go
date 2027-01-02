@@ -23,7 +23,7 @@ var _ MappedNullable = &ScoreSortInput{}
 type ScoreSortInput struct {
 	Kind *string `json:"kind,omitempty"`
 	EvaluatorName string `json:"evaluator_name"`
-	Metric *NumericScoreMetric `json:"metric,omitempty"`
+	Metric *string `json:"metric,omitempty"`
 	Direction *SortDirection `json:"direction,omitempty"`
 }
 
@@ -38,7 +38,7 @@ func NewScoreSortInput(evaluatorName string) *ScoreSortInput {
 	var kind string = "score"
 	this.Kind = &kind
 	this.EvaluatorName = evaluatorName
-	var metric NumericScoreMetric = NUMERICSCOREMETRIC_AVG
+	var metric string = "avg"
 	this.Metric = &metric
 	var direction SortDirection = SORTDIRECTION_ASC
 	this.Direction = &direction
@@ -52,7 +52,7 @@ func NewScoreSortInputWithDefaults() *ScoreSortInput {
 	this := ScoreSortInput{}
 	var kind string = "score"
 	this.Kind = &kind
-	var metric NumericScoreMetric = NUMERICSCOREMETRIC_AVG
+	var metric string = "avg"
 	this.Metric = &metric
 	var direction SortDirection = SORTDIRECTION_ASC
 	this.Direction = &direction
@@ -116,9 +116,9 @@ func (o *ScoreSortInput) SetEvaluatorName(v string) {
 }
 
 // GetMetric returns the Metric field value if set, zero value otherwise.
-func (o *ScoreSortInput) GetMetric() NumericScoreMetric {
+func (o *ScoreSortInput) GetMetric() string {
 	if o == nil || IsNil(o.Metric) {
-		var ret NumericScoreMetric
+		var ret string
 		return ret
 	}
 	return *o.Metric
@@ -126,7 +126,7 @@ func (o *ScoreSortInput) GetMetric() NumericScoreMetric {
 
 // GetMetricOk returns a tuple with the Metric field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ScoreSortInput) GetMetricOk() (*NumericScoreMetric, bool) {
+func (o *ScoreSortInput) GetMetricOk() (*string, bool) {
 	if o == nil || IsNil(o.Metric) {
 		return nil, false
 	}
@@ -142,8 +142,8 @@ func (o *ScoreSortInput) HasMetric() bool {
 	return false
 }
 
-// SetMetric gets a reference to the given NumericScoreMetric and assigns it to the Metric field.
-func (o *ScoreSortInput) SetMetric(v NumericScoreMetric) {
+// SetMetric gets a reference to the given string and assigns it to the Metric field.
+func (o *ScoreSortInput) SetMetric(v string) {
 	o.Metric = &v
 }
 

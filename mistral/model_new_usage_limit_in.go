@@ -21,9 +21,9 @@ var _ MappedNullable = &NewUsageLimitIN{}
 
 // NewUsageLimitIN struct for NewUsageLimitIN
 type NewUsageLimitIN struct {
-	// New monthly usage limit amount.
+	// The monthly cap on what the organization is billed beyond its included usage.
 	Amount int32 `json:"amount"`
-	// Whether to remove the monthly usage limit.
+	// Whether to remove the monthly cap.
 	NoMonthlyLimit *bool `json:"no_monthly_limit,omitempty"`
 }
 

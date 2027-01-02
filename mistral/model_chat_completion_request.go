@@ -53,7 +53,8 @@ type ChatCompletionRequest struct {
 	TopPromptLogprobs NullableInt32 `json:"top_prompt_logprobs,omitempty"`
 	// Number of completions to return for each request, input tokens are only billed once.
 	N NullableInt32 `json:"n,omitempty"`
-	// Enable users to specify expected results, optimizing response times by leveraging known or predictable content. This approach is especially effective for updating text documents or code files with minimal changes, reducing latency while maintaining high-quality results.
+	// Deprecated: the API accepts this field but ignores it, and it will be removed in a future major version.
+	// Deprecated
 	Prediction *Prediction `json:"prediction,omitempty"`
 	// Whether to enable parallel function calling during tool use, when enabled the model can call multiple tools in parallel.
 	ParallelToolCalls *bool `json:"parallel_tool_calls,omitempty"`
@@ -62,8 +63,10 @@ type ChatCompletionRequest struct {
 	PromptMode NullableMistralPromptMode `json:"prompt_mode,omitempty"`
 	Guardrails []GuardrailConfig `json:"guardrails,omitempty"`
 	PromptCacheKey NullableString `json:"prompt_cache_key,omitempty"`
-	// Determines whether to serve the request using priority or standard capacity.
+	// Use auto to request priority capacity with standard fallback. Use priority or fast to require priority capacity. No entitlement returns 403, exhausted priority limits return 429, and unavailable priority service returns 503. Priority requires an enabled model and an available allocation. Use standard_only to request standard capacity. An omitted field selects standard capacity, unless the customer is configured to default to auto.
 	ServiceTier NullableRequestedServiceTier `json:"service_tier,omitempty"`
+	// Set to true to watermark the generated text.
+	Watermarking NullableBool `json:"watermarking,omitempty"`
 	// Whether to inject a safety prompt before all conversations.
 	SafePrompt *bool `json:"safe_prompt,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -949,6 +952,7 @@ func (o *ChatCompletionRequest) UnsetN() {
 }
 
 // GetPrediction returns the Prediction field value if set, zero value otherwise.
+// Deprecated
 func (o *ChatCompletionRequest) GetPrediction() Prediction {
 	if o == nil || IsNil(o.Prediction) {
 		var ret Prediction
@@ -959,6 +963,7 @@ func (o *ChatCompletionRequest) GetPrediction() Prediction {
 
 // GetPredictionOk returns a tuple with the Prediction field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *ChatCompletionRequest) GetPredictionOk() (*Prediction, bool) {
 	if o == nil || IsNil(o.Prediction) {
 		return nil, false
@@ -976,6 +981,7 @@ func (o *ChatCompletionRequest) HasPrediction() bool {
 }
 
 // SetPrediction gets a reference to the given Prediction and assigns it to the Prediction field.
+// Deprecated
 func (o *ChatCompletionRequest) SetPrediction(v Prediction) {
 	o.Prediction = &v
 }
@@ -1213,6 +1219,48 @@ func (o *ChatCompletionRequest) UnsetServiceTier() {
 	o.ServiceTier.Unset()
 }
 
+// GetWatermarking returns the Watermarking field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ChatCompletionRequest) GetWatermarking() bool {
+	if o == nil || IsNil(o.Watermarking.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.Watermarking.Get()
+}
+
+// GetWatermarkingOk returns a tuple with the Watermarking field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ChatCompletionRequest) GetWatermarkingOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Watermarking.Get(), o.Watermarking.IsSet()
+}
+
+// HasWatermarking returns a boolean if a field has been set.
+func (o *ChatCompletionRequest) HasWatermarking() bool {
+	if o != nil && o.Watermarking.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWatermarking gets a reference to the given NullableBool and assigns it to the Watermarking field.
+func (o *ChatCompletionRequest) SetWatermarking(v bool) {
+	o.Watermarking.Set(&v)
+}
+// SetWatermarkingNil sets the value for Watermarking to be an explicit nil
+func (o *ChatCompletionRequest) SetWatermarkingNil() {
+	o.Watermarking.Set(nil)
+}
+
+// UnsetWatermarking ensures that no value is present for Watermarking, not even an explicit nil
+func (o *ChatCompletionRequest) UnsetWatermarking() {
+	o.Watermarking.Unset()
+}
+
 // GetSafePrompt returns the SafePrompt field value if set, zero value otherwise.
 func (o *ChatCompletionRequest) GetSafePrompt() bool {
 	if o == nil || IsNil(o.SafePrompt) {
@@ -1338,6 +1386,9 @@ func (o ChatCompletionRequest) ToMap() (map[string]interface{}, error) {
 	if o.ServiceTier.IsSet() {
 		toSerialize["service_tier"] = o.ServiceTier.Get()
 	}
+	if o.Watermarking.IsSet() {
+		toSerialize["watermarking"] = o.Watermarking.Get()
+	}
 	if !IsNil(o.SafePrompt) {
 		toSerialize["safe_prompt"] = o.SafePrompt
 	}
@@ -1414,6 +1465,7 @@ func (o *ChatCompletionRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "guardrails")
 		delete(additionalProperties, "prompt_cache_key")
 		delete(additionalProperties, "service_tier")
+		delete(additionalProperties, "watermarking")
 		delete(additionalProperties, "safe_prompt")
 		o.AdditionalProperties = additionalProperties
 	}

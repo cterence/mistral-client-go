@@ -24,14 +24,19 @@ var _ MappedNullable = &BudgetDetail{}
 type BudgetDetail struct {
 	// Percentage of the budget consumed for the requested billing period (0-100).
 	UsagePercentage float32 `json:"usage_percentage"`
-	// Initial budget allocated for the billing period, expressed in the budget currency.
+	// Deprecated, to be removed: read `included` and `usage_percentage`. Initial budget allocated for the billing period, expressed in the budget currency.
+	// Deprecated
 	InitialBudget float32 `json:"initial_budget"`
+	// Whether the plan includes the budget: `initial_budget`, its month's amount, is more than 0. False when it includes none: for the organization, no budget, not 0% used; for a member's own month, a cap of 0, used up from the start.
+	Included bool `json:"included"`
 	// ISO 4217 currency code of the budget (e.g. EUR, USD). The applicable budget is lazily materialized for the requested period, so this is only null when no budget could be derived.
 	Currency NullableString `json:"currency,omitempty"`
 	// Timestamp at which the requested billing period resets (start of the next period).
 	ResetAt time.Time `json:"reset_at"`
 	// Whether pay-as-you-go overage is enabled for this budget type. Only meaningful for the Vibe budget.
 	PaygEnabled *bool `json:"payg_enabled,omitempty"`
+	// The budget's windows: its billing period (`month`), then, on the Vibe budget for a user whose plan applies them, their own windows inside it (`week`, `5h`). When `merged`, both budgets list the merged budget's.
+	Windows []BudgetWindow `json:"windows,omitempty"`
 }
 
 type _BudgetDetail BudgetDetail
@@ -40,10 +45,11 @@ type _BudgetDetail BudgetDetail
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBudgetDetail(usagePercentage float32, initialBudget float32, resetAt time.Time) *BudgetDetail {
+func NewBudgetDetail(usagePercentage float32, initialBudget float32, included bool, resetAt time.Time) *BudgetDetail {
 	this := BudgetDetail{}
 	this.UsagePercentage = usagePercentage
 	this.InitialBudget = initialBudget
+	this.Included = included
 	this.ResetAt = resetAt
 	var paygEnabled bool = false
 	this.PaygEnabled = &paygEnabled
@@ -85,6 +91,7 @@ func (o *BudgetDetail) SetUsagePercentage(v float32) {
 }
 
 // GetInitialBudget returns the InitialBudget field value
+// Deprecated
 func (o *BudgetDetail) GetInitialBudget() float32 {
 	if o == nil {
 		var ret float32
@@ -96,6 +103,7 @@ func (o *BudgetDetail) GetInitialBudget() float32 {
 
 // GetInitialBudgetOk returns a tuple with the InitialBudget field value
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *BudgetDetail) GetInitialBudgetOk() (*float32, bool) {
 	if o == nil {
 		return nil, false
@@ -104,8 +112,33 @@ func (o *BudgetDetail) GetInitialBudgetOk() (*float32, bool) {
 }
 
 // SetInitialBudget sets field value
+// Deprecated
 func (o *BudgetDetail) SetInitialBudget(v float32) {
 	o.InitialBudget = v
+}
+
+// GetIncluded returns the Included field value
+func (o *BudgetDetail) GetIncluded() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Included
+}
+
+// GetIncludedOk returns a tuple with the Included field value
+// and a boolean to check if the value has been set.
+func (o *BudgetDetail) GetIncludedOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Included, true
+}
+
+// SetIncluded sets field value
+func (o *BudgetDetail) SetIncluded(v bool) {
+	o.Included = v
 }
 
 // GetCurrency returns the Currency field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -206,6 +239,38 @@ func (o *BudgetDetail) SetPaygEnabled(v bool) {
 	o.PaygEnabled = &v
 }
 
+// GetWindows returns the Windows field value if set, zero value otherwise.
+func (o *BudgetDetail) GetWindows() []BudgetWindow {
+	if o == nil || IsNil(o.Windows) {
+		var ret []BudgetWindow
+		return ret
+	}
+	return o.Windows
+}
+
+// GetWindowsOk returns a tuple with the Windows field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BudgetDetail) GetWindowsOk() ([]BudgetWindow, bool) {
+	if o == nil || IsNil(o.Windows) {
+		return nil, false
+	}
+	return o.Windows, true
+}
+
+// HasWindows returns a boolean if a field has been set.
+func (o *BudgetDetail) HasWindows() bool {
+	if o != nil && !IsNil(o.Windows) {
+		return true
+	}
+
+	return false
+}
+
+// SetWindows gets a reference to the given []BudgetWindow and assigns it to the Windows field.
+func (o *BudgetDetail) SetWindows(v []BudgetWindow) {
+	o.Windows = v
+}
+
 func (o BudgetDetail) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -218,12 +283,16 @@ func (o BudgetDetail) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["usage_percentage"] = o.UsagePercentage
 	toSerialize["initial_budget"] = o.InitialBudget
+	toSerialize["included"] = o.Included
 	if o.Currency.IsSet() {
 		toSerialize["currency"] = o.Currency.Get()
 	}
 	toSerialize["reset_at"] = o.ResetAt
 	if !IsNil(o.PaygEnabled) {
 		toSerialize["payg_enabled"] = o.PaygEnabled
+	}
+	if !IsNil(o.Windows) {
+		toSerialize["windows"] = o.Windows
 	}
 	return toSerialize, nil
 }
@@ -235,6 +304,7 @@ func (o *BudgetDetail) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"usage_percentage",
 		"initial_budget",
+		"included",
 		"reset_at",
 	}
 
